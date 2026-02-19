@@ -1,0 +1,21 @@
+<div [@routeAnimations]="prepareRoute(outlet)">
+  <router-outlet #outlet="outlet"></router-outlet>
+</div>
+
+<!-- Session Timeout Warning Popup -->
+<div class="timeout-overlay" *ngIf="showTimeoutPopup">
+  <div class="timeout-modal">
+    <div class="icon-container">
+      <i class="fas fa-exclamation-triangle"></i>
+    </div>
+    <h2>Session Expiring</h2>
+    <p>Your session is about to expire due to inactivity. You will be logged out in
+      <strong>{{remainingSeconds}}</strong> seconds.
+    </p>
+    <p>Would you like to stay logged in?</p>
+    <div class="button-group">
+      <button class="btn btn-continue" (click)="continueSession()">Continue</button>
+      <button class="btn btn-logout" (click)="cancelSession()">Logout</button>
+    </div>
+  </div>
+</div>

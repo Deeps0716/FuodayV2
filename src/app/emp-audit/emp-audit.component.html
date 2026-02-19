@@ -1,0 +1,329 @@
+<div class="emp-auditBlock">
+  <div class="emp-audit">
+    <div class="audit-header">
+      <h2 class="headlevel-three">Employee Audit Form</h2>
+    </div>
+    <div class="table-container">
+      <div class="table-responsive">
+        <div class="common-table">
+          <table class="table table-bordered table-striped">
+            <thead>
+              <tr>
+                <th>S.No</th>
+                <th>Employee ID</th>
+                <th>Name</th>
+                <th>Self Status</th>
+                <th>Preview Audit Form</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of auditReport.data | paginate
+                   : { itemsPerPage: itemsPerPage, currentPage: currentPage };let i = index">
+                <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+                <td>{{ item.emp_id }}</td>
+                <td>{{ item.emp_name }}</td>
+                <td>{{ item.status }}</td>
+                <td>
+                  <div>
+                    <button
+                      class="small gradientBtn"
+                      (click)="!item.reviewCompleted && onEdit(item.web_user_id, item)"
+                      *ngIf="item.status !== 'Not Submitted'"
+                      [disabled]="item.reviewCompleted"
+                      [class.disabled]="item.reviewCompleted"
+                      [style.cursor]="item.reviewCompleted ? 'not-allowed' : 'pointer'"
+                    >
+                      <i class="bi bi-pencil-square" *ngIf="!item.reviewCompleted"></i>
+                      <i class="bi bi-check-circle" *ngIf="item.reviewCompleted"></i>
+                      {{ item.reviewCompleted ? 'Reviewed' : 'Review' }}
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr *ngIf="!auditReport || !auditReport.data">
+                <td colspan="6">No data available</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination-wrapper mt-3">
+          <pagination-controls
+            (pageChange)="currentPage = $event"
+          ></pagination-controls>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="selectedAudit" class="modal-overlay">
+      <div class="modal-card">
+        <div class="modal-content">
+          <div class="modal-header d-flex justify-content-between align-items-center">
+            <div>
+              <h2 class="headlevel-three mb-0">
+                Employee Audit Details & Manager Review
+              </h2>
+            </div>
+            <button class="closeicon" (click)="selectedAudit = null">x</button>
+          </div>
+        </div>
+
+        <div class="model-body">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-4 pr-4 border-r">
+
+              <h2 class="headlevel-three">Individual Overview & Performance Identity</h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label>Employee Name</label>
+                  <p>{{ selectedAudit?.emp_name }}</p>
+                </div>
+                <div>
+                  <label>Employee ID</label>
+                  <p>{{ selectedAudit?.emp_id }}</p>
+                </div>
+                <div>
+                  <label>Department</label>
+                  <p>{{ selectedAudit?.department }}</p>
+                </div>
+                <div>
+                  <label>Date of Joining</label>
+                  <p>{{ selectedAudit?.date_of_joining }}</p>
+                </div>
+              </div>
+
+              <hr class="my-4" />
+
+              <h4 class="headlevel-three">Self-Evaluation & Professional Insights</h4>
+
+              <div class="mb-3">
+                <label>Key tasks completed (weekly/monthly highlights)</label>
+                <p>{{ selectedAudit?.key_tasks_completed|| "N/A" }}</p>
+              </div>
+              <div class="mb-3">
+                <label>Challenges faced in work</label>
+                <p>{{ selectedAudit?.challenges_faced || "N/A" }}</p>
+              </div>
+              <div class="mb-3">
+                <label>Contribution they feel proud of</label>
+                <p>{{ selectedAudit?.proud_contribution || "N/A" }}</p>
+              </div>
+              <div class="mb-3">
+                <label>Areas they think they need training/support</label>
+                <p>{{ selectedAudit?.training_support_needed || "N/A" }}</p>
+              </div>
+              <div class="mb-3">
+                <label>Initiatives Taken</label>
+                <p>{{ selectedAudit?.training || "N/A" }}</p>
+              </div>
+              <hr class="my-4" />
+
+              <h4 class="headlevel-three">Self-Rating (1-5)</h4>
+              <div class="mb-3">
+                <label>Technical/Process Knowledge Rating</label>
+                <p>{{ selectedAudit?.rating_technical_knowledge || "N/A" }}</p>
+              </div>
+              <div class="mb-3">
+                <label>Teamwork Rating</label>
+                <p>{{ selectedAudit?.rating_teamwork || "N/A" }}</p>
+              </div>
+              <div class="mb-3">
+                <label>Communication Rating</label>
+                <p>{{ selectedAudit?.rating_communication  || "N/A" }}</p>
+              </div>
+              <div class="mb-3">
+                <label>Punctuality Rating</label>
+                <p>{{ selectedAudit?.rating_punctuality || "N/A" }}</p>
+              </div>
+
+              <hr class="my-4" />
+
+              <h4 class="headlevel-three">Career Expectation</h4>
+              <div class="mb-3">
+                <label>Hike Expectation</label>
+                <p>{{ selectedAudit?.hike || "N/A" }}</p>
+              </div>
+              <div class="mb-3">
+                <label>Training Expectation</label>
+                <p>{{ selectedAudit?.training || "N/A" }}</p>
+              </div>
+              <div class="mb-3">
+                <label>Growth Path Expectation</label>
+                <p>{{ selectedAudit?.growth_path || "N/A" }}</p>
+              </div>
+            </div>
+
+            <div class="form-card space-y-4">
+              <h2 class="headlevel-two">Reporting Manager Review</h2>
+              <form [formGroup]="managerReviewForm" (ngSubmit)="submitManagerReview()">
+                 <!-- class="group-sale" *ngIf="selectedAudit?.department === 'Banking' || selectedAudit?.department === 'Operations' || selectedAudit?.department === 'HR' || selectedAudit?.department === 'Trade India' || selectedAudit?.department === 'Amazon' || selectedAudit?.department === 'Non-IT'|| selectedAudit?.department === 'Human Resources'" -->
+
+                <div  class="group-sale" *ngIf="selectedAudit?.department === 'Banking' || selectedAudit?.department === 'Amazon' || selectedAudit?.department === 'HR' || selectedAudit?.department === 'Trade India' || selectedAudit?.department === 'Non-IT'|| selectedAudit?.department === 'Human Resources'">
+                  <h4 class="headlevel-three">Sales Development Team Review</h4>
+                <div class="mb-3">
+                  <label>Daily call attendance (Yes/No)</label>
+                  <div class="flex gap-4">
+                    <label>
+                      <input type="radio" formControlName="daily_call_attendance" [value]="true"> Yes
+                    </label>
+                    <label>
+                      <input type="radio" formControlName="daily_call_attendance" [value]="false"> No
+                    </label>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label>Leads generated / sellers onboarded / clients acquired</label>
+                  <input type="text" formControlName="leads_generated" class="form-control" placeholder="e.g., 50">
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-3">
+                  <div>
+                    <label>Targets Assigned</label>
+                    <input type="text" formControlName="targets_assigned" class="form-control" placeholder="e.g., 100">
+                  </div>
+                  <div>
+                    <label>Targets Achieved</label>
+                    <input type="text" formControlName="targets_achieved" class="form-control" placeholder="e.g., 90">
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label>Conversion ratio (%)</label>
+                  <input type="text" formControlName="conversion_ratio" class="form-control" placeholder="e.g., 15">
+                </div>
+                <div class="mb-3">
+                  <label>Revenue contribution</label>
+                  <input type="text" formControlName="revenue_contribution" class="form-control" placeholder="give the revenue contribution">
+                </div>
+                <div class="mb-3">
+                  <label>Consistency in meeting deadlines</label>
+                  <div class="flex gap-4">
+                    <label>
+                      <input type="radio" formControlName="deadline_consistency" [value]="true"> Yes
+                    </label>
+                    <label>
+                      <input type="radio" formControlName="deadline_consistency" [value]="false"> No
+                    </label>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label>Discipline & accountability</label>
+                  <textarea formControlName="discipline_accountability" class="form-control" placeholder="e.g., Timely reporting, no missed calls"></textarea>
+                </div>
+                <div class="mb-3">
+                  <label>Rating on proactiveness & ownership (1-5)</label>
+                  <div class="flex gap-2">
+                    <label *ngFor="let val of [1, 2, 3, 4, 5]">
+                      <input type="radio" formControlName="rating_proactiveness_ownership" [value]="val"> {{ val }}
+                    </label>
+                  </div>
+                </div>
+                </div>
+
+                <hr class="my-4" />
+
+                <!-- Tech Team Review Section -->
+                 <!-- class="techGroup"  *ngIf="selectedAudit?.department === 'Information Technology' || selectedAudit?.department === 'IT' || selectedAudit?.department === 'Technology'" -->
+
+                <div class="techGroup"  *ngIf="selectedAudit?.department === 'Information Technology' || selectedAudit?.department === 'IT' || selectedAudit?.department === 'Technology'">
+                  <h4 class="headlevel-three">Tech Development Team Review</h4>
+                <div class="mb-3">
+                  <label>Assigned tasks/modules completed on time</label>
+                  <div class="flex gap-4">
+                    <label>
+                      <input type="radio" formControlName="tasks_completed_on_time" [value]="true"> Yes
+                    </label>
+                    <label>
+                      <input type="radio" formControlName="tasks_completed_on_time" [value]="false"> No
+                    </label>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label>Code quality & number of bugs fixed</label>
+                  <textarea formControlName="code_quality_bugs_fixed" class="form-control" placeholder="e.g., High code quality, fixed 15 critical bugs"></textarea>
+                </div>
+                <div class="mb-3">
+                  <label>Contribution to product roadmap</label>
+                  <textarea formControlName="contribution_to_roadmap" class="form-control" placeholder="e.g., Led the development of the new user dashboard"></textarea>
+                </div>
+                <div class="mb-3">
+                  <label>Innovation/ideas given</label>
+                  <textarea formControlName="innovation_ideas" class="form-control" placeholder="e.g., Suggested using a new framework"></textarea>
+                </div>
+                <div class="mb-3">
+                  <label>Collaboration with other teams</label>
+                  <div class="flex gap-4">
+                    <label>
+                      <input type="radio" formControlName="collaboration_with_teams" [value]="true"> Yes
+                    </label>
+                    <label>
+                      <input type="radio" formControlName="collaboration_with_teams" [value]="false"> No
+                    </label>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label>Rating on technical competency (1-5)</label>
+                  <div class="flex gap-2">
+                    <label *ngFor="let val of [1, 2, 3, 4, 5]">
+                      <input type="radio" formControlName="rating_technical_competency" [value]="val"> {{ val }}
+                    </label>
+                  </div>
+                </div>
+                </div>
+
+                <hr class="my-4" />
+
+                <!-- Manager's Final Inputs -->
+                <h4 class="headlevel-three">Manager's Final Inputs</h4>
+                <div class="mb-3">
+                  <label>Strengths of employee</label>
+                  <textarea formControlName="employee_strengths" class="form-control" placeholder="e.g., Strong communicator, quick learner" required></textarea>
+                </div>
+                <div class="mb-3">
+                  <label>Areas of improvement</label>
+                  <textarea formControlName="areas_of_improvement" class="form-control" placeholder="e.g., Needs to improve time management" required></textarea>
+                </div>
+                <div class="mb-3">
+                  <label>Recommendation</label>
+                  <div class="flex gap-4">
+                    <label>
+                      <input type="radio" formControlName="recommendation_probation" value="Confirm Probation"> Confirm Probation
+                    </label>
+                    <label>
+                      <input type="radio" formControlName="recommendation_probation" value="Extend Probation"> Extend Probation
+                    </label>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label>Eligible for Hike</label>
+                  <div class="flex gap-4">
+                    <label>
+                      <input type="radio" formControlName="is_eligible_for_hike" [value]="true"> Yes
+                    </label>
+                    <label>
+                      <input type="radio" formControlName="is_eligible_for_hike" [value]="false"> No
+                    </label>
+                  </div>
+                  <div *ngIf="managerReviewForm.get('is_eligible_for_hike')?.value === true" class="mt-2">
+                    <label>Hike Percentage (%)</label>
+                    <input type="text" formControlName="hike_percentage_suggestion" class="form-control" placeholder="e.g., 5">
+                  </div>
+                </div>
+
+                <div class="d-flex justify-content-end">
+                  <button type="submit" class="btn gradientBtn mt-4" [disabled]="managerReviewForm.invalid">
+                    Submit Final Review
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="loading-overlay" class="loading-overlay" [class.visible]="isLoading">
+  <div class="loading-container">
+    <img src="assets/images/fuoday/logo/loginLogo13232.png" alt="Loading" class="loading-image" />
+    <div class="circular-loader"></div>
+  </div>
+</div>

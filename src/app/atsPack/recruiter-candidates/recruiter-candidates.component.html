@@ -1,0 +1,1265 @@
+<div class="dashboard-container">
+  <div class="dashboard">
+    <!-- STATS CARDS -->
+    <div class="stats">
+      <div class="card pink">
+        <h2>{{ totalAppliedCount }}</h2>
+        <p>Total Applied</p>
+        <span>▲ 12% This Week</span>
+        <div class="icon-round">
+          <span><svg xmlns="http://www.w3.org/2000/svg" id="Layer_2" class="icon-col-prim icon-28" data-name="Layer 2"
+              width="32" height="32" viewBox="0 0 32 32">
+              <path
+                d="m10.88,15.51c-3.01,0-5.46-2.79-5.46-6.22s2.45-6.22,5.46-6.22,5.46,2.79,5.46,6.22-2.45,6.22-5.46,6.22Zm0-11.44c-2.46,0-4.46,2.34-4.46,5.22s2,5.22,4.46,5.22,4.46-2.34,4.46-5.22-2-5.22-4.46-5.22Z" />
+              <path
+                d="m19.9,15.65c-1.81,0-3.22-.9-3.24-.92l-.4-.26.24-.41c3.05-5.2.17-8.8.05-8.95l-.32-.39.4-.32c2.37-1.86,4.93-1.86,6.87,0,2.08,2,2.98,5.96,1.02,8.65-1.48,2.03-3.18,2.59-4.62,2.59Zm-2.28-1.53c1.04.5,3.83,1.44,6.09-1.65,1.63-2.24.84-5.67-.9-7.34-1.47-1.41-3.34-1.49-5.18-.22.74,1.18,2.42,4.68,0,9.22Z" />
+              <path
+                d="m20.75,29H1.5v-5.21l.1-.13c.13-.18,3.35-4.45,9.71-4.74.15,0,.31-.01.46-.01,6.12,0,8.91,5.58,8.94,5.64l.05.1v4.34Zm-18.25-1h17.25v-3.11c-.4-.75-3.02-5.19-8.4-4.97-5.3.24-8.29,3.53-8.85,4.21v3.87Z" />
+              <path
+                d="m30.34,29h-6.65l.17-.63c.02-.06,1.56-6-2.39-9.21l-1.28-1.04,1.64.16c.18.02,4.49.46,6.98,3.59,1.41,1.77,1.94,4.02,1.59,6.71l-.06.43Zm-5.38-1h4.49c.21-2.21-.27-4.07-1.43-5.52-1.35-1.69-3.35-2.51-4.73-2.9,2.38,2.97,1.95,6.9,1.67,8.42Z" />
+            </svg></span>
+        </div>
+      </div>
+      <div class="card blue">
+        <h2>{{shortlistedCount }}</h2>
+
+        <p>Shortlisted</p>
+        <span>▲ 8% This Week</span>
+        <div class="icon-round">
+          <span><svg xmlns="http://www.w3.org/2000/svg" id="Layer_1" class="icon-col-prim icon-28" data-name="Layer 1"
+              width="32" height="32" viewBox="0 0 32 32">
+              <path
+                d="m15.98,18.54c-3.36,0-6.08-2.92-6.08-6.52s2.73-6.52,6.08-6.52,6.08,2.92,6.08,6.52-2.73,6.52-6.08,6.52Zm0-12.03c-2.8,0-5.08,2.48-5.08,5.52s2.28,5.52,5.08,5.52,5.08-2.48,5.08-5.52-2.28-5.52-5.08-5.52Z" />
+              <path
+                d="m6.63,9.94c-2.32,0-4.21-2.02-4.21-4.5S4.3.94,6.63.94s4.21,2.02,4.21,4.5-1.89,4.5-4.21,4.5Zm0-8c-1.77,0-3.21,1.57-3.21,3.5s1.44,3.5,3.21,3.5,3.21-1.57,3.21-3.5-1.44-3.5-3.21-3.5Z" />
+              <path
+                d="m25.23,9.94c-2.32,0-4.21-2.02-4.21-4.5s1.89-4.5,4.21-4.5,4.21,2.02,4.21,4.5-1.89,4.5-4.21,4.5Zm0-8c-1.77,0-3.21,1.57-3.21,3.5s1.44,3.5,3.21,3.5,3.21-1.57,3.21-3.5-1.44-3.5-3.21-3.5Z" />
+              <path
+                d="m4.63,18.06c-3.55,0-4.03-2.14-4.05-2.24-.01-.14-.14-1.98.2-3.99.37-2.22,1.71-2.82,1.76-2.84l.27-.12.23.18c2.39,1.87,5.39,1.06,5.42,1.05l.9-.25-.28.89c-.7,2.19.99,4.29,1.01,4.31l.79.96-1.23-.14c-.07,0-1.88-.17-3.37,1.91l-.13.18-.22.03c-.48.06-.91.09-1.31.09Zm-1.91-8.01c-.28.24-.76.79-.96,1.94-.32,1.89-.2,3.67-.19,3.69,0,0,.46,1.69,4.03,1.32,1.11-1.45,2.37-1.93,3.21-2.09-.47-.81-1.06-2.17-.85-3.7-1.13.15-3.29.2-5.23-1.16Z" />
+              <path
+                d="m27.33,18.06c-.4,0-.83-.03-1.3-.09l-.22-.03-.13-.18c-1.49-2.08-3.29-1.92-3.37-1.91l-1.21.12.77-.94s1.71-2.12,1.01-4.31l-.28-.89.9.25s3.03.82,5.42-1.05l.23-.18.27.12c.06.02,1.39.62,1.76,2.84.34,2.01.21,3.85.21,3.93-.03.16-.51,2.31-4.06,2.31Zm-.97-1.05c3.55.37,4.02-1.31,4.04-1.4h0s.11-1.76-.21-3.62c-.19-1.15-.67-1.7-.96-1.94-1.95,1.36-4.1,1.32-5.23,1.16.21,1.53-.38,2.9-.85,3.7.84.15,2.1.64,3.21,2.09Z" />
+              <path
+                d="m20.75,29H1.5v-5.21l.1-.13c.13-.18,3.35-4.45,9.71-4.74.15,0,.31-.01.46-.01,6.12,0,8.91,5.58,8.94,5.64l.05.1v4.34Zm-18.25-1h17.25v-3.11c-.4-.75-3.02-5.19-8.4-4.97-5.3.24-8.29,3.53-8.85,4.21v3.87Z" />
+            </svg></span>
+        </div>
+      </div>
+      <div class="card purple">
+        <h2>{{ holdedCount }}</h2>
+        <p>Holded</p>
+        <span>▲ 4% This Week</span>
+        <div class="icon-round">
+          <span><svg xmlns="http://www.w3.org/2000/svg" id="Layer_1" class="icon-col-prim icon-28" data-name="Layer 1"
+              width="32" height="32" viewBox="0 0 32 32">
+              <path
+                d="m13.04,26.53c-3.01,0-5.64,0-6.76-.03-3.29-.63-4.66-3.38-4.72-3.49l-.05-.1V6.69C2.44,2.27,5.99,1.54,6.14,1.51c.16,0,6.77.02,12.41.02,2.96,0,5.64,0,6.99-.03h.08s.08.02.08.02c4.27,1.31,4.77,5.05,4.79,5.21,0,.2-.05,14.09,0,16.05v.06s0,.06,0,.06c-.48,2.35-3.61,3.53-3.74,3.58l-.17.03c-.11,0-7.56.03-13.53.03Zm-10.53-3.86c.26.45,1.48,2.38,3.88,2.85,3.11.05,18.71,0,20.08,0,.45-.18,2.65-1.16,3.02-2.76-.05-2.17,0-15.39,0-15.96-.01-.07-.44-3.16-4.01-4.29-4.04.06-19.09,0-19.24,0-.03.02-2.94.64-3.72,4.34v15.82Z" />
+              <rect x="15.5" y="11.31" width="1" height="9.42" />
+              <path d="m20.27,11.81h-8.43l3.96-4.42,4.48,4.42Zm-6.2-1h3.76l-2-1.97-1.77,1.97Z" />
+              <path
+                d="m12.3,30.5c-3.02,0-5.56,0-6.41-.03-3.06-.58-4.31-4.13-4.37-4.28l-.03-.16v-4h1v3.91c.18.48,1.3,3.12,3.5,3.54,2.45.05,20.16,0,20.34,0,.07,0,2.63-.29,3.15-3.26.04-1.53,0-3.39,0-3.41l1-.03s.05,1.9,0,3.53c-.65,3.82-4.06,4.16-4.09,4.16-.15,0-8.06.03-14.08.03Z" />
+            </svg></span>
+        </div>
+      </div>
+      <div class="card peach">
+        <h2>{{ rejectedCount }}</h2>
+        <p>Rejected</p>
+        <span>▲ 5% This Week</span>
+        <div class="icon-round">
+          <span><svg xmlns="http://www.w3.org/2000/svg" id="Layer_1" class="icon-col-prim icon-28" data-name="Layer 1"
+              width="32" height="32" viewBox="0 0 32 32">
+              <path
+                d="m6.75,27.76c-1.66,0-3.03,0-3.39-.02-1.37-.19-2.18-1.57-2.21-1.63l-.07-.12v-.13c.01-6.12.04-22.12,0-22.67-.06-.82,1.17-1.5,1.92-1.83l.21-.04h15.59v4.22l.52.59h4.7v9.38l-.56-.07c-.06,0-5.72-.62-8.53,3.27-2.79,3.85-.14,8.09-.03,8.27l.49.77h-.91c-.27,0-4.54.02-7.73.02Zm-4.67-2.04c.18.26.7.93,1.37,1.03.81.03,7.78,0,10.2,0-.73-1.56-1.98-5.25.47-8.63,2.64-3.65,7.29-3.79,8.9-3.71v-7.28h-4.16l-1.06-1.22v-3.59H3.32c-.59.28-1.17.68-1.24.86.05.53.01,19.68,0,22.55Z" />
+              <path d="m20.18,5.92l-.84-.81V.72l5.66,4.92-4.82.28Zm.16-1.24l.22.21,1.93-.11-2.15-1.87v1.77Z" />
+              <path
+                d="m8.38,9.44c-1.56,0-2.83-1.16-2.83-2.59s1.27-2.59,2.83-2.59,2.83,1.16,2.83,2.59-1.27,2.59-2.83,2.59Zm0-4.18c-1.01,0-1.83.71-1.83,1.59s.82,1.59,1.83,1.59,1.83-.71,1.83-1.59-.82-1.59-1.83-1.59Z" />
+              <path
+                d="m12.28,11.82h-1c0-1.36-1.39-2.47-3.1-2.47s-3.1,1.11-3.1,2.47h-1c0-1.91,1.84-3.47,4.1-3.47s4.1,1.56,4.1,3.47Z" />
+              <rect x="14.86" y="4.88" width="1" height="2.33" transform="translate(9.18 21.35) rotate(-89.51)" />
+              <rect x="14.2" y="8.43" width="6.05" height="1" />
+              <rect x="14.11" y="11.32" width="6.05" height="1" />
+              <rect x="9.83" y="14.23" width="8.36" height="1" />
+              <rect x="4.5" y="14.23" width="4.08" height="1" />
+              <rect x="4.5" y="16.97" width="4.08" height="1" />
+              <rect x="9.83" y="16.97" width="4.08" height="1" />
+              <rect x="4.5" y="19.87" width="4.08" height="1" />
+              <rect x="9.74" y="19.87" width="2.68" height="1" />
+              <rect x="9.74" y="22.76" width="2.11" height="1" />
+              <rect x="4.5" y="22.69" width="4.08" height="1" />
+              <g>
+                <path
+                  d="m22.63,30.68c-4.57,0-8.29-3.36-8.29-7.5s3.72-7.5,8.29-7.5,8.29,3.36,8.29,7.5-3.72,7.5-8.29,7.5Z" />
+                <rect x="22.38" y="18.4" width="1" height="9.26" transform="translate(-9.54 24.66) rotate(-48.06)" />
+                <rect x="18" y="22.75" width="9.26" height="1" transform="translate(-9.74 21.07) rotate(-41.91)" />
+              </g>
+            </svg></span>
+        </div>
+      </div>
+      <!-- <div class="card yellow" (click)="openCandidateListModal('draft')">
+      <h2>{{ draft_count }}</h2>
+      <p>Draft</p>
+      <span>▲ Saved Drafts</span>
+      <div class="icon-round">
+        <span><svg xmlns="http://www.w3.org/2000/svg" id="Layer_1" class="icon-col-prim icon-28" data-name="Layer 1"
+          width="32" height="32" viewBox="0 0 32 32">
+          <path
+            d="m13.04,26.53c-3.01,0-5.64,0-6.76-.03-3.29-.63-4.66-3.38-4.72-3.49l-.05-.1V6.69C2.44,2.27,5.99,1.54,6.14,1.51c.16,0,6.77.02,12.41.02,2.96,0,5.64,0,6.99-.03h.08s.08.02.08.02c4.27,1.31,4.77,5.05,4.79,5.21,0,.2-.05,14.09,0,16.05v.06s0,.06,0,.06c-.48,2.35-3.61,3.53-3.74,3.58l-.17.03c-.11,0-7.56.03-13.53.03Zm-10.53-3.86c.26.45,1.48,2.38,3.88,2.85,3.11.05,18.71,0,20.08,0,.45-.18,2.65-1.16,3.02-2.76-.05-2.17,0-15.39,0-15.96-.01-.07-.44-3.16-4.01-4.29-4.04.06-19.09,0-19.24,0-.03.02-2.94.64-3.72,4.34v15.82Z" />
+          <rect x="15.5" y="11.31" width="1" height="9.42" />
+          <path d="m20.27,11.81h-8.43l3.96-4.42,4.48,4.42Zm-6.2-1h3.76l-2-1.97-1.77,1.97Z" />
+          <path
+            d="m12.3,30.5c-3.02,0-5.56,0-6.41-.03-3.06-.58-4.31-4.13-4.37-4.28l-.03-.16v-4h1v3.91c.18.48,1.3,3.12,3.5,3.54,2.45.05,20.16,0,20.34,0,.07,0,2.63-.29,3.15-3.26.04-1.53,0-3.39,0-3.41l1-.03s.05,1.9,0,3.53c-.65,3.82-4.06,4.16-4.09,4.16-.15,0-8.06.03-14.08.03Z" />
+        </svg></span>
+      </div>
+    </div> -->
+
+    </div>
+
+    <!-- UPLOAD SECTION -->
+    <div class="upload-section">
+      <h3 class="headlevel-three mb-3">Upload a Resume</h3>
+      <div class="resume-group">
+        <div class="resume">
+          <button class="gradientBtn" (click)="openResumeModal()">
+            AI Fit Checker
+          </button>
+        </div>
+        <div class="addCandidate">
+          <button class="gradientBtn" (click)="openAddCandidateModal()">
+            Add Candidate
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CANDIDATE LIST SECTION -->
+    <div class="candidate-group">
+      <h2 class="headlevel-three mb-3">Candidate List</h2>
+
+      <div class="search-actions-bar">
+        <div class="search-field">
+          <div class="searchInputGroup">
+            <input type="text" class="search-input" placeholder="Search any fields.." [(ngModel)]="searchQuery"
+              (input)="onSearchInputChange()">
+            <span class="search_icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M9.80541 2.94141C6.01372 2.94141 2.93994 6.01518 2.93994 9.80687C2.93994 13.5986 6.01372 16.6723 9.80541 16.6723C13.5971 16.6723 16.6709 13.5986 16.6709 9.80687C16.6709 6.01518 13.5971 2.94141 9.80541 2.94141ZM1.68994 9.80687C1.68994 5.32482 5.32336 1.69141 9.80541 1.69141C14.2875 1.69141 17.9209 5.32482 17.9209 9.80687C17.9209 14.2889 14.2875 17.9223 9.80541 17.9223C5.32336 17.9223 1.68994 14.2889 1.68994 9.80687Z"
+                  fill="#111827" />
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M14.5727 14.9643C14.8164 14.7199 15.2121 14.7194 15.4565 14.9631L18.3932 17.8922C18.6376 18.136 18.6381 18.5317 18.3944 18.7761C18.1506 19.0205 17.7549 19.021 17.5105 18.7772L14.5738 15.8482C14.3294 15.6044 14.3289 15.2087 14.5727 14.9643Z"
+                  fill="#111827" />
+              </svg>
+            </span>
+          </div>
+          <small *ngIf="searchQuery" class="search-count">
+            {{ filteredCandidatesForDisplay.length }} result(s)
+          </small>
+        </div>
+        <div class="actions-group">
+          <select class="gradientBtn" [(ngModel)]="selectedFilter" (change)="applyCardFilter()">
+            <option value="all">Total Applied</option>
+            <option value="shortlisted">Shortlisted</option>
+            <option value="holded">Holded</option>
+            <option value="rejected">Rejected</option>
+          </select>
+          <button class="gradientBtn" (click)="showFilterModal = true" style="position: relative;">
+            <i class="fa fa-columns"></i> Select Columns
+            <span *ngIf="activeFilterFields.length > 0" style="position: absolute; top: -8px; right: -8px; background: #ff4444; color: white;
+            border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center;
+            justify-content: center; font-size: 12px; font-weight: bold;">
+              {{ activeFilterFields.length }}
+            </span>
+          </button>
+          <button class="gradientBtn" (click)="showDraftTable()">Draft ({{ draft_count }})</button>
+        </div>
+      </div>
+
+      <!-- Search status message -->
+      <div *ngIf="searchQuery && filteredCandidatesForDisplay.length === 0"
+        style="padding: 15px; background: #fff3cd; color: #856404; border-radius: 5px; margin-bottom: 15px; text-align: center;">
+        <strong>No candidates found for:</strong> "{{ searchQuery }}"
+      </div>
+
+      <!-- filter header merged into search-actions-bar above -->
+
+
+
+      <!-- ====== COLUMN SELECTOR MODAL ====== -->
+      <div class="modal-overlay" *ngIf="showFilterModal">
+        <div class="modal-content">
+          <div class="modal-header">
+            <div>
+              <h4 class="headlevel-three mb-0">Select Additional Columns</h4>
+            </div>
+            <button type="button" class="closeicon" (click)="closeFilterModal()">×</button>
+          </div>
+
+          <form [formGroup]="filterForm" class="model-body">
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px;">
+
+              <!-- Last CTC -->
+              <label
+                style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px; border-radius: 5px; transition: background 0.2s;"
+                onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">
+                <input type="checkbox" formControlName="last_ctc_check" (change)="toggleColumn('last_ctc')" />
+                <span>💰 Last CTC</span>
+              </label>
+
+              <!-- Expected CTC -->
+              <label
+                style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px; border-radius: 5px; transition: background 0.2s;"
+                onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">
+                <input type="checkbox" formControlName="exp_ctc_check" (change)="toggleColumn('exp_ctc')" />
+                <span>💵 Expected CTC</span>
+              </label>
+
+              <!-- Total Experience -->
+              <label
+                style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px; border-radius: 5px; transition: background 0.2s;"
+                onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">
+                <input type="checkbox" formControlName="total_experience_check"
+                  (change)="toggleColumn('total_experience')" />
+                <span>⏱️ Total Experience</span>
+              </label>
+
+              <!-- Relevant Experience -->
+              <label
+                style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px; border-radius: 5px; transition: background 0.2s;"
+                onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">
+                <input type="checkbox" formControlName="relevant_experience_check"
+                  (change)="toggleColumn('relevant_experience')" />
+                <span>📊 Relevant Experience</span>
+              </label>
+
+              <!-- Notice Period -->
+              <label
+                style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px; border-radius: 5px; transition: background 0.2s;"
+                onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">
+                <input type="checkbox" formControlName="notice_period_check" (change)="toggleColumn('notice_period')" />
+                <span>📅 Notice Period</span>
+              </label>
+
+              <!-- Organisation -->
+              <label
+                style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px; border-radius: 5px; transition: background 0.2s;"
+                onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">
+                <input type="checkbox" formControlName="present_organisation_check"
+                  (change)="toggleColumn('present_organisation')" />
+                <span>🏢 Organisation</span>
+              </label>
+
+              <!-- Education -->
+              <label
+                style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px; border-radius: 5px; transition: background 0.2s;"
+                onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">
+                <input type="checkbox" formControlName="edu_qualification_check"
+                  (change)="toggleColumn('edu_qualification')" />
+                <span>🎓 Education</span>
+              </label>
+
+              <!-- Recruiter -->
+              <label
+                style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px; border-radius: 5px; transition: background 0.2s;"
+                onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">
+                <input type="checkbox" formControlName="recruiter_name_check"
+                  (change)="toggleColumn('recruiter_name')" />
+                <span>👔 Recruiter</span>
+              </label>
+
+              <!-- Disposition -->
+              <label
+                style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px; border-radius: 5px; transition: background 0.2s;"
+                onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">
+                <input type="checkbox" formControlName="disposition_check" (change)="toggleColumn('disposition')" />
+                <span>✓ Disposition</span>
+              </label>
+
+              <!-- Email Status -->
+              <label
+                style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px; border-radius: 5px; transition: background 0.2s;"
+                onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">
+                <input type="checkbox" formControlName="email_status_check" (change)="toggleColumn('email_status')" />
+                <span>📧 Email Status</span>
+              </label>
+
+              <!-- Interview Date -->
+              <label
+                style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px; border-radius: 5px; transition: background 0.2s;"
+                onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">
+                <input type="checkbox" formControlName="interview_date_check"
+                  (change)="toggleColumn('interview_date')" />
+                <span>📆 Interview Date</span>
+              </label>
+
+              <!-- Interview Stages -->
+              <label
+                style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px; border-radius: 5px; transition: background 0.2s;"
+                onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">
+                <input type="checkbox" formControlName="interview_status_check"
+                  (change)="toggleColumn('interview_status')" />
+                <span>🎯 Interview Stages</span>
+              </label>
+
+              <!-- Offer in Hand -->
+              <label
+                style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px; border-radius: 5px; transition: background 0.2s;"
+                onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">
+                <input type="checkbox" formControlName="offer_in_hand_check" (change)="toggleColumn('offer_in_hand')" />
+                <span>🤝 Offer in Hand</span>
+              </label>
+
+              <!-- DV By -->
+              <label
+                style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px; border-radius: 5px; transition: background 0.2s;"
+                onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">
+                <input type="checkbox" formControlName="dv_by_check" (change)="toggleColumn('dv_by')" />
+                <span>✔️ DV By</span>
+              </label>
+
+              <!-- Organisation Type -->
+              <label
+                style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px; border-radius: 5px; transition: background 0.2s;"
+                onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">
+                <input type="checkbox" formControlName="organisation_type_check"
+                  (change)="toggleColumn('organisation_type')" />
+                <span>🏭 Organisation Type</span>
+              </label>
+
+              <!-- Preferred Location -->
+              <label
+                style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px; border-radius: 5px; transition: background 0.2s;"
+                onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">
+                <input type="checkbox" formControlName="preferred_location_check"
+                  (change)="toggleColumn('preferred_location')" />
+                <span>🌍 Preferred Location</span>
+              </label>
+
+              <!-- Acknowledgement -->
+              <label
+                style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px; border-radius: 5px; transition: background 0.2s;"
+                onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">
+                <input type="checkbox" formControlName="acknowledgement_check"
+                  (change)="toggleColumn('acknowledgement')" />
+                <span>📝 Acknowledgement</span>
+              </label>
+
+              <!-- Process -->
+              <label
+                style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px; border-radius: 5px; transition: background 0.2s;"
+                onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">
+                <input type="checkbox" formControlName="process_check" (change)="toggleColumn('process')" />
+                <span>⚙️ Process</span>
+              </label>
+
+              <!-- Feedback -->
+              <label
+                style="display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 8px; border-radius: 5px; transition: background 0.2s;"
+                onmouseover="this.style.background='#f5f5f5'" onmouseout="this.style.background='transparent'">
+                <input type="checkbox" formControlName="feedback_check" (change)="toggleColumn('feedback')" />
+                <span>💬 Feedback</span>
+              </label>
+
+            </div>
+          </form>
+
+          <!-- Modal Footer -->
+          <div class="model-btn-body">
+            <button class="gradientBtn" (click)="resetFilters()">Reset All</button>
+            <button class="gradientBtn" (click)="applyFilters()">Apply & Save</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== TABLE SECTION ====== -->
+      <div class="table-container">
+        <div class="send-action-bar">
+          <div class="selected-info" *ngIf="selectedCandidatesCount > 0">
+            {{ selectedCandidatesCount }} candidate(s) selected
+          </div>
+          <button class="gradientBtn send-btn" (click)="openEmailModal()" [disabled]="selectedCandidatesCount === 0">
+            Send Email
+          </button>
+        </div>
+        <div class="table-responsive">
+          <div class="common-table">
+            <table class="table table-striped">
+              <thead class="table-dark">
+                <tr>
+                  <th class="select-column">
+                    <div class="th-content">
+                      <input type="checkbox" [checked]="isAllFilteredSelected" (change)="toggleSelectAll($event)" />
+                    </div>
+                  </th>
+                  <th>Req No</th>
+                  <th>Job ID</th>
+                  <th>Job Title</th>
+                  <th>Candidate Name</th>
+                  <th>Mobile Number</th>
+                  <th>Email</th>
+
+                  <th *ngFor="let col of activeFilterFields">
+                    {{ columnDisplayNames[col] }}
+                  </th>
+
+                  <th>Resume</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  *ngFor="let candidate of filteredCandidatesForDisplay | paginate : { itemsPerPage: itemsPerPage, currentPage: currentPage }">
+                  <td>
+                    <input type="checkbox" [checked]="selectedCandidatesSet.has(getCandidateKey(candidate))"
+                      (change)="toggleCandidateSelection(candidate)" />
+                  </td>
+                  <td>{{ candidate.id }}</td>
+                  <td>{{ candidate.job_id || '-' }}</td>
+                  <td>{{ candidate.job_title || '-' }}</td>
+                  <td><strong>{{ candidate.candidate_name }}</strong></td>
+                  <td>{{ candidate.mobile_number }}</td>
+                  <td><a [href]="'mailto:' + candidate.email" style="color: #007bff;">{{ candidate.email }}</a></td>
+
+                  <td *ngFor="let col of activeFilterFields">
+                    <ng-container [ngSwitch]="col">
+                      <ng-container *ngSwitchCase="'last_ctc'">₹{{ candidate.last_ctc }}</ng-container>
+                      <ng-container *ngSwitchCase="'exp_ctc'">₹{{ candidate.exp_ctc }}</ng-container>
+                      <ng-container *ngSwitchCase="'relevant_experience'">{{ candidate.relevant_experience || '-'
+                        }}</ng-container>
+                      <ng-container *ngSwitchCase="'notice_period'">{{ candidate.notice_period || '-' }}</ng-container>
+                      <ng-container *ngSwitchCase="'present_organisation'">{{ candidate.present_organisation || '-'
+                        }}</ng-container>
+                      <ng-container *ngSwitchCase="'edu_qualification'">{{ candidate.edu_qualification || '-'
+                        }}</ng-container>
+                      <ng-container *ngSwitchCase="'email_status'">{{ candidate.email_status || '-' }}</ng-container>
+                      <ng-container *ngSwitchCase="'interview_date'">{{ candidate.interview_date ?
+                        (candidate.interview_date | date : 'dd-MMM-yyyy') : '-' }}</ng-container>
+                      <ng-container *ngSwitchCase="'interview_status'">{{ candidate.interview_stages || '-'
+                        }}</ng-container>
+                      <ng-container *ngSwitchCase="'offer_in_hand'">{{ candidate.offer_in_hand || '-' }}</ng-container>
+                      <ng-container *ngSwitchCase="'dv_by'">{{ candidate.dv_by || '-' }}</ng-container>
+                      <ng-container *ngSwitchCase="'organisation_type'">{{ candidate.organisation_type || '-'
+                        }}</ng-container>
+                      <ng-container *ngSwitchCase="'preferred_location'">{{ candidate.preferred_location || '-'
+                        }}</ng-container>
+                      <ng-container *ngSwitchCase="'acknowledgement'">{{ candidate.acknowledgement || '-'
+                        }}</ng-container>
+                      <ng-container *ngSwitchCase="'process'">{{ candidate.process || '-' }}</ng-container>
+                      <ng-container *ngSwitchCase="'feedback'">{{ candidate.feedback || '-' }}</ng-container>
+                      <ng-container *ngSwitchDefault>{{ candidate[col] || '-' }}</ng-container>
+                    </ng-container>
+                  </td>
+
+                  <td>
+                    <a *ngIf="candidate.resume" [href]="candidate.resume" target="_blank"
+                      class="gradientBtn small linkunset">
+                      View
+                    </a>
+                    <span *ngIf="!candidate.resume" class="text-muted">N/A</span>
+                  </td>
+
+                  <td>
+                    <div class="d-flex gap-2 justify-content-center">
+                      <button class="gradientBtn small" (click)="openEditPopup(candidate)">Edit</button>
+                      <button class="gradientBtn small" (click)="openViewModal(candidate)">View</button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr *ngIf="filteredCandidatesForDisplay.length === 0 && !searchQuery">
+                  <td [attr.colspan]="11 + activeFilterFields.length" class="text-center">No candidates found.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="pagination-wrapper mt-3" *ngIf="filteredCandidatesForDisplay.length > 0">
+          <pagination-controls (pageChange)="currentPage = $event"></pagination-controls>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESUME UPLOAD MODAL -->
+  <div class="modal-overlay fitcheck" *ngIf="showResumeModal">
+    <div class="modal-content">
+      <div class="modal-header d-flex justify-content-between align-items-center">
+        <div>
+          <h4 class="headlevel-three mb-0">Upload Resume</h4>
+        </div>
+        <button type="button" class="closeicon" (click)="closeAllModals()">×</button>
+      </div>
+      <div class="model-body">
+        <p>Upload a resume and enter a job description to get an AI Fit Check score.</p>
+        <div class="upload-section">
+          <label class="gradientBtn">
+            <input type="file" (change)="onResumeFileSelected($event)" hidden />
+            <span class="upload"><i class="fa fa-upload"></i> Upload</span>
+          </label>
+          <div class="file-name">{{ selectedFileName || "No file chosen" }}</div>
+        </div>
+        <hr />
+        <div>
+          <h3 class="headlevel-three">Job Description :</h3>
+          <textarea [(ngModel)]="jobDescription" rows="5" placeholder="Enter job description..."></textarea>
+        </div>
+        <div class="d-flex justify-content-start">
+          <button class="gradientBtn submitBtn" (click)="submitResume()">
+            Submit
+          </button>
+        </div>
+
+        <!-- RESULT MODAL -->
+        <div class="modal-overlay" *ngIf="showJobDescPopup">
+          <div class="modal-content max-wid-750px">
+            <div class="modal-header d-flex justify-content-between align-items-center">
+              <div>
+                <h4 class="headlevel-three mb-0">Resume Filter Result</h4>
+              </div>
+              <button type="button" class="closeicon" (click)="showJobDescPopup = false">×</button>
+            </div>
+            <div class="model-body">
+              <div class="fit-checkerBlock">
+                <div class="fitchecksub">
+                  <div class="text-block">
+                    <h2 class="header">Decision</h2>
+                    <p class="desc">{{ resumeShortList?.Decision }}</p>
+                  </div>
+                  <div class="text-block">
+                    <h2 class="header">Explanation</h2>
+                    <p class="desc">{{ resumeShortList?.Explanation }}</p>
+                  </div>
+                  <div class="text-block" *ngIf="resumeShortList?.SuggestedRoles?.length; else noRoles">
+                    <h2 class="header">Suggested Roles</h2>
+                    <ul *ngIf="resumeShortList?.SuggestedRoles?.length; else noRoles">
+                      <li *ngFor="let role of resumeShortList.SuggestedRoles">{{ role }}</li>
+                    </ul>
+                  </div>
+                  <ng-template #noRoles> <span>Note:</span> No roles suggested.</ng-template>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD CANDIDATE MODAL -->
+  <div class="modal-overlay" *ngIf="showAddCandidateModal">
+    <div class="modal-content large max-height-550">
+      <div class="modal-header d-flex justify-content-between align-items-center">
+        <div>
+          <h4 class="headlevel-three mb-0">Add Candidate</h4>
+        </div>
+        <button type="button" class="closeicon" (click)="closeAllModals()">×</button>
+      </div>
+      <form [formGroup]="candidateForm" (ngSubmit)="submitCandidateForm()">
+        <div class="model-body">
+          <div class="form-grid">
+            <div class="row gy-4">
+              <div class="col-lg-4">
+                <!-- <div class="form-group">
+                  <label>Name (for login) <span class="require">*</span></label>
+                  <input type="text" formControlName="name" placeholder="Enter Login Name" class="input-basic" />
+                </div> -->
+                <div class="form-group">
+                  <label>Date <span class="require">*</span></label>
+                  <input type="date" formControlName="date" class="input-basic" readonly />
+                </div>
+
+
+                <div class="form-group">
+                  <label>Job ID <span class="require">*</span></label>
+                  <select formControlName="job_id" class="input-basic" (change)="onJobChange($event)">
+                    <option value="">Select Job ID</option>
+                    <option *ngFor="let job of jobList" [value]="job.job_id">
+                      {{ job.job_id }} - {{ job.job_title }}
+                    </option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label>Job Title</label>
+                  <input type="text" formControlName="job_title" class="input-basic" readonly />
+                </div>
+
+                <div class="form-group">
+                  <label>Candidate Name <span class="require">*</span></label>
+                  <input type="text" formControlName="candidate_name" placeholder="Enter Full Name"
+                    class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Mobile Number <span class="require">*</span></label>
+                  <input type="text" formControlName="mobile_number" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Email ID <span class="require">*</span></label>
+                  <input type="email" formControlName="email" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Total Experience <span class="require">*</span></label>
+                  <input type="text" formControlName="total_experience" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Relevant Experience <span class="require">*</span></label>
+                  <input type="text" formControlName="relevant_experience" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Present Organisation <span class="require">*</span></label>
+                  <input type="text" formControlName="present_organisation" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Organisation Type</label>
+                  <input type="text" formControlName="organisation_type" class="input-basic" />
+                </div>
+              </div>
+
+              <div class="col-lg-4">
+                <div class="form-group">
+                  <label>Current Location <span class="require">*</span></label>
+                  <input type="text" formControlName="current_location" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Preferred Location <span class="require">*</span></label>
+                  <input type="text" formControlName="preferred_location" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Notice Period <span class="require">*</span></label>
+                  <input type="text" formControlName="notice_period" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Last CTC <span class="require">*</span></label>
+                  <input type="text" formControlName="last_ctc" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Expected CTC <span class="require">*</span></label>
+                  <input type="text" formControlName="exp_ctc" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Offer in Hand</label>
+                  <input type="text" formControlName="offer_in_hand" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Edu Qualification <span class="require">*</span></label>
+                  <input type="text" formControlName="edu_qualification" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Acknowledgement <span class="require">*</span></label>
+                  <input type="text" formControlName="acknowledgement" class="input-basic" />
+                </div>
+              </div>
+
+              <div class="col-lg-4">
+                <div class="form-group">
+                  <label>Recruiter Name <span class="require">*</span></label>
+                  <input type="text" formControlName="recruiter_name" class="input-basic" readonly />
+                </div>
+                <div class="form-group">
+                  <label>Disposition</label>
+                  <input type="text" formControlName="disposition" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Process</label>
+                  <input type="text" formControlName="process" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Email Status</label>
+                  <select formControlName="email_status" class="input-basic">
+                    <option value="">Select Status</option>
+                    <option value="sent">Sent</option>
+                    <option value="not_sent">Not Sent</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Candidate Status <span class="require">*</span></label>
+                  <select formControlName="candidate_status" class="input-basic">
+                    <option value="">Select</option>
+
+                    <option *ngFor="let status of candidateStatusOptions" [value]="status">
+                      {{ status | titlecase }}
+                    </option>
+                  </select>
+                </div>
+
+
+                <div class="form-group">
+                  <label>DV By</label>
+                  <select formControlName="dv_by" class="input-basic">
+                    <option value="">Select</option>
+                    <option value="Krishnakanth ST">Krishnakanth ST</option>
+                    <option value="Aysha Begam J">Aysha Begam J</option>
+                    <option value="Ishwarya K">Ishwarya K</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Interview Date</label>
+                  <input type="date" formControlName="interview_date" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Interview Stages</label>
+                  <select formControlName="interview_stages" class="input-basic">
+                    <option value="">Select Stage</option>
+                    <option *ngFor="let stage of interviewStages" [value]="stage">
+                      {{ stage }}
+                    </option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Recruiter Score</label>
+                  <input type="number" formControlName="recruiter_score" class="input-basic"
+                    placeholder="Enter score (0-100)" min="0" max="100" step="0.01" />
+                </div>
+
+                <div class="form-group">
+                  <label>Resume</label>
+                  <div class="border-box">
+                    <label class="small gradientBtn">
+                      <input type="file" (change)="onFileSelected($event)" hidden />
+                      <span class="upload"><i class="fa fa-upload"></i> Upload</span>
+                    </label>
+                    <span class="file-name">{{ resumeFileName || "No file" }}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-12">
+                <div class="form-group">
+                  <label>Feedback</label>
+                  <textarea formControlName="feedback" class="input-basic" rows="3"></textarea>
+                </div>
+              </div>
+              <!-- <div class="col-lg-12">
+                <div class="form-group">
+                  <label>Job Description (For ATS Score)</label>
+                  <textarea formControlName="job_description" class="input-basic" rows="3"></textarea>
+                </div>
+              </div> -->
+            </div>
+          </div>
+        </div>
+        <div class="model-btn-body d-flex justify-content-between">
+
+          <button type="button" class="gradientBtn" (click)="saveAsDraft()">
+            Add to Draft
+          </button>
+
+          <button class="gradientBtn" type="submit">Add Candidate</button>
+
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- EDIT CANDIDATE MODAL -->
+  <div class="modal-overlay" *ngIf="showUpdateModal">
+    <div class="modal-content large max-height-550">
+      <div class="modal-header d-flex justify-content-between align-items-center">
+        <div>
+          <h4 class="headlevel-three mb-0">Edit Candidate (Req No: {{ selectedCandidateId }})</h4>
+        </div>
+        <button type="button" class="closeicon" (click)="closeAllModals()">×</button>
+      </div>
+      <form [formGroup]="candidateForm" (ngSubmit)="submitCandidateForm()">
+        <div class="model-body">
+          <div class="form-grid">
+            <div class="row gy-4">
+              <div class="col-lg-4 m-0">
+                <div class="form-group">
+                  <label>Candidate Name <span class="require">*</span></label>
+                  <input type="text" formControlName="candidate_name" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Date <span class="require">*</span></label>
+                  <input type="date" formControlName="date" class="input-basic" />
+                </div>
+
+                <div class="form-group">
+                  <label>Job ID <span class="require">*</span></label>
+                  <select formControlName="job_id" class="input-basic" (change)="onJobChange($event)">
+                    <option value="">Select Job ID</option>
+                    <option *ngFor="let job of jobList" [value]="job.job_id">
+                      {{ job.job_id }} - {{ job.job_title }}
+                    </option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label>Job Title</label>
+                  <input type="text" formControlName="job_title" class="input-basic" readonly />
+                </div>
+
+                <div class="form-group">
+                  <label>Mobile Number <span class="require">*</span></label>
+                  <input type="text" formControlName="mobile_number" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Email ID <span class="require">*</span></label>
+                  <input type="email" formControlName="email" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Total Experience <span class="require">*</span></label>
+                  <input type="text" formControlName="total_experience" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Relevant Experience <span class="require">*</span></label>
+                  <input type="text" formControlName="relevant_experience" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Present Organisation <span class="require">*</span></label>
+                  <input type="text" formControlName="present_organisation" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Organisation Type</label>
+                  <input type="text" formControlName="organisation_type" class="input-basic" />
+                </div>
+              </div>
+
+              <div class="col-lg-4 m-0">
+                <div class="form-group">
+                  <label>Current Location <span class="require">*</span></label>
+                  <input type="text" formControlName="current_location" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Preferred Location <span class="require">*</span></label>
+                  <input type="text" formControlName="preferred_location" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Notice Period <span class="require">*</span></label>
+                  <input type="text" formControlName="notice_period" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Last CTC <span class="require">*</span></label>
+                  <input type="text" formControlName="last_ctc" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Expected CTC <span class="require">*</span></label>
+                  <input type="text" formControlName="exp_ctc" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Offer in Hand</label>
+                  <input type="text" formControlName="offer_in_hand" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Edu Qualification <span class="require">*</span></label>
+                  <input type="text" formControlName="edu_qualification" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Acknowledgement <span class="require">*</span></label>
+                  <input type="text" formControlName="acknowledgement" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Candidate Status</label>
+                  <select formControlName="candidate_status" class="input-basic">
+                    <option value="">Select</option>
+                    <option *ngFor="let status of candidateStatusOptions" [value]="status">
+                      {{ status | titlecase }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="col-lg-4 m-0">
+                <div class="form-group">
+                  <label>Recruiter Name <span class="require">*</span></label>
+                  <input type="text" formControlName="recruiter_name" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Disposition</label>
+                  <input type="text" formControlName="disposition" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Process</label>
+                  <input type="text" formControlName="process" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Email Status</label>
+                  <select formControlName="email_status" class="input-basic">
+                    <option value="">Select Status</option>
+                    <option value="sent">Sent</option>
+                    <option value="not_sent">Not Sent</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>DV By</label>
+                  <select formControlName="dv_by" class="input-basic">
+                    <option value="">Select</option>
+                    <option value="Krishnakanth ST">Krishnakanth ST</option>
+                    <option value="Aysha Begam J">Aysha Begam J</option>
+                    <option value="Ishwarya K">Ishwarya K</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Interview Date</label>
+                  <input type="date" formControlName="interview_date" class="input-basic" />
+                </div>
+                <div class="form-group">
+                  <label>Interview Stages</label>
+                  <select formControlName="interview_stages" class="input-basic">
+                    <option value="">Select Stage</option>
+                    <option *ngFor="let stage of interviewStages" [value]="stage">
+                      {{ stage }}
+                    </option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Recruiter Score</label>
+                  <input type="number" formControlName="recruiter_score" class="input-basic"
+                    placeholder="Enter score (0-100)" min="0" max="100" step="0.01" />
+                </div>
+
+                <div class="form-group">
+                  <label>New Resume (Optional)</label>
+                  <div class="border-box">
+                    <label class="small gradientBtn">
+                      <input type="file" (change)="onFileSelected($event)" hidden />
+                      <span class="upload"><i class="fa fa-upload"></i> Upload</span>
+                    </label>
+                    <span class="file-name">{{ resumeFileName || "No new file" }}</span>
+                  </div>
+                  <div class="mt-3" *ngIf="selectedCandidate?.resume">
+                    <a [href]="selectedCandidate.resume" target="_blank" class="gradientBtn small">View Current
+                      Resume</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-12">
+                <div class="form-group">
+                  <label>Feedback</label>
+                  <textarea formControlName="feedback" class="input-basic" rows="3"></textarea>
+                </div>
+              </div>
+              <div class="col-lg-12">
+                <div class="form-group">
+                  <label>Job Description (For ATS Score)</label>
+                  <textarea formControlName="job_description" class="input-basic" rows="3"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="model-btn-body d-flex justify-content-end">
+          <button class="gradientBtn" type="submit">Update Candidate</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- VIEW CANDIDATE MODAL -->
+  <div class="modal-overlay" *ngIf="showViewModal">
+    <div class="modal-content large max-height-550">
+      <div class="modal-header d-flex justify-content-between align-items-center">
+        <div>
+          <h4 class="headlevel-three mb-0">View Candidate Application</h4>
+        </div>
+        <button type="button" class="closeicon" (click)="closeAllModals()">×</button>
+      </div>
+      <div class="model-body">
+        <div class="candidate-informationBlock" *ngIf="selectedCandidate">
+          <div class="candidate-view">
+            <h1 class="headlevel-three"> {{ selectedCandidate.candidate_name }}</h1>
+            <div class="row gy-3">
+              <div class="col-lg-6 bor-line">
+                <p><span class="cus-label">Date </span> : {{ selectedCandidate.date | date : "dd-MM-yyyy" }}</p>
+                <p><span class="cus-label">Job Title </span> : {{ selectedCandidate.job_title || '-' }}</p>
+                <p><span class="cus-label">Job ID </span> : {{ selectedCandidate.job_id || '-' }}</p>
+                <p><span class="cus-label">Mobile Number </span> : {{ selectedCandidate.mobile_number }}</p>
+                <p><span class="cus-label">Email </span> : {{ selectedCandidate.email }}</p>
+                <p><span class="cus-label">Total Experience </span> : {{ selectedCandidate.total_experience }}</p>
+                <p><span class="cus-label">Relevant Experience </span> : {{ selectedCandidate.relevant_experience }}</p>
+                <p><span class="cus-label">Present Organisation </span> : {{ selectedCandidate.present_organisation }}
+                </p>
+                <p><span class="cus-label">Organisation Type </span> : {{ selectedCandidate.organisation_type || '-' }}
+                </p>
+                <p><span class="cus-label">Current Location </span> : {{ selectedCandidate.current_location }}</p>
+                <p><span class="cus-label">Preferred Location </span> : {{ selectedCandidate.preferred_location }}</p>
+                <p><span class="cus-label">Edu Qualification </span> : {{ selectedCandidate.edu_qualification }}</p>
+                <p><span class="cus-label">Acknowledgement </span> : {{ selectedCandidate.acknowledgement }}</p>
+                <p><span class="cus-label">Feedback </span> : {{ selectedCandidate.feedback || '-' }}</p>
+                <p><span class="cus-label">Candidate Status</span> : {{ selectedCandidate.candidate_status }}</p>
+              </div>
+              <div class="col-lg-6">
+                <p><span class="cus-label">Resume : </span>
+                  <a *ngIf="selectedCandidate.resume" [href]="selectedCandidate.resume" target="_blank">
+                    <button class="gradientBtn small">View Resume</button>
+                  </a>
+                  <span *ngIf="!selectedCandidate.resume">N/A</span>
+                </p>
+                <p><span class="cus-label">Notice Period </span> : {{ selectedCandidate.notice_period }}</p>
+                <p><span class="cus-label">Last CTC </span> : {{ selectedCandidate.last_ctc }}</p>
+                <p><span class="cus-label">Expected CTC </span> : {{ selectedCandidate.exp_ctc }}</p>
+                <p><span class="cus-label">Offer in Hand </span> : {{ selectedCandidate.offer_in_hand || '-' }}</p>
+                <hr>
+                <p><span class="cus-label">Recruiter Name </span> : {{ selectedCandidate.recruiter_name }}</p>
+                <p><span class="cus-label">Disposition </span> : {{ selectedCandidate.disposition || '-' }}</p>
+                <p><span class="cus-label">Process </span> : {{ selectedCandidate.process || '-' }}</p>
+                <p><span class="cus-label">Email status </span> : {{ selectedCandidate.email_status || '-' }}</p>
+                <p><span class="cus-label">DV By </span> : {{ selectedCandidate.dv_by || '-' }}</p>
+                <p><span class="cus-label">Interview Date </span> : {{ selectedCandidate.interview_date | date :
+                  "dd-MM-yyyy" }}</p>
+                <p><span class="cus-label">Interview Stages </span> : {{ selectedCandidate.interview_stages || '-' }}
+                </p>
+                <p><span class="cus-label">ATS Score </span> : {{ selectedCandidate.ats_score || '-' }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIT CHECK MODAL -->
+  <div class="modal-overlay" *ngIf="showFitcheckModal">
+    <div class="modal-content">
+      <div class="modal-header d-flex justify-content-between align-items-center">
+        <div>
+          <h4 class="headlevel-three mb-0">AI Fit Checker for {{ selectedCandidate?.candidate_name }}</h4>
+        </div>
+        <button type="button" class="closeicon" (click)="closeAllModals()">×</button>
+      </div>
+      <div class="model-body">
+        <form [formGroup]="fitCheckForm" (ngSubmit)="onSubmitFitCheck()">
+          <input formControlName="candidate_id" hidden type="number" />
+          <div class="form-group flex-column mt-3">
+            <label class="d-block mb-2 font-weight-700">Job Description</label>
+            <textarea formControlName="job_description" class="form-control w-100 mt-0 textarea-font" rows="5"
+              placeholder="Paste job description here..."></textarea>
+          </div>
+          <button type="submit" class="gradientBtn mt-3" [disabled]="loading">
+            {{ loading ? "Checking..." : "Check Fit" }}
+          </button>
+        </form>
+
+        <div *ngIf="result" class="table-container mt-4">
+          <div class="table-responsive">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Field</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let key of objectKeys(result)">
+                  <td class="text-left">{{ key }}</td>
+                  <td class="text-left">
+                    <ng-container *ngIf="isArray(result[key]); else notArray">
+                      <ul>
+                        <li *ngFor="let item of result[key]">{{ item }}</li>
+                      </ul>
+                    </ng-container>
+                    <ng-template #notArray>{{ result[key] }}</ng-template>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div *ngIf="errorMessage" class="alert alert-danger mt-3">{{ errorMessage }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CANDIDATE LIST MODAL (from cards) -->
+  <div class="modal-overlay" *ngIf="showCandidateListModal">
+    <div class="modal-content large max-height-550">
+      <div class="modal-header d-flex justify-content-between align-items-center">
+        <div>
+          <h4 class="headlevel-three mb-0">{{ candidateListModalTitle }}</h4>
+        </div>
+        <button type="button" class="closeicon" (click)="showCandidateListModal = false">×</button>
+      </div>
+      <div class="model-body">
+        <div class="table-container">
+          <div class="table-responsive">
+            <table class="table table-striped">
+              <thead class="table-dark">
+                <tr>
+                  <th>S.No</th>
+                  <th>Job ID</th>
+                  <th>Job Title</th>
+                  <th>Name</th>
+                  <th>Recruiter</th>
+                  <th>Email</th>
+                  <th>Mobile</th>
+                  <th>Disposition</th>
+                  <th *ngIf="isDraftListView">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  *ngFor="let candidate of filteredCandidates | paginate : { itemsPerPage: itemsPerPage, currentPage: currentPage }; let i = index">
+                  <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+                  <td>{{ candidate.job_id || '-' }}</td>
+                  <td>{{ candidate.job_title || '-' }}</td>
+                  <td>{{ candidate.candidate_name }}</td>
+                  <td>{{ candidate.recruiter_name }}</td>
+                  <td>{{ candidate.email }}</td>
+                  <td>{{ candidate.mobile_number }}</td>
+                  <td>{{ candidate.disposition }}</td>
+                  <td *ngIf="isDraftListView">
+                    <div class="d-flex gap-2">
+                      <button type="button" class="gradientBtn small" (click)="openEditPopup(candidate)">Edit</button>
+                      <button type="button" class="gradientBtn small danger" (click)="deleteDraftCandidate(candidate)">
+                        Delete
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr *ngIf="filteredCandidates.length === 0">
+                  <td [attr.colspan]="isDraftListView ? 9 : 8" class="text-center">No candidates found for this
+                    category.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination-wrapper mt-3">
+            <pagination-controls (pageChange)="currentPage = $event"></pagination-controls>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMAIL COMPOSER MODAL -->
+  <div class="modal-overlay" *ngIf="showEmailModal">
+    <div class="modal-content email-modal">
+      <div class="modal-header d-flex justify-content-between align-items-center">
+        <div>
+          <h4 class="headlevel-three mb-0">Send Emails</h4>
+          <p class="modal-subtitle">Configure individual emails for each candidate</p>
+        </div>
+        <button type="button" class="closeicon" (click)="closeEmailModal()">×</button>
+      </div>
+      <div class="model-body email-modal-body">
+        <div class="email-composer">
+          <div class="email-sidebar">
+            <div class="sidebar-header">
+              <h4>Candidates</h4>
+              <span class="candidate-count">{{ emailBatches.length }}</span>
+            </div>
+            <div class="candidates-list-container">
+              <div *ngFor="let batch of emailBatches; let i = index" class="candidate-card"
+                [class.active]="batchEditIndex === i" [class.completed]="isBatchComplete(batch)" (click)="editBatch(i)">
+                <div class="candidate-card-top">
+                  <span class="candidate-index">{{ i + 1 }}</span>
+                  <div class="candidate-info">
+                    <p class="candidate-name">{{ batch.candidateName }}</p>
+                    <p class="candidate-email">{{ batch.candidateEmail }}</p>
+                  </div>
+                  <span class="status-icon" *ngIf="isBatchComplete(batch)">✓</span>
+                </div>
+                <div class="candidate-card-bottom">
+                  <span class="template-badge">{{ batch.templateType }}</span>
+                  <span class="stage-badge" *ngIf="batch.selectedInterviewStage">{{ batch.selectedInterviewStage
+                    }}</span>
+                  <span class="progress-indicator" [class.done]="isBatchComplete(batch)"></span>
+                </div>
+              </div>
+            </div>
+            <div class="sidebar-footer">
+              <div class="progress-bar">
+                <div class="progress-fill" [style.width.%]="getCompletionPercentage()"></div>
+              </div>
+              <p class="progress-text">{{ getCompletedCount() }} of {{ emailBatches.length }} completed</p>
+            </div>
+          </div>
+
+          <div class="email-editor" *ngIf="batchEditIndex !== null; else emptyState">
+            <div class="editor-candidate-info">
+              <div>
+                <h4>{{ emailBatches[batchEditIndex].candidateName }}</h4>
+                <p>{{ emailBatches[batchEditIndex].candidateEmail }}</p>
+              </div>
+              <div class="badge-role">{{ emailBatches[batchEditIndex].templateType }}</div>
+            </div>
+
+            <div class="template-type-selector">
+              <label>Email Type:</label>
+              <div class="tab-group">
+                <button class="tab-btn" *ngFor="let type of availableTemplateTypes"
+                  [class.active]="currentEmailTab === type" (click)="changeEmailTab(type)">
+                  {{ type }}
+                </button>
+              </div>
+            </div>
+
+            <div class="form-field"
+              *ngIf="batchEditIndex !== null && emailBatches[batchEditIndex].availableRounds.length > 0">
+              <label>Interview Stage <span class="required">*</span></label>
+              <select class="input-basic" [(ngModel)]="emailBatches[batchEditIndex].selectedInterviewStage"
+                (change)="onInterviewStageChange()">
+                <option value="">Select Interview Stage</option>
+                <option *ngFor="let round of emailBatches[batchEditIndex].availableRounds" [value]="round">
+                  {{ round }}
+                </option>
+              </select>
+              <small class="text-muted" *ngIf="!emailBatches[batchEditIndex].selectedInterviewStage">
+                Please select an interview stage for this email
+              </small>
+            </div>
+            <div class="form-field"
+              *ngIf="batchEditIndex !== null && emailBatches[batchEditIndex].availableRounds.length === 0">
+              <label>Interview Stage</label>
+              <input type="text" class="input-basic" value="No rounds available for this job" readonly />
+              <small class="text-muted">No interview rounds configured for job: {{ emailBatches[batchEditIndex].jobTitle
+                }}</small>
+            </div>
+
+            <div class="templates-section">
+              <label>Templates:</label>
+              <button class="templates-btn" (click)="toggleTemplatesDropdown()">Choose Template</button>
+              <div class="templates-menu" *ngIf="showTemplatesDropdown">
+                <div class="template-item" *ngFor="let template of getCurrentTemplatesList()"
+                  (click)="applyTemplateToCurrentBatch(template)">
+                  <div class="template-header">
+                    <div class="template-subject">{{ template.subject }}</div>
+                    <div class="template-date">{{ template.created_at | date:'MMM dd, yyyy' }}</div>
+                  </div>
+                  <div class="template-preview">{{ template.body | slice:0:80 }}...</div>
+                </div>
+                <div class="template-item empty" *ngIf="getCurrentTemplatesList().length === 0">
+                  <span>No templates available</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label>Subject <span class="required">*</span></label>
+              <input type="text" [(ngModel)]="emailSubject" placeholder="Enter email subject" />
+            </div>
+            <div class="form-field">
+              <label>Body <span class="required">*</span></label>
+              <textarea [(ngModel)]="emailBody" rows="8" placeholder="Write your email content"></textarea>
+            </div>
+
+            <div class="editor-actions">
+              <button class="btn btn-primary" (click)="saveBatch()"
+                [disabled]="!emailSubject || !emailBody || (batchEditIndex !== null && emailBatches[batchEditIndex].availableRounds.length > 0 && !emailBatches[batchEditIndex].selectedInterviewStage)">
+                Save
+              </button>
+              <button class="btn btn-secondary" (click)="nextBatchEdit()"
+                *ngIf="batchEditIndex < emailBatches.length - 1">
+                Save & Next
+              </button>
+              <button class="btn btn-outline" (click)="cancelBatchEdit()">Cancel</button>
+            </div>
+          </div>
+          <ng-template #emptyState>
+            <div class="empty-state">
+              <h4>Select a candidate</h4>
+              <p>Click on a candidate from the list to compose their email</p>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+      <div class="model-btn-body email-footer">
+        <button class="btn btn-outline-secondary" (click)="closeEmailModal()">Cancel</button>
+        <button class="gradientBtn" (click)="sendAllBatchEmails()"
+          [disabled]="hasIncompleteBatches() || !emailBatches.length">
+          Send All Emails
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,345 @@
+<div class="dashboard-wrapper" style="margin-top:65px;">
+    <!-- Header -->
+    <div class="header-section">
+        <div class="icon-box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+        </div>
+        <h2>Subscription Dashboard</h2>
+    </div>
+
+
+    <!-- Graph Section -->
+    <div class="dashboard-card chart-card" *ngIf="!isLoading && invoices.length > 0">
+        <div class="chart-container">
+            <highcharts-chart [Highcharts]="Highcharts" [options]="chartOptions"></highcharts-chart>
+        </div>
+    </div>
+
+    <div *ngIf="!isLoading && invoices.length === 0" class="dashboard-card" style="text-align: center; color: #999;">
+        <p>No subscription events to display yet.</p>
+    </div>
+
+    <!-- History Table -->
+    <div class="dashboard-card" *ngIf="invoices.length > 0">
+        <div class="card-header">
+            <h3>Billing History</h3>
+            <span class="record-count">{{ invoices.length }} records found</span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="classic-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Invoice Info</th>
+                        <th scope="col">Plan Details</th>
+                        <th scope="col" class="text-center">Plan Status</th>
+                        <th scope="col" class="text-end">Setup Fee</th>
+                        <th scope="col" class="text-end">Total Amount</th>
+                        <th scope="col" class="text-center">Status</th>
+                        <th scope="col" class="text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let inv of invoices">
+                        <td>
+                            <strong>{{ inv.invoice_number }}</strong><br>
+                            <div style="margin-top: 0.5rem;">
+                                <span class="text-muted small" style="display:block;">Issued: {{ inv.issued_date |
+                                    date:'mediumDate' }}</span>
+                                <span class="text-muted small" style="display:block;">Due: {{ inv.due_date |
+                                    date:'mediumDate' }}</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="plan-detail-group">
+                                <div *ngIf="inv.hrms_qty > 0">
+                                    <span class="fw-bold">HRMS Plan</span>
+                                    <span class="text-muted small">({{ inv.hrms_qty }} Users)</span>
+                                </div>
+                                <div *ngIf="inv.ats_qty > 0">
+                                    <span class="fw-bold">ATS Plan</span>
+                                    <span class="text-muted small">({{ inv.ats_qty }} Users)</span>
+                                </div>
+                                <div *ngIf="inv.addon_hrms_qty > 0 || inv.addon_ats_qty > 0" class="addon-block">
+                                    <span style="color: #2e7d32; font-weight: 700; font-size: 0.8rem;">+ Addons</span>
+                                    <div style="margin-left: 0.25rem;">
+                                        <span *ngIf="inv.addon_hrms_qty > 0" class="text-muted small"
+                                            style="display:block;">HRMS: {{ inv.addon_hrms_qty }} Users</span>
+                                        <span *ngIf="inv.addon_ats_qty > 0" class="text-muted small"
+                                            style="display:block;">ATS: {{ inv.addon_ats_qty }} Users</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="text-center">
+                            <span class="status-pill" [ngClass]="{
+                                'status-active': inv.plan_status === 'Active',
+                                'status-upcoming': inv.plan_status === 'Upcoming',
+                                'status-expired': inv.plan_status === 'Expired'
+                            }">
+                                {{ inv.plan_status }}
+                            </span>
+                        </td>
+                        <td class="text-end">
+                            <span *ngIf="inv.one_time_installation_fee > 0">
+                                &#8377;{{ inv.one_time_installation_fee | number:'1.2-2' }}
+                            </span>
+                            <span *ngIf="!inv.one_time_installation_fee || inv.one_time_installation_fee == 0">-</span>
+                        </td>
+                        <td class="text-end">
+                            <strong>&#8377;{{ inv.grand_total | number:'1.2-2' }}</strong>
+                        </td>
+                        <td class="text-center">
+                            <span class="status-pill" [ngClass]="{
+                                'status-paid': inv.status === 'Paid',
+                                'status-pending': inv.status === 'Pending', 
+                                'status-overdue': inv.status === 'Overdue'
+                            }">
+                                {{ inv.status }}
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-outline-primary"
+                                (click)="openInvoiceDetail(inv)">View</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- INVOICE DETAIL (PRINTABLE) MODAL -->
+    <div class="modal-overlay" *ngIf="showInvoiceDetailModal">
+        <div class="modal-content" style="max-width: 900px; width: 95%;">
+            <div class="modal-header d-flex justify-content-between align-items-center mb-3">
+                <h3 style="margin:0;">Invoice Details</h3>
+                <div>
+                    <button class="btn btn-success me-2" (click)="downloadInvoice()">Download PDF</button>
+                    <button class="btn btn-secondary" (click)="closeInvoiceModals()">Close</button>
+                </div>
+            </div>
+            <div class="modal-body" style="background: #fdfdfd;">
+
+                <!-- INVOICE TEMPLATE START -->
+                <div id="invoice-content"
+                    style="padding: 40px; background: white; border: 1px solid #eee; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;">
+
+                    <!-- Header -->
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 50px;">
+                        <div>
+                            <!-- Replace with your actual Logo URL -->
+                            <img src="https://fuoday-s3-bucket.s3.ap-south-1.amazonaws.com/Thikse/thikse.png"
+                                alt="Fuoday" style="height: 150px; width: 200px; margin-bottom: 15px;">
+                        </div>
+                        <div style="text-align: right;">
+                            <h2 style="font-size: 2.5rem; color: #333; margin: 0;">INVOICE</h2>
+                            <p style="margin: 5px 0; color: #777;"># {{ currentInvoice?.invoice_number }}</p>
+                            <p style="margin: 5px 0;"><strong>Issued:</strong> {{ currentInvoice?.issued_date |
+                                date:'mediumDate' }}</p>
+                            <p style="margin: 5px 0;"><strong>Due:</strong> {{ currentInvoice?.due_date |
+                                date:'mediumDate' }}</p>
+                        </div>
+                    </div>
+
+                    <!-- From / To -->
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 40px;">
+                        <div style="width: 45%;">
+                            <h5 style="border-bottom: 2px solid #eee; padding-bottom: 10px; color: #555;">From:</h5>
+                            <p style="margin: 0; font-weight: bold;">Fuoday Solutions Pvt Ltd</p>
+                            <p style="margin: 5px 0; color: #666;">123 Tech Park, Innovation Street</p>
+                            <p style="margin: 5px 0; color: #666;">Chennai, India 600001</p>
+                            <p style="margin: 5px 0; color: #666;">contact&#64;fuoday.com</p>
+                        </div>
+                        <div style="width: 45%;">
+                            <h5 style="border-bottom: 2px solid #eee; padding-bottom: 10px; color: #555;">To:</h5>
+                            <!-- Admin Details -->
+                            <p style="margin: 0; font-weight: bold;">{{ currentInvoice?.admin_user?.company_name ||
+                                'Client Company' }} <span
+                                    *ngIf="!currentInvoice?.admin_user?.company_name && adminData?.company_name">({{
+                                    adminData?.company_name }})</span></p>
+                            <p style="margin: 5px 0; color: #666;">{{ currentInvoice?.admin_user?.name ||
+                                adminData?.name }}</p>
+                            <p style="margin: 5px 0; color: #666;">{{ currentInvoice?.admin_user?.address ||
+                                adminData?.address }}</p>
+                            <p style="margin: 5px 0; color: #666;">{{ currentInvoice?.admin_user?.email ||
+                                adminData?.email }}</p>
+                        </div>
+                    </div>
+
+                    <!-- Pre-calculate metrics -->
+                    <ng-container *ngIf="calculateInvoiceDetails(currentInvoice) as m">
+                        <!-- Items Table -->
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+                            <thead>
+                                <tr style="background-color: #f8f9fa;">
+                                    <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">
+                                        Description</th>
+                                    <th style="padding: 12px; text-align: center; border-bottom: 2px solid #ddd;">Qty
+                                        (Users)</th>
+                                    <th style="padding: 12px; text-align: right; border-bottom: 2px solid #ddd;">Price
+                                    </th>
+                                    <th style="padding: 12px; text-align: right; border-bottom: 2px solid #ddd;">Total
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- PLAN ITEMS -->
+                                <tr *ngIf="currentInvoice?.hrms_qty > 0">
+                                    <td style="padding: 12px; border-bottom: 1px solid #eee;">
+                                        <strong>HRMS Plan</strong><br>
+                                        <small style="color: #777;">Duration: {{ currentInvoice?.duration_value }} {{
+                                            currentInvoice?.duration_type }}</small>
+                                    </td>
+                                    <td style="padding: 12px; text-align: center; border-bottom: 1px solid #eee;">{{
+                                        currentInvoice?.hrms_qty }}</td>
+                                    <td style="padding: 12px; text-align: right; border-bottom: 1px solid #eee;">&#8377;
+                                        {{ currentInvoice?.hrms_price | number:'1.2-2' }}</td>
+                                    <td style="padding: 12px; text-align: right; border-bottom: 1px solid #eee;">
+                                        &#8377; {{ (currentInvoice?.hrms_qty * currentInvoice?.hrms_price *
+                                        (currentInvoice?.duration_type === 'Years' ? 12 : (currentInvoice?.duration_type
+                                        === 'Days' ? 0.033 : 1)) * currentInvoice?.duration_value) | number:'1.2-2' }}
+                                    </td>
+                                </tr>
+                                <tr *ngIf="currentInvoice?.ats_qty > 0">
+                                    <td style="padding: 12px; border-bottom: 1px solid #eee;">
+                                        <strong>ATS Plan</strong><br>
+                                        <small style="color: #777;">Duration: {{ currentInvoice?.duration_value }} {{
+                                            currentInvoice?.duration_type }}</small>
+                                    </td>
+                                    <td style="padding: 12px; text-align: center; border-bottom: 1px solid #eee;">{{
+                                        currentInvoice?.ats_qty }}</td>
+                                    <td style="padding: 12px; text-align: right; border-bottom: 1px solid #eee;">&#8377;
+                                        {{ currentInvoice?.ats_price | number:'1.2-2' }}</td>
+                                    <td style="padding: 12px; text-align: right; border-bottom: 1px solid #eee;">
+                                        &#8377; {{ (currentInvoice?.ats_qty * currentInvoice?.ats_price *
+                                        (currentInvoice?.duration_type === 'Years' ? 12 : (currentInvoice?.duration_type
+                                        === 'Days' ? 0.033 : 1)) * currentInvoice?.duration_value) | number:'1.2-2' }}
+                                    </td>
+                                </tr>
+                                <tr *ngIf="currentInvoice?.one_time_installation_fee > 0">
+                                    <td style="padding: 12px; border-bottom: 1px solid #eee;">
+                                        <strong>One Time Installation Fee</strong>
+                                    </td>
+                                    <td style="padding: 12px; text-align: center; border-bottom: 1px solid #eee;">1</td>
+                                    <td style="padding: 12px; text-align: right; border-bottom: 1px solid #eee;">&#8377;
+                                        {{ currentInvoice?.one_time_installation_fee | number:'1.2-2' }}</td>
+                                    <td style="padding: 12px; text-align: right; border-bottom: 1px solid #eee;">
+                                        &#8377; {{ currentInvoice?.one_time_installation_fee | number:'1.2-2' }}
+                                    </td>
+                                </tr>
+
+                                <!-- PLAN TOTALS (if applicable) -->
+                                <ng-container *ngIf="m.planBase > 0">
+                                    <tr>
+                                        <td colspan="3"
+                                            style="padding: 8px 12px; text-align: right; font-weight: bold; background-color: #f5f5f5;">
+                                            Plan Subtotal:</td>
+                                        <td
+                                            style="padding: 8px 12px; text-align: right; font-weight: bold; background-color: #f5f5f5;">
+                                            &#8377; {{ m.planBase | number:'1.2-2' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"
+                                            style="padding: 8px 12px; text-align: right; font-weight: bold; background-color: #f5f5f5;">
+                                            Plan GST (18%):</td>
+                                        <td
+                                            style="padding: 8px 12px; text-align: right; font-weight: bold; background-color: #f5f5f5;">
+                                            &#8377; {{ m.planGst | number:'1.2-2' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"
+                                            style="padding: 8px 12px; text-align: right; font-weight: bold; background-color: #f5f5f5;">
+                                            Plan Total:</td>
+                                        <td
+                                            style="padding: 8px 12px; text-align: right; font-weight: bold; background-color: #f5f5f5;">
+                                            &#8377; {{ m.planTotal | number:'1.2-2' }}</td>
+                                    </tr>
+                                    <!-- Add spacer if addons exist -->
+                                    <tr *ngIf="m.addonBase > 0">
+                                        <td colspan="4" style="height: 20px;"></td>
+                                    </tr>
+                                </ng-container>
+
+                                <!-- ADDON ITEMS -->
+                                <tr *ngIf="currentInvoice?.addon_total_amount > 0">
+                                    <td style="padding: 12px; border-bottom: 1px solid #eee;">
+                                        <strong>Addon Charges</strong><br>
+                                        <small style="color: #777;">
+                                            Addon Users (HRMS: {{ currentInvoice?.addon_hrms_qty || 0 }}, ATS: {{
+                                            currentInvoice?.addon_ats_qty || 0 }})
+                                        </small>
+                                    </td>
+                                    <td style="padding: 12px; text-align: center; border-bottom: 1px solid #eee;">1</td>
+                                    <td style="padding: 12px; text-align: right; border-bottom: 1px solid #eee;">&#8377;
+                                        {{ m.addonBase | number:'1.2-2' }}</td>
+                                    <td style="padding: 12px; text-align: right; border-bottom: 1px solid #eee;">
+                                        &#8377; {{ m.addonBase | number:'1.2-2' }}
+                                    </td>
+                                </tr>
+
+                                <!-- ADDON TOTALS -->
+                                <ng-container *ngIf="m.addonBase > 0">
+                                    <tr>
+                                        <td colspan="3"
+                                            style="padding: 8px 12px; text-align: right; font-weight: bold; background-color: #f0f8ff;">
+                                            Addon Subtotal:</td>
+                                        <td
+                                            style="padding: 8px 12px; text-align: right; font-weight: bold; background-color: #f0f8ff;">
+                                            &#8377; {{ m.addonBase | number:'1.2-2' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"
+                                            style="padding: 8px 12px; text-align: right; font-weight: bold; background-color: #f0f8ff;">
+                                            Addon GST (18%):</td>
+                                        <td
+                                            style="padding: 8px 12px; text-align: right; font-weight: bold; background-color: #f0f8ff;">
+                                            &#8377; {{ m.addonGst | number:'1.2-2' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"
+                                            style="padding: 8px 12px; text-align: right; font-weight: bold; background-color: #f0f8ff;">
+                                            Addon Total:</td>
+                                        <td
+                                            style="padding: 8px 12px; text-align: right; font-weight: bold; background-color: #f0f8ff;">
+                                            &#8377; {{ m.addonTotal | number:'1.2-2' }}</td>
+                                    </tr>
+                                    <!-- Spacer for Grand Total -->
+                                    <tr style="height: 20px;">
+                                        <td colspan="4"></td>
+                                    </tr>
+
+                                    <!-- GRAND TOTAL ROW -->
+                                    <tr>
+                                        <td colspan="3"
+                                            style="padding: 15px 12px; text-align: right; border-top: 2px solid #333;">
+                                            <strong
+                                                style="font-size: 1.2rem; color: #2e7d32; white-space: nowrap;">Grand
+                                                Total (Plan + Addon):</strong>
+                                        </td>
+                                        <td style="padding: 15px 12px; text-align: right; border-top: 2px solid #333;">
+                                            <strong
+                                                style="font-size: 1.2rem; color: #2e7d32; white-space: nowrap;">&#8377;
+                                                {{ currentInvoice?.grand_total | number:'1.2-2' }}</strong>
+                                        </td>
+                                    </tr>
+                                </ng-container>
+                            </tbody>
+                        </table>
+                    </ng-container>
+
+                    <!-- Footer -->
+                    <div style="margin-top: 50px; text-align: center; color: #999; font-size: 0.9rem;">
+                        <p>Thank you for your business!</p>
+                        <p>This is a computer-generated invoice.</p>
+
+                    </div>
+                    <!-- INVOICE TEMPLATE END -->
+
+                </div>
+            </div>
+        </div>
+    </div>

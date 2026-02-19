@@ -1,0 +1,38 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Notifications</h3>
+    <div>
+      <button class="btn btn-sm btn-outline-primary me-2" (click)="markAllAsRead()">Mark all as read</button>
+      <button class="btn btn-sm btn-outline-danger" (click)="clearAll()">Clear all</button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && notifications.length === 0" class="alert alert-info">
+    No notifications found.
+  </div>
+
+  <div class="list-group" *ngIf="!loading && notifications.length > 0">
+    <a *ngFor="let notification of notifications" 
+       (click)="navigateTo(notification)"
+       class="list-group-item list-group-item-action flex-column align-items-start"
+       [class.list-group-item-light]="notification.read_at">
+      <div class="d-flex w-100 justify-content-between align-items-start">
+        <div>
+          <h5 class="mb-1" [class.fw-bold]="!notification.read_at">{{ notification.title }}</h5>
+          <p class="mb-1 mb-0">{{ notification.message }}</p>
+          <small class="text-muted" *ngIf="!notification.read_at">Unread</small>
+        </div>
+        <div class="text-end">
+          <small class="text-muted d-block">{{ notification.created_at | date:'short' }}</small>
+          <button class="btn btn-sm btn-outline-danger mt-2" (click)="deleteNotification($event, notification.id)">Delete</button>
+        </div>
+      </div>
+    </a>
+  </div>
+</div>

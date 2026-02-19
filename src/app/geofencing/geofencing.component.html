@@ -1,0 +1,64 @@
+<div class="container">
+  <h2>Office Locations – Geo Fence</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="geo-form">
+    <input type="hidden" formControlName="id" />
+
+    <label>Office Name</label>
+    <input formControlName="name" placeholder="Enter office name" />
+
+    <label>Latitude</label>
+    <input formControlName="latitude" readonly />
+
+    <label>Longitude</label>
+    <input formControlName="longitude" readonly />
+
+    <label>Radius (Meters)</label>
+    <input formControlName="radius_meters" placeholder="100" />
+
+    <button type="submit">{{ editMode ? 'Update' : 'Create' }}</button>
+    <button type="button" (click)="reset()" *ngIf="editMode">Cancel</button>
+  </form>
+  <div class="map-wrapper">
+  <!-- Location search -->
+  <input
+    id="placeSearch"
+    type="text"
+    placeholder="Search office location"
+    class="map-search"
+  />
+
+  <!-- GPS button -->
+  <button type="button" class="gps-btn" (click)="useCurrentLocation()">
+    📍 Use Current Location
+  </button>
+
+  <div id="map" style="height: 400px;"></div>
+</div>
+
+  <table class="geo-table mt-20px">
+    <thead>
+      <tr>
+        <th>S.No</th>
+        <th>Office</th>
+        <th>Lat</th>
+        <th>Long</th>
+        <th>Radius</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let loc of locations; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ loc.name }}</td>
+        <td>{{ loc.latitude }}</td>
+        <td>{{ loc.longitude }}</td>
+        <td>{{ loc.radius_meters }}</td>
+        <td>
+          <button (click)="edit(loc)">Edit</button>
+          <button (click)="remove(loc.id!)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

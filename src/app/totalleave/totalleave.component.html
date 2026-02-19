@@ -1,0 +1,65 @@
+<div class="container mb-5">
+  <div class="mb-4">
+    <h1 class="h3">{{ isEditMode ? 'Update Leave Type' : 'Add New Leave Type' }}</h1>
+  </div>
+
+  <form (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+      <label for="type" class="form-label">Type</label>
+      <input type="text" class="form-control" id="type" name="type" [(ngModel)]="leaveData.type" />
+    </div>
+
+    <div class="mb-3">
+      <label for="total" class="form-label">Total</label>
+      <input type="text" class="form-control" id="total" name="total" [(ngModel)]="leaveData.total" />
+    </div>
+
+    <div class="mb-3">
+      <label for="period" class="form-label">Period</label>
+      <input type="text" class="form-control" id="period" name="period" [(ngModel)]="leaveData.period" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+      {{ isEditMode ? 'Update Leave Type' : 'Save Leave Type' }}
+    </button>
+    <button *ngIf="isEditMode" type="button" class="btn btn-secondary ms-2" (click)="cancelEdit()">
+      Cancel
+    </button>
+  </form>
+
+  <hr class="my-5" />
+
+  <h2 class="h4 mb-3">Leave Type Records</h2>
+  <div class="table-responsive">
+    <table class="table table-striped table-bordered table-hover align-middle">
+      <thead class="thead-dark">
+        <tr>
+          <th scope="col">Type</th>
+          <th scope="col">Total</th>
+          <th scope="col">Period</th>
+          <th scope="col" style="width: 150px">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let leave of leaves">
+          <td>{{ leave.type }}</td>
+          <td>{{ leave.total }}</td>
+          <td>{{ leave.period }}</td>
+          <td>
+            <div class="d-flex gap-2">
+              <button class="btn btn-sm btn-info me-1" (click)="startEdit(leave)">
+                Edit
+              </button>
+              <button class="btn btn-sm btn-danger" (click)="deleteLeaveType(leave.id)">
+                Delete
+              </button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="leaves.length === 0">
+          <td colspan="4" class="text-center text-muted">No leave records found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

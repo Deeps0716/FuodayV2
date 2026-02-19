@@ -1,0 +1,204 @@
+<div class="org-chart-container">
+    <h1 class="org-chart-title" style="text-align: center;">Our Team Chart</h1>
+
+    <div class="tree">
+        <ul>
+            <li>
+                <!-- Root Node -->
+                <div class="org-node root-node" (click)="onNodeClick(orgData)">
+                    <div class="node-badge">
+                        {{ orgData.name }}
+                        <span (click)="editRootDetails($event)" style="cursor: pointer; margin-left: 8px;"
+                            title="Edit Name">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                            </svg>
+                        </span>
+                    </div>
+
+
+
+                    <button class="expand-btn" (click)="onExpandClick($event, orgData)">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="18" height="18" rx="9" fill="#3FA2F6" />
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M9 5C9.27614 5 9.5 5.22386 9.5 5.5V12.5C9.5 12.7761 9.27614 13 9 13C8.72386 13 8.5 12.7761 8.5 12.5V5.5C8.5 5.22386 8.72386 5 9 5Z"
+                                fill="white" />
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M5 9C5 8.72386 5.22386 8.5 5.5 8.5H12.5C12.7761 8.5 13 8.72386 13 9C13 9.27614 12.7761 9.5 12.5 9.5H5.5C5.22386 9.5 5 9.27614 5 9Z"
+                                fill="white" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Children -->
+                <ul *ngIf="orgData.children && orgData.children.length">
+                    <ng-container
+                        *ngTemplateOutlet="recursiveList; context:{ $implicit: orgData.children }"></ng-container>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- Recursive Template -->
+<ng-template #recursiveList let-children>
+    <li *ngFor="let node of children">
+        <div class="org-node" (click)="onNodeClick(node)">
+            <div class="node-avatar">
+                <img *ngIf="node.avatar; else nodeInitial" [src]="node.avatar" [alt]="node.name">
+                <ng-template #nodeInitial>
+                    <div class="initial-avatar" [style.background-color]="getAvatarColor(node.name)"
+                        style="width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                        {{ getInitial(node.name) }}
+                    </div>
+                </ng-template>
+            </div>
+            <div class="node-info">
+                <div class="node-name">{{ node.name }}</div>
+                <div class="node-title">{{ node.title }}</div>
+                <div class="node-team" *ngIf="node.team">{{ node.team }}</div>
+            </div>
+
+
+
+
+            <button class="expand-btn" (click)="onExpandClick($event, node)">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="18" height="18" rx="9" fill="#3FA2F6" />
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M9 5C9.27614 5 9.5 5.22386 9.5 5.5V12.5C9.5 12.7761 9.27614 13 9 13C8.72386 13 8.5 12.7761 8.5 12.5V5.5C8.5 5.22386 8.72386 5 9 5Z"
+                        fill="white" />
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M5 9C5 8.72386 5.22386 8.5 5.5 8.5H12.5C12.7761 8.5 13 8.72386 13 9C13 9.27614 12.7761 9.5 12.5 9.5H5.5C5.22386 9.5 5 9.27614 5 9Z"
+                        fill="white" />
+                </svg>
+            </button>
+        </div>
+
+        <ul *ngIf="node.children && node.children.length">
+            <ng-container *ngTemplateOutlet="recursiveList; context:{ $implicit: node.children }"></ng-container>
+        </ul>
+    </li>
+</ng-template>
+
+<!-- Add Member Modal -->
+<div class="modal-overlay" *ngIf="isModalOpen" (click)="closeModal()">
+    <div class="modal-container" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+            <h3>Add Team Member</h3>
+            <button class="close-btn" (click)="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="search-box">
+                <input type="text" placeholder="Search by name or designation..." (input)="onSearch($event)">
+            </div>
+            <div class="user-list">
+                <div class="user-item" *ngFor="let user of filteredUsers" (click)="toggleSelection(user)"
+                    [class.selected]="isUserSelected(user)" [class.already-added]="isMemberAlreadyAdded(user)"
+                    [style.background-color]="isUserSelected(user) ? '#e6fffa' : (isMemberAlreadyAdded(user) ? '#f5f5f5' : 'white')"
+                    [style.border-color]="isUserSelected(user) ? '#38b2ac' : '#eee'"
+                    [style.opacity]="isMemberAlreadyAdded(user) ? '0.6' : '1'"
+                    [style.cursor]="isMemberAlreadyAdded(user) ? 'not-allowed' : 'pointer'"
+                    style="display: flex; align-items: center; padding: 10px; border: 1px solid #eee; margin-bottom: 8px; border-radius: 8px;">
+
+                    <!-- Checkbox for visual selection -->
+                    <div class="selection-checkbox" style="margin-right: 10px;">
+                        <input type="checkbox" [checked]="isUserSelected(user)" [disabled]="isMemberAlreadyAdded(user)"
+                            style="pointer-events: none;">
+                    </div>
+
+                    <div class="user-avatar">
+                        <img *ngIf="user.employee_details?.profile_photo; else initialAvatar"
+                            [src]="user.employee_details?.profile_photo" alt="">
+                        <ng-template #initialAvatar>
+                            <div class="initial-avatar"
+                                [style.background-color]="getAvatarColor(user.employee_details?.emp_name || user.name)"
+                                style="width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                                {{ getInitial(user.employee_details?.emp_name || user.name) }}
+                            </div>
+                        </ng-template>
+                    </div>
+                    <div class="user-details" style="flex: 1; margin-left: 10px;">
+                        <span class="name" style="display: block; font-weight: bold;">{{ user.employee_details?.emp_name
+                            || user.name }}</span>
+                        <span class="role" style="display: block; font-size: 0.8em; color: gray;">{{
+                            user.employee_details?.designation || user.role || 'No Designation' }}</span>
+                        <span class="dept" style="display: block; font-size: 0.8em; color: gray;">{{
+                            user.employee_details?.department || user.group || 'No Department' }}</span>
+                    </div>
+                </div>
+                <div class="no-users" *ngIf="filteredUsers.length === 0" style="padding: 20px; text-align: center;">
+                    No available users found.
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer"
+            style="padding: 15px; border-top: 1px solid #eee; display: flex; justify-content: flex-end;">
+            <button class="btn-cancel" (click)="closeModal()"
+                style="margin-right: 10px; padding: 8px 16px; border: 1px solid #ccc; background: white; border-radius: 4px; cursor: pointer;">Cancel</button>
+            <button class="btn-primary" [disabled]="selectedUsers.length === 0" (click)="addSelectedMembers()"
+                style="padding: 8px 16px; background: #3FA2F6; color: white; border: none; border-radius: 4px; cursor: pointer;"
+                [style.opacity]="selectedUsers.length === 0 ? 0.6 : 1">
+                Add Selected ({{ selectedUsers.length }})
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Root Details Modal -->
+<div class="modal-overlay" *ngIf="isEditRootModalOpen" (click)="closeEditRootModal()">
+    <div class="modal-container" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+            <h3>Edit Company Details</h3>
+            <button class="close-btn" (click)="closeEditRootModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label>Company Name <span style="color: red;">*</span></label>
+                <input type="text" [(ngModel)]="tempRootData.name" class="form-control"
+                    placeholder="Enter Company Name">
+            </div>
+            <div class="form-group" style="margin-top: 15px;">
+                <label>Title (Optional)</label>
+                <input type="text" [(ngModel)]="tempRootData.title" class="form-control"
+                    placeholder="Enter Title (e.g., Headquarters)">
+            </div>
+        </div>
+        <div class="modal-footer" style="padding: 15px; text-align: right;">
+            <button class="btn-cancel" (click)="closeEditRootModal()"
+                style="margin-right: 10px; padding: 8px 16px; border: 1px solid #ccc; background: white; border-radius: 4px; cursor: pointer;">Cancel</button>
+            <button class="btn-primary" (click)="updateRootDetails()"
+                style="padding: 8px 16px; background: #3FA2F6; color: white; border: none; border-radius: 4px; cursor: pointer;">Update</button>
+        </div>
+    </div>
+</div>
+<!-- DELETE CONFIRMATION MODAL -->
+<div class="delete-modal-overlay" *ngIf="showDeletePopup">
+    <div class="modal-content logout-confirmation-modal">
+        <div class="modal-header">
+            <h3 class="headlevel-three">Confirm Delete</h3>
+        </div>
+        <div class="modal-body">
+            <div class="delete-warning">
+                <div class="warning-content" style="text-align: center; width: 100%;">
+                    <h4>Are you sure you want to delete this member?</h4>
+                    <p>
+                        This action cannot be undone.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer" style="justify-content: center;">
+            <button type="button" class="btn-cancel-modal" (click)="cancelDeleteNode()">
+                Cancel
+            </button>
+            <button type="button" class="btn-delete-modal" (click)="confirmDeleteNode()">
+                Delete
+            </button>
+        </div>
+    </div>
+</div>

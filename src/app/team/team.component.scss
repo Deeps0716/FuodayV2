@@ -1,0 +1,594 @@
+@use "./../../styles.scss" as *;
+
+// --- Responsive Breakpoint Variables ---
+$xs-min: 320px;
+$xs-max: 574px;
+$sm-min: 576px;
+$sm-max: 767px;
+$md-min: 768px;
+$md-max: 991px;
+$lg-min: 992px;
+$lg-max: 1199px;
+$xl-min: 1200px;
+$xl-max: 1399px;
+
+// --- Max-width convenience variables ---
+$xs-max: 575px; // All small phones (< 576px)
+$sm-max-full: 767px; // All standard smartphones and below
+$md-max-full: 991px; // All tablets and below
+
+.teamBlock {
+  .team {
+    .profile-banner {
+      // background: url('../../assets/images/fuoday/bg/welbg.png') center / cover;
+      background-position: center top;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+
+      // Tablet
+      @media (min-width: $md-min) and (max-width: $md-max) {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+      }
+      // Standard Smartphone
+      @media (min-width: $sm-min) and (max-width: $sm-max) {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+        padding: 15px;
+      }
+      // Small Phone
+      @media (min-width: $xs-min) and (max-width: $xs-max) {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+        padding: 15px;
+      }
+
+      .profile-img {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 20px;
+
+        @media (max-width: $md-max-full) { // Stacks on tablet and below
+          margin-right: 0;
+        }
+
+        @media (max-width: $sm-max-full) { // Smaller image on phones
+          width: 80px;
+          height: 80px;
+        }
+      }
+
+      .profile-details {
+        display: flex;
+        flex-direction: column;
+        .txt-bold {
+          font-weight: bold;
+          font-size: 0.9rem;
+        }
+
+        @media (max-width: $md-max-full) { // Center text when stacked
+          align-items: center;
+        }
+      }
+    }
+    .custom-tab {
+      border: 1px solid #ccc;
+      background-color: white;
+      border-radius: 30px;
+      overflow: hidden;
+      padding: 5px 10px;
+      justify-content: space-between;
+
+      // Make tabs scrollable on smaller screens
+      @media (min-width: $xs-min) and (max-width: $xs-max) {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+      }
+
+      @media (min-width: $xs-min) and (max-width: $xs-max) {
+        padding: 5px;
+      }
+    }
+
+    .custom-tab .nav-link {
+      border: none;
+      color: black;
+      font-weight: 500;
+      padding: 8px 20px;
+      transition: 0.3s;
+      cursor: pointer;
+      white-space: nowrap; // Prevent text wrapping
+
+      // Tablet
+      @media (min-width: $md-min) and (max-width: $md-max) {
+        padding: 8px 18px;
+      }
+      // Standard Smartphone
+      @media (min-width: $sm-min) and (max-width: $sm-max) {
+        padding: 8px 15px;
+      }
+      // Small Phone
+      @media (min-width: $xs-min) and (max-width: $xs-max) {
+        padding: 6px 12px;
+        font-size: 14px;
+      }
+    }
+
+    .custom-tab .nav-link.active {
+      text-decoration: none;
+      font-weight: bold;
+      color: white;
+      border-radius: 10px;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .custom-tab .nav-item:last-child .nav-link {
+      padding: 8px 12px;
+    }
+
+    .tab-content {
+      margin: 20px auto;
+      border-radius: 12px;
+
+      @media (max-width: $sm-max-full) {
+        margin: 15px auto;
+      }
+    }
+    // Team Tree
+
+    .teamTreeBlock {
+    }
+
+    // Report
+    .direct-reports {
+    }
+
+    .report-card {
+      border: 1px solid #00000050;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 15px;
+      background: linear-gradient(to right, #f9f9f9, #fefefe);
+      position: relative;
+    }
+
+    .report-initial {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background-color: #6c757d;
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 30px;
+      font-weight: bold;
+    }
+
+    .report-card .name {
+      font-weight: 600;
+    }
+
+    .report-card .label {
+      font-weight: 600;
+    }
+    // Project
+    .projectBlock {
+      .projectHead {
+        // h1{
+        //   font-size: 20px;
+        //   margin-bottom: 20px;
+        //   color: #0d6efd;
+        // }
+      }
+      .project-card {
+        padding: 20px;
+        border-radius: 10px;
+        border: 1px solid gray;
+        background: linear-gradient(
+          279deg,
+          rgb(241, 243, 247) 0%,
+          rgb(252, 253, 254) 100%
+        );
+
+        @media (max-width: $sm-max-full) {
+          padding: 15px;
+        }
+
+        .card-pro-body {
+          .group-cont {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+          }
+          .smallhead {
+            margin-bottom: 0;
+            font-weight: 500;
+          }
+          .mainhead {
+            margin-bottom: 0;
+            font-weight: 500;
+          }
+          .small-main {
+            font-size: 14px;
+          }
+        }
+
+        .project-group {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          h2 {
+            font-size: 20px;
+
+            @media (max-width: $sm-max-full) {
+              font-size: 18px;
+            }
+          }
+          .projectmemGrp {
+            display: flex;
+            margin-bottom: 10px;
+            .projectmem {
+            }
+            .card-small {
+              border: 1px solid;
+              border-radius: 5px;
+              width: 25px;
+              height: 25px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              &.lit-blue {
+                background: #d2f0ff;
+              }
+              &.lit-orange {
+                background: #fabcb5;
+              }
+              &.lit-voilent {
+                background: #e5c7e0;
+              }
+              &.lit-yel {
+                background: #ffe075;
+              }
+            }
+          }
+          .desc-last {
+            p {
+              // color:#1a4aef;
+              text-align: center;
+              margin-bottom: 0;
+            }
+          }
+          .app-grp {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            p {
+              margin-bottom: 0;
+            }
+          }
+        }
+        .timegrp {
+          display: flex;
+          background: #d1d7e8;
+          padding: 0 10px;
+          border-radius: 50px;
+          align-items: center;
+          margin-bottom: 5px;
+          span {
+            margin-right: 5px;
+            display: flex;
+          }
+          p {
+            margin-bottom: 0px;
+          }
+
+          @media (max-width: $xs-max) {
+             padding: 0 8px;
+             p {
+               font-size: 14px;
+             }
+          }
+        }
+      }
+    }
+
+    // Department
+
+    .departmentBlock {
+      .department-main {
+        .depart-box {
+          border: 1px solid gray;
+          padding: 20px;
+          background: linear-gradient(to right, #f9f9f9, #fefefe);
+          border-radius: 10px;
+          display: flex;
+          justify-content: space-between;
+
+          @media (max-width: $sm-max-full) {
+             flex-direction: column;
+             gap: 15px;
+             align-items: flex-start;
+          }
+
+          .depart {
+            display: flex;
+            justify-content: space-between;
+          }
+          .custom-select-wrapper {
+            position: relative;
+            width: 250px;
+
+            @media (max-width: $sm-max-full) {
+               width: 100%;
+            }
+          }
+
+          .custom-select-wrapper select {
+            padding-right: 2.5rem;
+          }
+
+          .dropdown-icon {
+            position: absolute;
+            top: 50%;
+            right: 10px;
+            pointer-events: none;
+            transform: translateY(-50%);
+            color: #6c757d;
+            transition: transform 0.2s ease;
+          }
+
+          .rotate-up {
+            transform: translateY(-50%) rotate(180deg);
+          }
+          .badge-count {
+            padding: 5px 10px;
+            border: 1px solid;
+            border-radius: 5px;
+            background: #072aee;
+            color: #fff;
+            font-weight: 500;
+          }
+        }
+      }
+    }
+  }
+}
+
+.table-container {
+  padding: 1rem;
+  overflow-x: auto;
+
+  @media (max-width: $sm-max-full) {
+    padding: 0.5rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: $head-thikse-font2;
+
+    thead {
+      // background-color: #d7e7f7;
+
+      th {
+        padding: 10px;
+        text-align: left;
+        font-weight: 500;
+        font-size: 18px;
+        // border-bottom: 2px solid #ccc;
+
+        @media (max-width: $sm-max-full) {
+           padding: 8px;
+           font-size: 16px;
+        }
+        @media (max-width: $xs-max) {
+           font-size: 14px;
+           padding: 8px 6px;
+           white-space: nowrap;
+        }
+      }
+    }
+
+    tbody {
+      tr {
+        border-bottom: 2px solid #e7e7e7;
+        &:hover {
+          background-color: #f9f9f9;
+        }
+        td {
+          padding: 10px;
+          font-size: 16px;
+
+          @media (max-width: $sm-max-full) {
+            padding: 8px;
+            font-size: 14px;
+          }
+          @media (max-width: $xs-max) {
+             padding: 8px 6px;
+             white-space: nowrap;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Chart
+
+.org-chart-container {
+  display: flex;
+  // justify-content: center; /* Center the chart on the page */
+  padding: 20px;
+  overflow-x: auto; /* Allow horizontal scrolling if chart is wide */
+  // justify-content: center;
+
+  @media (max-width: $sm-max-full) {
+    padding: 10px;
+  }
+}
+
+.org-chart-root {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: flex; /* If multiple root elements, arrange them */
+  /* For a single root, flex is not strictly necessary but good for consistency */
+  flex-direction: column; /* If roots should stack or if only one root */
+  align-items: center; /* Center the single root or the column of roots */
+}
+
+/* Style the first-level node-container (direct children of org-chart-root > li)
+   to ensure it doesn't have padding for an incoming connector from a non-existent parent. */
+.org-chart-root > li > app-tree-node > .node-container {
+  padding-top: 0;
+}
+/* Hide the upward connector line for the very root nodes */
+.org-chart-root > li > app-tree-node > .node-container > .node-card::before {
+  display: none; /* If you had an upward connector defined */
+}
+
+// Business Partner (Copied from previous example, applying responsiveness)
+.businesspartner {
+  .mainBlock {
+    box-shadow: rgba(6, 24, 44, 0.4) 0px 0px 0px 2px,
+      rgb(6 24 44 / 55%) 0px 4px 6px -1px,
+      rgba(255, 255, 255, 0.08) 0px 1px 0px inset;
+    border-radius: 20px;
+    padding: 20px;
+    height: 300px;
+
+    // Tablet
+    @media (min-width: $md-min) and (max-width: $md-max) {
+      height: auto;
+      padding: 25px 20px;
+    }
+    // Standard Smartphone
+    @media (min-width: $sm-min) and (max-width: $sm-max) {
+      height: auto;
+      padding: 20px 15px;
+    }
+    // Small Phone
+    @media (min-width: $xs-min) and (max-width: $xs-max) {
+      height: auto;
+      padding: 20px 15px;
+    }
+
+    .blockPlace {
+      .client-header {
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+      }
+      .para-max {
+        max-width: 900px;
+      }
+    }
+  }
+}
+
+.carousel-control-next-icon,
+.carousel-control-prev-icon {
+  border-radius: 50px;
+  width: 35px;
+  height: 35px;
+
+  // Standard Smartphone
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    width: 30px;
+    height: 30px;
+  }
+  // Small Phone
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    width: 30px;
+    height: 30px;
+  }
+}
+.businesspartner {
+  .carousel-item-next,
+  .carousel-item-prev,
+  .carousel-item.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .business-para {
+    margin-bottom: 0;
+    margin-left: 44px;
+    font-size: 20px;
+    font-weight: 600;
+
+    // Tablet
+    @media (min-width: $md-min) and (max-width: $md-max) {
+      margin-left: 0;
+      text-align: center;
+      font-size: 18px;
+    }
+    // Standard Smartphone
+    @media (min-width: $sm-min) and (max-width: $sm-max) {
+      margin-left: 0;
+      text-align: center;
+      font-size: 16px;
+    }
+    // Small Phone
+    @media (min-width: $xs-min) and (max-width: $xs-max) {
+      margin-left: 0;
+      text-align: center;
+      font-size: 16px;
+    }
+  }
+}
+
+// Team Main Class (Copied from previous example)
+.overall-detail {
+  display: flex;
+  align-items: center;
+  column-gap: 10px;
+  border-bottom: 1px solid;
+  padding: 5px 10px;
+  &:last-child {
+    border-bottom: unset;
+  }
+  .first-letter {
+    .circle {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0000ff8f;
+      color: $white-color;
+      font-family: $head-thikse-font2;
+
+      // Small Phone
+      @media (min-width: $xs-min) and (max-width: $xs-max) {
+        width: 30px;
+        height: 30px;
+      }
+    }
+  }
+  .desc {
+    .detail {
+      display: flex;
+      flex-direction: column;
+      align-content: flex-start;
+      align-items: flex-start;
+    }
+  }
+}

@@ -1,0 +1,1805 @@
+@use "./../../styles.scss" as *;
+
+
+$xs-min: 320px;
+$xs-max: 574px;
+$sm-min: 576px;
+$sm-max: 767px;
+$md-min: 768px;
+$md-max: 991px;
+$lg-min: 992px;
+$lg-max: 1199px;
+$xl-min: 1200px;
+$xl-max: 1399px;
+
+.tab-container {
+  display: flex;
+  background-color: #d9f3ff; // light blue
+  padding: 10px;
+  border-radius: 12px;
+  gap: 20px;
+  align-items: center;
+
+  // Tablet Range
+  @media (min-width: $md-min) and (max-width: $md-max) {
+    gap: 15px;
+    padding: 10px 15px;
+    overflow-x: auto;
+  }
+
+  // Mobile Ranges (XS + SM)
+  @media (max-width: $sm-max) {
+    gap: 10px;
+    padding: 8px;
+    overflow-x: auto;
+  }
+}
+
+.tab {
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  color: black;
+  white-space: nowrap; // Prevent wrapping on small screens
+
+  &.active {
+    background: linear-gradient(to bottom, #1a73e8, #0044cc);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  // Mobile Ranges
+  @media (max-width: $sm-max) {
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+}
+
+.tabSelect {
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  color: black;
+  white-space: nowrap;
+
+  &.active {
+    background: linear-gradient(to bottom, #1a73e8, #0044cc);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  // Mobile Ranges
+  @media (max-width: $sm-max) {
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+}
+
+.tab-content {
+  display: flex;
+  background-color: #d9f3ff; // light blue
+  padding: 10px;
+  border-radius: 12px;
+  gap: 20px;
+  align-items: center;
+
+  @media (max-width: $md-max) {
+    overflow-x: auto;
+  }
+}
+
+// Badge Carousel Styles
+.badge-carousel {
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 100%;
+}
+
+.carousel-nav {
+  flex-shrink: 0;
+  z-index: 2;
+
+  // Hide nav arrows on tablets and mobile, let them swipe
+  @media (max-width: $md-max) {
+    display: none;
+  }
+}
+
+.nav-btn {
+  background: rgba(26, 115, 232, 0.8);
+  border: none;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+  &:hover {
+    background: rgba(26, 115, 232, 1);
+    transform: scale(1.1);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.badge-slider {
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  display: flex !important;
+  gap: 15px;
+  padding: 10px 15px;
+  flex: 1;
+
+  // Hide scrollbar
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  // Adjust gap on smaller screens
+  @media (max-width: $sm-max) {
+    gap: 10px;
+    padding: 10px 5px;
+  }
+}
+
+.imageBadge-one.d-badge {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 10px;
+  min-width: 120px;
+  flex-shrink: 0;
+  padding: 15px;
+  border-radius: 12px;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background: #ffffff;
+  }
+
+  // Tablet Range
+  @media (min-width: $md-min) and (max-width: $md-max) {
+    min-width: 110px;
+    padding: 12px;
+    margin: 0 8px;
+  }
+
+  // Mobile Ranges
+  @media (max-width: $sm-max) {
+    min-width: 100px;
+    padding: 10px;
+    margin: 0 5px;
+  }
+
+  .badge-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 10px;
+
+    img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 10px;
+      border: 3px solid #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+      // Tablet Range
+      @media (min-width: $md-min) and (max-width: $md-max) {
+        width: 70px;
+        height: 70px;
+      }
+
+      // Mobile Ranges
+      @media (max-width: $sm-max) {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 8px;
+      }
+    }
+
+    .award {
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      color: #333;
+      margin-bottom: 5px;
+
+      // Mobile Ranges
+      @media (max-width: $sm-max) {
+        font-size: 12px;
+      }
+    }
+
+    .badge-count {
+      position: absolute;
+      top: 5px;
+      right: 15px;
+      background-color: #ff4444;
+      color: white;
+      border-radius: 50%;
+      width: 25px;
+      height: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+
+      // Mobile Ranges
+      @media (max-width: $sm-max) {
+        width: 20px;
+        height: 20px;
+        font-size: 10px;
+        right: 10px;
+        top: 5px;
+      }
+    }
+  }
+
+  .badge-actions {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+
+    .edit-badge-btn {
+      background: linear-gradient(135deg, #007bff, #0056b3);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 4px rgba(0, 123, 255, 0.3);
+
+      &:hover {
+        background: linear-gradient(135deg, #0056b3, #004085);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(0, 123, 255, 0.4);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+
+      i {
+        font-size: 11px;
+      }
+
+      // Mobile Ranges
+      @media (max-width: $sm-max) {
+        padding: 6px 10px;
+        font-size: 11px;
+      }
+    }
+  }
+
+  .badge-edit-icon {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    background: rgba(26, 115, 232, 0.9);
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+
+    &:hover {
+      background: rgba(26, 115, 232, 1);
+      transform: scale(1.1);
+    }
+
+    // On touch devices, might want this always visible or handled differently
+    @media (max-width: $md-max) {
+      opacity: 1; // Always show on smaller screens as hover isn't reliable
+      background: rgba(26, 115, 232, 1); // Solid color
+    }
+  }
+
+  &:hover .badge-edit-icon {
+    opacity: 1;
+  }
+}
+
+.no-badges-message {
+  text-align: center;
+  padding: 40px 20px;
+  color: #666;
+  font-style: italic;
+
+  p {
+    margin: 0;
+    font-size: 14px;
+  }
+}
+
+// Inline Badge Edit Styles
+.inline-badge-edit {
+  background: #f8f9fa;
+  border-radius: 12px;
+  border: 2px solid #e9ecef;
+  margin-top: 20px;
+  overflow: hidden;
+
+  .edit-header {
+    background: linear-gradient(135deg, #1a73e8, #0056b3);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    h3 {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+
+      // Mobile Ranges
+      @media (max-width: $sm-max) {
+        font-size: 16px;
+      }
+    }
+
+    .close-edit-btn {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      padding: 5px;
+      border-radius: 4px;
+      transition: background 0.3s ease;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+    }
+  }
+}
+
+.inline-badge-edit {
+  .edit-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding: 25px;
+
+    // Tablet Range - Switch to 1 column if cramped, or keep 2 with smaller gap
+    @media (min-width: $md-min) and (max-width: $md-max) {
+      gap: 20px;
+      padding: 20px;
+    }
+
+    // Mobile Ranges - Stacking is necessary
+    @media (max-width: $sm-max) {
+      grid-template-columns: 1fr;
+      gap: 25px;
+      padding: 15px;
+    }
+  }
+}
+
+.inline-badge-edit {
+  .current-badge-preview {
+    h4 {
+      margin: 0 0 20px 0;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+
+      i {
+        color: #1a73e8;
+      }
+    }
+
+    .badge-preview-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      border: 2px solid #e9ecef;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+      img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 50%;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .badge-info {
+        h5 {
+          margin: 0 0 10px 0;
+          color: #333;
+          font-size: 18px;
+          font-weight: 600;
+        }
+
+        p {
+          margin: 5px 0;
+          color: #666;
+          font-size: 14px;
+
+          &.badge-count-display {
+            font-weight: 600;
+            color: #1a73e8;
+          }
+
+          &.badge-date {
+            font-size: 12px;
+            color: #999;
+          }
+        }
+      }
+    }
+  }
+
+  .edit-form-section {
+    h4 {
+      margin: 0 0 20px 0;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+
+      i {
+        color: #1a73e8;
+      }
+    }
+  }
+}
+
+.current-badge-section {
+  h4 {
+    color: #333;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+
+    i {
+      color: #1a73e8;
+    }
+  }
+
+  .badge-preview-card {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #e9ecef;
+
+    .preview-badge {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+
+      .current-badge-image {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .badge-overlay {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+
+        .count-badge {
+          background: #ff4444;
+          color: white;
+          border-radius: 50%;
+          width: 30px;
+          height: 30px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 12px;
+          font-weight: bold;
+          box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+      }
+    }
+
+    .badge-details {
+      text-align: center;
+
+      h5 {
+        margin: 0 0 15px 0;
+        color: #333;
+        font-size: 18px;
+      }
+
+      .badge-meta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 8px 0;
+        color: #666;
+        font-size: 14px;
+
+        i {
+          color: #1a73e8;
+          width: 16px;
+        }
+      }
+    }
+  }
+}
+
+.edit-form-section {
+  h4 {
+    color: #333;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+
+    i {
+      color: #1a73e8;
+    }
+  }
+}
+
+.enhanced-edit-form {
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+
+    // Mobile Ranges (Combined SM and XS for 1 column layout)
+    @media (max-width: $sm-max) {
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+  }
+
+  .edit-form {
+    .form-group {
+      margin-bottom: 20px;
+
+      label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #333;
+        font-size: 14px;
+
+        i {
+          color: #1a73e8;
+          width: 16px;
+        }
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+        transition: border-color 0.3s ease;
+
+        &:focus {
+          outline: none;
+          border-color: #1a73e8;
+          box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.1);
+        }
+      }
+
+      .form-text {
+        font-size: 12px;
+        color: #666;
+        margin-top: 5px;
+      }
+
+      .error-message {
+        color: #dc3545;
+        font-size: 12px;
+        margin-top: 5px;
+      }
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 30px;
+
+      // XS Mobile Range - Stack buttons if needed, or just make them full width
+      @media (min-width: $xs-min) and (max-width: $xs-max) {
+        flex-direction: column-reverse; // Cancel at bottom often preferred on mobile
+        gap: 10px;
+
+        .btn {
+          width: 100%;
+        }
+      }
+
+      .btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &.btn-secondary {
+          background: #6c757d;
+          color: white;
+
+          &:hover {
+            background: #5a6268;
+          }
+        }
+
+        &.btn-primary {
+          background: #1a73e8;
+          color: white;
+
+          &:hover:not(:disabled) {
+            background: #1557b0;
+          }
+
+          &:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+          }
+        }
+
+        &.btn-danger {
+          background: #dc3545;
+          color: white;
+
+          &:hover {
+            background: #c82333;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Plus icon button styling
+.add-badge-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .plus-icon {
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1;
+  }
+}
+
+// General Block
+
+.generalBlock {
+  .activity {
+    .welcome {
+      margin-bottom: 20px;
+    }
+
+    .background-container {
+      background-size: cover;
+      background-position: center;
+      border-radius: 15px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      // Tablet and Mobile Ranges - Stack content
+      @media (max-width: $md-max) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 12px;
+      }
+
+      // Tablet and Mobile Ranges - Stack content
+      @media (min-width: $xs-min) and (max-width: $xs-max) {
+        gap: 10px;
+        align-items: center;
+      }
+
+      .inside {
+        display: flex;
+
+        .content {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+
+          @media (min-width: $xs-min) and (max-width: $xs-max) {
+            gap: 5px;
+          }
+
+          p {
+            max-width: 670px;
+
+            // Tablet and Mobile - ensure text doesn't overflow container if stacked
+            @media (max-width: $md-max) {
+              max-width: 100%;
+            }
+          }
+        }
+      }
+
+      .right-img {
+        .table-img {
+          width: 250px;
+
+          // Mobile Ranges
+          @media (max-width: $sm-max) {
+            width: 100%;
+            max-width: 200px; // Limit size on very small screens
+            margin: 0 auto; // Center it
+          }
+
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+          }
+        }
+      }
+    }
+  }
+
+  .checkbox {
+    border-radius: 10px;
+    margin-top: 35px;
+    padding: 20px;
+
+    @media (min-width:$xs-min) and (max-width:$sm-max) {
+      margin-top: 0px;
+      padding: 12px;
+
+      .loginclick {
+        .time-calculation {
+          .time-display {
+            h2 {
+              font-size: 18px;
+              margin-bottom: 0;
+            }
+
+            .time-space {
+              font-size: 16px;
+            }
+          }
+        }
+      }
+    }
+
+    .loginclick {
+      .imgBlock {
+        display: flex;
+        justify-content: center;
+
+        .imgGroup {
+
+          // width: 200px;
+          // height: 200px;
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+        }
+      }
+
+      .time-calculation {
+        .time-display {
+          text-align: center;
+          margin-top: 10px;
+          color: $text-color-light;
+
+          .time-space {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+          }
+        }
+
+        .status-txt {
+          margin-bottom: 0px !important;
+        }
+
+        .timerBlock {
+          display: flex;
+          flex-direction: column;
+          gap: 5px;
+        }
+      }
+    }
+
+    .btn-block {
+      display: flex;
+      justify-content: center;
+
+      // Unified Pill Container
+      .unified-pill {
+        display: flex;
+        align-items: center;
+        border-radius: 50px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        padding: 0;
+        border: none;
+
+        // Gradients applied to the container
+        &.gradient-green {
+          background: #56f068;
+          background: linear-gradient(177deg, rgb(47, 231, 69) 0%, rgb(5, 117, 5) 100%);
+          border-bottom: 2px solid rgba(12, 187, 58, 0.7);
+        }
+
+        &.gradient-red {
+          background: #f06856;
+          background: linear-gradient(177deg, rgb(231, 47, 47) 0%, rgb(117, 5, 5) 100%);
+          border-bottom: 2px solid rgba(187, 12, 12, 0.7);
+        }
+
+        &:hover {
+          transform: translateY(-1px);
+          box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        // Inner Buttons
+        button {
+          background: transparent;
+          border: none;
+          color: white;
+          font-weight: 600;
+          outline: none;
+          cursor: pointer;
+          padding: 8px 20px;
+          font-size: 14px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          height: 100%;
+
+          &.main-action {
+            flex-grow: 1;
+            padding-right: 15px;
+          }
+
+          &.logout-action {
+            padding: 8px 15px;
+            border-left: 1px solid rgba(255, 255, 255, 0.3);
+
+            &:hover {
+              background: rgba(0, 0, 0, 0.1); // Subtle darkening on hover
+            }
+          }
+        }
+      }
+
+      // Standalone Button (Log On)
+      .logon-btn {
+        // Reusing the pill styles via mixin or just manually matching if needed, 
+        // but simpler to just use the unified-pill class with one button in HTML for consistency?
+        // Or keep separate style. Let's keep separate for the 'Log On' state if simpler.
+        padding: 8px 30px;
+        border-radius: 50px;
+        color: white;
+        font-weight: 600;
+        border: none;
+        outline: none;
+
+        &.logon {
+          background: linear-gradient(177deg, rgb(47, 231, 69) 0%, rgb(5, 117, 5) 100%);
+          box-shadow: 0 4px 8px rgba(0, 128, 0, 0.5);
+          border-bottom: 2px solid rgba(12, 187, 58, 0.7);
+        }
+      }
+    }
+
+    .btn-block {
+      display: flex;
+      justify-content: center;
+
+      .break-btn {
+        padding: 5px 20px;
+        outline: unset;
+        border-radius: 50px;
+        color: #fff;
+        border: unset;
+        font-weight: 600;
+
+        &.break-start {
+          background: #56f068;
+          background: linear-gradient(177deg, rgb(47 231 69) 0%, rgb(5, 117, 5) 100%);
+          border-bottom: 1.5px solid rgba(12, 187, 58, 0.7294117647) !important;
+          border-left: 1px solid rgba(12, 187, 58, 0.7294117647) !important;
+          border-right: 1px solid rgba(12, 187, 58, 0.7294117647) !important;
+          box-shadow: 0 4px 8px rgba(0, 128, 0, 0.5);
+
+          &:hover {
+            border-bottom: 3px solid rgba(12, 187, 58, 0.7294117647) !important;
+          }
+        }
+
+        &.break-end {
+          background: #f06856;
+          background: linear-gradient(177deg, rgb(231, 47, 47) 0%, rgb(117, 5, 5) 100%);
+          border-bottom: 1.5px solid rgba(187, 12, 12, 0.729) !important;
+          border-left: 1px solid rgba(187, 12, 12, 0.729) !important;
+          border-right: 1px solid rgba(187, 12, 12, 0.729) !important;
+          box-shadow: 0 4px 8px rgba(128, 0, 0, 0.5);
+
+          &:hover {
+            border-bottom: 3px solid rgba(187, 12, 12, 0.729) !important;
+          }
+        }
+
+      }
+    }
+
+    .badge-cover {
+      padding: 5px 10px;
+      display: flex;
+      justify-content: center;
+
+      .badge-site {
+
+        padding: 3px 10px;
+        border-radius: 5px;
+        color: #fff;
+        font-size: 13px;
+      }
+    }
+  }
+
+  // Regonistation
+  .regonisation {
+    .reg-card {
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+
+      // Mobile Ranges - Stack card content if needed
+      @media (max-width: $sm-max) {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      @media (min-width:$xs-min) and (max-width:$sm-max) {
+        padding: 12px;
+      }
+
+      .edit-icon {
+        opacity: 0;
+        transition: 0.3s;
+
+        // On mobile/tablet, ensure it's visible or accessible without hover
+        @media (max-width: $md-max) {
+          opacity: 1;
+        }
+      }
+
+      &:hover {
+        .edit-icon {
+          opacity: 1;
+        }
+      }
+    }
+
+    .header-block {
+      .desc {
+        max-width: 850px;
+      }
+    }
+
+    .regonisation-badge {
+      .imageBadge-block {
+        display: flex;
+        gap: 20px;
+
+        // Mobile Ranges - Wrap badges on small screens
+        @media (max-width: $sm-max) {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .d-badge {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          align-content: center;
+          justify-content: center;
+          gap: 10px;
+
+          span {
+            text-align: center;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Event Mobile Response
+@media (min-width:$xs-min) and (max-width:$sm-max) {
+  .mob-reverse {
+    flex-direction: column-reverse;
+  }
+}
+
+// Event
+
+.eventBlock {
+  .headblock {
+    .eventicon {
+      display: flex;
+      gap: 10px;
+
+      @media (min-width:$xs-min) and (max-width:$sm-max) {
+        margin-bottom: 10px;
+
+        .headlevel-two {
+          margin-bottom: 0;
+        }
+      }
+
+      span {
+        width: 30px;
+        height: 30px;
+        border-radius: 5px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        svg {
+          width: 20px;
+          height: 20px;
+        }
+      }
+    }
+  }
+
+  .card-block {
+    border-radius: 10px;
+    padding: 20px;
+    transition: 0.2s;
+
+    @media (min-width:$xs-min) and (max-width:$sm-max) {
+      padding: 12px;
+    }
+
+    .cardhead {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      @media (min-width:$xs-min) and (max-width:$sm-max) {
+        dotlottie-player {
+          width: 150px !important;
+          height: 150px !important;
+        }
+      }
+    }
+
+    .bodyCard {}
+  }
+}
+
+
+.crtShift {
+  margin-top: 30px;
+
+  @media (min-width:$xs-min) and (max-width:$sm-max) {
+    margin-top: 10px;
+  }
+
+  .crtshiftin-time,
+  .crtshiftout-time {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .logIcon {
+      .icon {
+        width: 25px;
+        height: 25px;
+      }
+    }
+  }
+}
+
+
+// Count View
+
+
+.count-view {
+  position: absolute;
+  top: -13px;
+  right: -6px;
+
+  .counter {
+    width: 20px;
+    height: 20px;
+    border-radius: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: $white-color;
+    background: red;
+  }
+}
+
+
+// Model popup
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgb(0 0 0 / 29%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+
+  .modal-content {
+    background: #fff;
+    border-radius: 10px;
+    width: 700px;
+    position: relative;
+
+    // Tablet Range
+    @media (min-width: $md-min) and (max-width: $md-max) {
+      width: 90%;
+      max-width: 650px;
+    }
+
+    // Mobile Ranges
+    @media (max-width: $sm-max) {
+      width: 95%;
+      margin: 10px;
+      max-height: 90vh; // Prevent modal from being taller than screen on mobile
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.3490196078);
+  }
+}
+
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  // margin-top: 1rem;
+  padding: 16px;
+  max-height: 700px;
+  overflow: auto;
+
+  .badge-box {
+    width: 100%;
+
+    .badge-head {
+      margin-top: 20px !important;
+      font-size: 20px;
+      font-weight: 600;
+
+      @media (min-width:$xs-min) and (max-width:$sm-max) {
+        font-size: 16px;
+      }
+    }
+
+    p {
+      font-size: 18px;
+
+      @media (min-width:$xs-min) and (max-width:$sm-max) {
+        font-size: 14px;
+      }
+    }
+  }
+
+  .model_badge-img {
+    // width: 500px;
+    height: 350px;
+    object-fit: cover;
+
+    @media (min-width:$xs-min) and (max-width:$sm-max) {
+      height: 150px;
+    }
+  }
+
+  // Mobile Ranges - Improve scrolling on small devices
+  @media (max-width: $sm-max) {
+    max-height: 60vh; // Adjust based on header/footer space
+    padding: 12px;
+  }
+
+  &.event-body {
+    padding: 0;
+  }
+
+  .event-subblock {
+    max-height: 500px;
+    overflow: auto;
+    padding: 10px;
+  }
+
+  .event-message {
+    padding: 6px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.3098039216);
+
+    &:last-child {
+      border-bottom: unset;
+    }
+  }
+
+  .same-line {
+    display: flex;
+    gap: 20px;
+
+    // Mobile Range - Stack if needed
+    @media (min-width: $xs-min) and (max-width: $xs-max) {
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+
+  .leaveReq-grp-btn {
+    display: flex;
+    justify-content: end;
+    column-gap: 10px;
+    margin-top: 10px;
+
+    .cancel-btn {
+      border: unset;
+      padding: 5px 20px;
+      border-radius: 50px;
+      background: #8080806e;
+      transition: 0.7ms;
+
+      &:hover {
+        background-color: #dc3545;
+        color: #fff;
+      }
+    }
+  }
+
+
+}
+
+/* Using :host to ensure styles are scoped to this component */
+:host .reg-card {
+  position: relative;
+}
+
+.edit-icon {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 24px;
+  color: #555;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  z-index: 10;
+}
+
+.edit-icon:hover {
+  color: #007bff;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal.show {
+  display: flex;
+}
+
+// .modal-content {
+//     background-color: #fefefe;
+//     margin: auto;
+//     padding: 20px;
+//     border: 1px solid #888;
+//     border-radius: 8px;
+//     width: 90%;
+//     max-width: 500px;
+//     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+//     animation: fadeIn 0.3s;
+// }
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// .modal-header {
+//     display: flex;
+//     justify-content: space-between;
+//     align-items: center;
+//     padding-bottom: 10px;
+//     border-bottom: 1px solid #e5e5e5;
+// }
+
+// .modal-header h3 {
+//     margin: 0;
+// }
+
+// .close-button {
+//     color: #aaa;
+//     float: right;
+//     font-size: 28px;
+//     font-weight: bold;
+//     cursor: pointer;
+// }
+
+// .close-button:hover,
+// .close-button:focus {
+//     color: black;
+//     text-decoration: none;
+// }
+
+// .modal-body {
+//     padding: 20px 0;
+//     max-height: 60vh;
+//     overflow-y: auto;
+// }
+
+.badge-field-group {
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 15px;
+  margin-bottom: 15px;
+  background-color: #f9f9f9;
+}
+
+.badge-field-group h4 {
+  margin-top: 0;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group input[type="file"] {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  color: white;
+}
+
+.btn-remove {
+  background-color: #dc3545;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+/* --- Styles for Recognition Wall Badge Display --- */
+
+/* --- Updated Styles for Recognition Wall Slider --- */
+
+.recognition-wall-display {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  // padding: 20px 0;
+  min-height: 100px;
+}
+
+.wall-badge-slider {
+  display: flex;
+  gap: 20px;
+  padding: 10px 15px;
+  width: 100%;
+  max-width: 300px;
+  /* Adjust as needed - e.g., for 3 badges */
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+
+  /* For Chrome, Safari and Opera */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  // Mobile Ranges - adjust gap and padding
+  @media (max-width: $sm-max) {
+    gap: 10px;
+    padding: 10px 5px;
+    max-width: 100%; // Allow fuller width on small screens
+  }
+}
+
+.wall-badge-item {
+  position: relative;
+  // flex: 0 0 65px; // Prevents shrinking, sets base width
+  width: 100%;
+  height: 100%;
+  transition: transform 0.2s ease-in-out;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+.wall-badge-image {
+  width: 120px;
+  height: 100%;
+  object-fit: contain;
+  // border-radius: 50%;
+  // border: 2px solid #ffffff;
+  // box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+
+  // Mobile Ranges
+  @media (max-width: $sm-max) {
+    width: 80px; // Smaller on mobile
+  }
+}
+
+.wall-badge-count {
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  background-color: #007bff;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+
+  // Mobile Ranges
+  @media (max-width: $sm-max) {
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+    bottom: -2px;
+    right: -2px;
+  }
+}
+
+/* Navigation Buttons */
+.wall-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(255, 255, 255, 0.7);
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.2s, color 0.2s;
+
+  &:hover {
+    background-color: #007bff;
+    color: #fff;
+  }
+
+  &.prev {
+    left: -10px;
+  }
+
+  &.next {
+    right: -10px;
+  }
+
+  // Hide nav buttons on touch devices
+  @media (max-width: $md-max) {
+    display: none;
+  }
+
+}
+
+.no-badges-message {
+  p {
+    font-size: 1rem;
+    color: #555;
+    text-align: center;
+
+    span {
+      font-weight: bold;
+      color: #007bff;
+    }
+  }
+}
+
+.upload-preview {
+  width: 150px;
+  height: 150px;
+  border: 1px solid #ddd;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+
+  // Mobile Range - adjust preview size if needed
+  @media (max-width: $sm-max) {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+.upload-preview .preview-new-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.upload-preview .remove-preview {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.wall-slider-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.wall-nav-btn {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.wall-slider-container:hover .wall-nav-btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* GEO badge styles */
+.geo-badge-wrap {
+  padding-top: 8px;
+}
+
+.geo-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 13px;
+  background: rgba(0, 0, 0, 0.03);
+  // width: 100%;
+}
+
+.geo-badge .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.06);
+}
+
+.geo-badge.onsite .dot {
+  background: #28a745;
+}
+
+/* green */
+.geo-badge.remote .dot {
+  background: #0d6efd;
+}
+
+/* blue */
+.geo-badge.unknown .dot {
+  background: #6c757d;
+}
+
+/* gray */
+
+.geo-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.geo-line.small {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+.geo-line {
+  display: flex;
+  gap: 5px;
+}
+
+// Logout Confirmation Modal (Small)
+.logout-confirmation-modal {
+  max-width: 400px;
+  width: 90%;
+  margin: auto; // Center in flex container (modal-overlay)
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+
+  .modal-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+
+    h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+  }
+
+  .modal-body {
+    padding: 30px 20px;
+
+    h4 {
+      margin-bottom: 10px;
+      color: #333;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    p {
+      color: #666;
+      margin-bottom: 0;
+      font-size: 14px;
+    }
+  }
+
+  .modal-footer {
+    padding: 15px 20px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+  }
+}

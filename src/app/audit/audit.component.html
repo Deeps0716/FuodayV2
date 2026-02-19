@@ -1,0 +1,200 @@
+<!-- Form Lock Overlay: Shown after successful submission -->
+<div *ngIf="isFormLocked" class="form-lock-overlay">
+  <div class="lock-message-box">
+    <button class="close-icon" (click)="closeOverlay()">×</button>
+    <i class="fas fa-lock"></i>
+    <p>Audit Form Submitted</p>
+    <p class="info-text">You may now close this form or return to the dashboard.</p>
+  </div>
+</div>
+
+<!-- CEO/Manager View: Table of employee audit reports -->
+<div *ngIf="employee.designation === 'Founder & CEO'; else auditFormBlock">
+  <table class="table table-striped table-bordered">
+    <thead>
+      <tr>
+        <th>Sr No</th>
+        <th>Employee Name</th>
+        <th>Employee ID</th>
+        <th>Audit Form Review</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let report of auditReportList; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ report.emp_name }}</td>
+        <td>{{ report.emp_id }}</td>
+        <td>
+          <button class="small gradientBtn" (click)="selectedAudit = report">
+            View Review
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Employee Audit Form View -->
+<ng-template #auditFormBlock>
+  <div class="audit-wrapper">
+    <form [formGroup]="auditForm" (ngSubmit)="submitForm()" class="audit-form" [class.locked]="isFormLocked">
+      <!-- Section: Employee Details -->
+      <div class="section-header">
+        <h2 class="headlevel-three mb-0">Individual Overview & Performance Identity</h2>
+      </div>
+      <div class="form-card">
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Employee Name</label><span class="font-size-17px">{{ employee.name }}</span>
+          </div>
+          <div class="form-field">
+            <label>Employee ID</label><span class="font-size-17px">{{ employee.empId }}</span>
+          </div>
+          <div class="form-field">
+            <label>Department</label><span class="font-size-17px">{{ employee.department }}</span>
+          </div>
+          <div class="form-field">
+            <label>Date of Joining</label><span class="font-size-16px">{{ employee.doj }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section: Self-Evaluation -->
+      <div class="section-header">
+        <h2 class="headlevel-three mb-0">Self-Evaluation & Professional Insights</h2>
+      </div>
+      <div class="form-card">
+        <div class="form-field">
+          <label>Key tasks completed (weekly/monthly highlights)</label>
+          <textarea formControlName="key_tasks_completed" placeholder="e.g., Closed 3 sprints, handled 1 hotfix..."></textarea>
+        </div>
+        <div class="form-field">
+          <label>Challenges faced in work</label>
+          <textarea formControlName="challenges_faced" placeholder="e.g., Difficulty with a new library, conflicting deadlines..."></textarea>
+        </div>
+        <div class="form-field">
+          <label>Contribution they feel proud of</label>
+          <textarea formControlName="proud_contribution" placeholder="e.g., Deployed CI/CD pipeline independently"></textarea>
+        </div>
+        <div class="form-field">
+          <label>Areas they think they need training/support</label>
+          <textarea formControlName="training_support_needed" placeholder="e.g., Time estimation, sprint velocity..."></textarea>
+        </div>
+      </div>
+
+      <!-- Section: Self-Rating -->
+      <div class="section-header">
+        <h2 class="headlevel-three mb-0">Self-Rating (1-5)</h2>
+      </div>
+      <div class="form-card">
+        <div class="form-field">
+          <label>Technical/Process Knowledge</label>
+          <div class="star-rating">
+            <ng-container *ngFor="let star of stars">
+              <span class="star" [class.filled]="star <= auditForm.get('rating_technical_knowledge')?.value" (click)="auditForm.get('rating_technical_knowledge')?.setValue(star)">★</span>
+            </ng-container>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Teamwork</label>
+          <div class="star-rating">
+            <ng-container *ngFor="let star of stars">
+              <span class="star" [class.filled]="star <= auditForm.get('rating_teamwork')?.value" (click)="auditForm.get('rating_teamwork')?.setValue(star)">★</span>
+            </ng-container>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Communication</label>
+          <div class="star-rating">
+            <ng-container *ngFor="let star of stars">
+              <span class="star" [class.filled]="star <= auditForm.get('rating_communication')?.value" (click)="auditForm.get('rating_communication')?.setValue(star)">★</span>
+            </ng-container>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Punctuality (calls, deadlines)</label>
+          <div class="star-rating">
+            <ng-container *ngFor="let star of stars">
+              <span class="star" [class.filled]="star <= auditForm.get('rating_punctuality')?.value" (click)="auditForm.get('rating_punctuality')?.setValue(star)">★</span>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section: Career Expectations -->
+      <div class="section-header">
+        <h2 class="headlevel-three mb-0">Career Expectation</h2>
+      </div>
+      <div class="form-card">
+        <div class="form-field">
+          <label>Hike</label>
+          <textarea formControlName="hike" placeholder="e.g., Expecting a 15% hike..."></textarea>
+        </div>
+        <div class="form-field">
+          <label>Training</label>
+          <textarea formControlName="training" placeholder="e.g., Interested in advanced Angular training..."></textarea>
+        </div>
+        <div class="form-field">
+          <label>Growth path</label>
+          <textarea formControlName="growth_path" placeholder="e.g., Want to move into a leadership role..."></textarea>
+        </div>
+        <div class="form-field checkbox-group acknowledgement">
+          <div>
+            <input type="checkbox" id="acknowledgement" formControlName="acknowledgement" required />
+            <label for="acknowledgement">I confirm the details shared are accurate</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="submit-container mb-2">
+        <button type="submit" class="gradientBtn" [disabled]="!auditForm.valid || isLoading">
+          <span class="rem-spm" *ngIf="!isLoading">Submit</span>
+          <span class="rem-spm" *ngIf="isLoading" class="loading"></span>
+          <span class="rem-spm" *ngIf="isLoading">Submitting...</span>
+        </button>
+      </div>
+
+      <!-- Success Message -->
+      <div *ngIf="submitted && auditForm.valid" class="feedback-message success">
+        <i class="fas fa-check-circle"></i>Successfully submitted your audit form!
+      </div>
+    </form>
+  </div>
+</ng-template>
+
+<!-- Modal for Viewing a Selected Audit -->
+<div *ngIf="selectedAudit" class="modal-overlay">
+  <div class="modal-card">
+    <div class="modal-content">
+      <div class="modal-header d-flex justify-content-between align-items-center">
+        <div>
+          <h2 class="headlevel-three mb-0">Employee Audit Details & Manager Review</h2>
+        </div>
+        <button class="closeicon" (click)="selectedAudit = null">x</button>
+      </div>
+    </div>
+    <div class="model-body">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Employee's Self-Review Side -->
+        <div class="space-y-4 border-r pr-4">
+          <h4 class="headlevel-three"><i class="icon-briefcase"></i> Employee Review</h4>
+          <!-- ... (rest of the modal content is unchanged) ... -->
+        </div>
+        <!-- Manager's Review Side -->
+        <div class="form-card space-y-4">
+          <h4 class="headlevel-three"><i class="icon-briefcase"></i> Manager Review</h4>
+          <!-- ... (rest of the modal content is unchanged) ... -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Global Loading Overlay -->
+<div id="loading-overlay" class="loading-overlay" [class.visible]="isLoading">
+  <div class="loading-container">
+    <img src="assets/images/fuoday/logo/loginLogo13232.png" alt="Loading" class="loading-image" />
+    <div class="circular-loader"></div>
+  </div>
+</div>

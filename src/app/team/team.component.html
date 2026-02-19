@@ -1,0 +1,379 @@
+<div class="teamBlock">
+  <div class="team">
+    <div
+      class="profile-banner"
+      [ngStyle]="{
+        'background-image': backgroundStyle,
+        'background-size': 'cover',
+      }"
+    >
+      <img
+        [src]="
+          profilePhoto ? profilePhoto : 'assets/images/fuoday/logo/default.jpg'
+        "
+        alt="Profile Image"
+        class="profile-img"
+      />
+      <div class="profile-details">
+        <h2 class="profile-name-w mb-1">{{ userName }}</h2>
+        <p class="profile-smfont-w mb-1">Employee Id : {{ empId }}</p>
+        <p class="profile-smfont-w mb-0">{{ userMail }}</p>
+      </div>
+    </div>
+    <div class="team-repot">
+      <!-- Nav Tabs -->
+      <ul class="nav nav-tabs custom-tab">
+        <li class="nav-item">
+          <a class="nav-link active" data-bs-toggle="tab" href="#reportees"
+            >Team Reportees</a
+          >
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-bs-toggle="tab" href="#projects">Projects</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-bs-toggle="tab" href="#teamlist"
+            >Team List</a
+          >
+        </li>
+      </ul>
+
+      <!-- Tab Content -->
+      <div class="tab-content">
+        <div class="tab-pane fade show active" id="reportees">
+          <!-- Report -->
+          <div class="direct-reports">
+            <h5 class="headlevel-three mb-4">Direct Reports</h5>
+            <div class="row g-3">
+              <!-- Card 1 -->
+              <div class="col-md-4" *ngFor="let member of teamMembers">
+                <div class="report-card">
+                  <div class="report-initial" style="background-color: #7e57c2">
+                    {{ member.name.slice(0, 1) }}
+                  </div>
+                  <div class="name">{{ member.name }}</div>
+                  <div>
+                    <span class="label">Designation :</span>
+                    {{ member.designation }}
+                  </div>
+                  <div>
+                    <span class="label">Contact :</span>
+                    {{ member.email }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="teamTreeBlock">
+            <div class="org-chart-container">
+              <ul class="org-chart-root" *ngIf="teamRoots$ | async as roots">
+                <li *ngFor="let rootMember of roots">
+                  <app-team-node [member]="rootMember"></app-team-node>
+                </li>
+              </ul>
+              <div *ngIf="!(teamRoots$ | async)?.length">
+                Loading team data or no data available...
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- <div class="tab-pane fade" id="department">
+          <div class="departmentBlock">
+            <div class="department-main">
+              <div class="depart-box">
+                <div class="depart w-100 ">
+                  <div class="custom-select-wrapper">
+                    <select class="form-select" (click)="toggleArrow()">
+                      <option selected>Department Type</option>
+                      <option value="1">Administration</option>
+                      <option value="2">Management</option>
+                    </select>
+                    <i id="dropdownIcon" class="fa-solid fa-chevron-down dropdown-icon"></i>
+                  </div>
+                  <div class="custom-select-wrapper">
+                    <select class="form-select" (click)="toggleArrow()">
+                      <option selected>Location</option>
+                      <option value="1">Administration</option>
+                      <option value="2">Management</option>
+                    </select>
+                    <i id="dropdownIcon" class="fa-solid fa-chevron-down dropdown-icon"></i>
+                  </div>
+                </div>
+                <div class="w-100 d-flex justify-content-end">
+                  <div class="badge-count">
+                    <span>5 Member</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+    <!-Projects Tab -->
+        <div class="tab-pane fade" id="projects">
+          <div class="projectBlock">
+            <div class="projectHead">
+              <h1 class="headlevel-three">Project Overview</h1>
+            </div>
+            <div class="row gy-4">
+              <!-- TL Projects Loop -->
+              <div
+                class="col-lg-6"
+                *ngFor="let projectGroup of groupedTeamMembers"
+              >
+                <div class="project-card">
+                  <div class="card-pro-body">
+                    <div class="group-cont">
+                      <p class="smallhead">Project</p>
+                      <p class="mainhead">{{ projectGroup.projectName }}</p>
+                      <span class="small-main"
+                        >Manager : {{ projectGroup.projectManager }}</span
+                      >
+
+                      <!-- START DATE -->
+                      <span class="mainhead" *ngIf="projectGroup.startDate">
+                        Start Date :
+                        <span class="small-main">
+                          {{ projectGroup.startDate | date: "dd/MM/yyyy" }}
+                        </span>
+                      </span>
+
+                      <!-- DEADLINE -->
+                      <span class="mainhead" *ngIf="projectGroup.deadline">
+                        Deadline :<span class="small-main">
+                          {{ projectGroup.deadline | date: "dd/MM/yyyy" }}</span
+                        >
+                      </span>
+
+                      <div class="project-group">
+                        <h2>Team Members</h2>
+                        <div class="projectmemGrp">
+                          <div
+                            class="projectmem"
+                            *ngFor="let member of projectGroup.members"
+                          >
+                            <span
+                              class="card-small lit-blue"
+                              [title]="member.emp_name"
+                            >
+                              {{ member.emp_name.slice(0, 1) }}
+                            </span>
+                          </div>
+                        </div>
+
+                        <!-- ✅ ADD STATUS DISPLAY BELOW TEAM MEMBERS -->
+                        <div class="mt-3" *ngIf="projectGroup.status">
+                          <span
+                            class="badge"
+                            [ngClass]="{
+                              'bg-success': projectGroup.status === 'approved',
+                              'bg-danger': projectGroup.status === 'rejected',
+                            }"
+                          >
+                            {{ projectGroup.status | uppercase }}
+                          </span>
+                        </div>
+                        <!-- ✅ ADD APPROVE/REJECT BUTTONS -->
+                        <div
+                          class="d-flex justify-content-between mb-2"
+                          *ngIf="isTL"
+                        >
+                          <!-- APPROVE BUTTON -->
+                          <button
+                            class="btn btn-sm btn-success"
+                            *ngIf="!projectGroup.buttonsHidden"
+                            (click)="
+                              updateProjectStatus(
+                                projectGroup.projectId,
+                                'approved',
+                                projectGroup
+                              )
+                            "
+                          >
+                            Approve
+                          </button>
+
+                          <!-- REJECT BUTTON -->
+                          <button
+                            class="btn btn-sm btn-danger"
+                            *ngIf="!projectGroup.buttonsHidden"
+                            (click)="
+                              updateProjectStatus(
+                                projectGroup.projectId,
+                                'rejected',
+                                projectGroup
+                              )
+                            "
+                          >
+                            Reject
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Manager Projects Loop -->
+              <ng-container *ngIf="isManager && managerProjects.length > 0">
+                <!-- <div class="col-12 mt-4 maproject">
+                  <h2 class="headlevel-three">Manager Projects</h2>
+                </div> -->
+                <div class="col-lg-6" *ngFor="let project of managerProjects">
+                  <div class="project-card">
+                    <div class="card-pro-body">
+                      <div class="group-cont">
+                        <p class="smallhead">Project</p>
+                        <p class="mainhead">{{ project.projectName }}</p>
+                        <span class="small-main"
+                          >Manager : {{ project.projectManager }}</span
+                        >
+                        <!-- Show TL if available -->
+                        <span class="small-main" *ngIf="project.teamLeadName">
+                          Team Lead : {{ project.teamLeadName }}
+                        </span>
+
+                        <!-- START DATE -->
+                        <span class="mainhead" *ngIf="project.startDate">
+                          Start Date :
+                          <span class="small-main">
+                            {{ project.startDate | date: "dd/MM/yyyy" }}
+                          </span>
+                        </span>
+
+                        <!-- DEADLINE -->
+                        <span class="mainhead" *ngIf="project.deadline">
+                          Deadline :<span class="small-main">
+                            {{ project.deadline | date: "dd/MM/yyyy" }}</span
+                          >
+                        </span>
+
+                        <div class="project-group">
+                          <h2>Team Members</h2>
+                          <div class="projectmemGrp">
+                            <div
+                              class="projectmem"
+                              *ngFor="let member of project.members"
+                            >
+                              <span
+                                class="card-small lit-blue"
+                                [title]="member.emp_name"
+                              >
+                                {{
+                                  member.emp_name
+                                    ? member.emp_name.slice(0, 1)
+                                    : "U"
+                                }}
+                              </span>
+                            </div>
+                          </div>
+
+                          <!-- Status Display: Hide Pending, Show Colored Badge for Approved/Rejected -->
+                          <div
+                            class="mt-3"
+                            *ngIf="
+                              project.status &&
+                              project.status.toLowerCase() !== 'pending'
+                            "
+                          >
+                            <span
+                              class="badge"
+                              [ngClass]="{
+                                'bg-success':
+                                  project.status.toLowerCase() === 'approved',
+                                'bg-danger':
+                                  project.status.toLowerCase() === 'rejected',
+                              }"
+                            >
+                              {{ project.status | uppercase }}
+                            </span>
+                          </div>
+                          <!-- Manager Actions (Approve/Reject) -->
+                          <div
+                            class="d-flex justify-content-between mb-2 gap-2"
+                            *ngIf="!project.buttonsHidden"
+                          >
+                            <button
+                              class="btn btn-sm btn-success"
+                              (click)="
+                                updateProjectStatus(
+                                  project.projectId,
+                                  'approved',
+                                  project
+                                )
+                              "
+                            >
+                              Approve
+                            </button>
+                            <button
+                              class="btn btn-sm btn-danger"
+                              (click)="
+                                updateProjectStatus(
+                                  project.projectId,
+                                  'rejected',
+                                  project
+                                )
+                              "
+                            >
+                              Reject
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team List Tab -->
+        <div class="tab-pane fade" id="teamlist">
+          <div>
+            <div class="table-container">
+              <div class="table-responsive">
+                <div class="common-table scroll-container">
+                  <table class="table table-bordered table-striped">
+                    <thead>
+                      <tr>
+                        <th>Employee ID</th>
+                        <th>Name</th>
+                        <th>Location</th>
+                        <th>Email Address</th>
+                        <th>Department</th>
+                        <th>Designation</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let member of teamMembers">
+                        <td>{{ member.emp_id }}</td>
+                        <td>{{ member.name }}</td>
+                        <td>on site</td>
+                        <td>{{ member.email }}</td>
+                        <td>{{ member.department }}</td>
+                        <td>{{ member.designation }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="loading-overlay" class="loading-overlay" [class.visible]="isLoading">
+  <div class="loading-container">
+    <img
+      src="assets/images/fuoday/logo/loginLogo13232.png"
+      alt="Loading"
+      class="loading-image"
+    />
+    <div class="circular-loader"></div>
+  </div>
+</div>

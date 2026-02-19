@@ -1,0 +1,812 @@
+<div class="dashboardBlock" style="width: 100%; height: 100%">
+  <div class="row gy-4">
+    <div class="col-lg-12">
+      <div class="">
+        <div>
+          <div class="generalBlock">
+            <div class="row gy-4">
+              <div class="col-lg-12 mt-0">
+                <div class="">
+                  <div class="">
+                    <div *ngIf="activeTopTab === 'activities'">
+                      <div class="activity">
+                        <div class="welcome">
+                          <div class="background-container" [ngStyle]="{
+                              'background-image': backgroundStyle,
+                              'background-size': 'cover'
+                            }">
+                            <div class="inside">
+                              <div class="content">
+                                <h2 class="headlevel-one-b">
+                                  Welcome <br />
+                                  {{ userName }}
+                                </h2>
+                                <p class="desc-one-b">
+                                  Your work is going to fill a large part of
+                                  your life, and the only way be truly satisfied
+                                  is to do what you believe is great work.
+                                </p>
+                              </div>
+                            </div>
+                            <div class="right-img">
+                              <div class="table-img">
+                                <img src="assets/images/fuoday/dashboard/ofctable.png" alt="" loading="lazy" />
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row gy-4 mob-reverse">
+              <div class="col-lg-9 order-md-2">
+                <div class="eventBlock">
+                  <div class="headblock">
+                    <div class="eventicon">
+                      <h2 class="headlevel-two">Events</h2>
+                      <span>
+                        <svg xmlns="http://www.w3.org/2000/svg" id="Layer_1" data-name="Layer 1" width="30" height="29"
+                          viewBox="0 0 30 29">
+                          <path d="m30,23.8H6.6V4h23.4v19.8Zm-21.4-2h19.4V6H8.6v15.8Z" />
+                          <polygon points="17.8 17.5 13.1 13.3 13.8 12.5 17.8 16.2 23.7 10.5 24.4 11.3 17.8 17.5" />
+                          <rect x="9.4" width="2" height="4" />
+                          <rect x="24.1" width="2" height="4" />
+                          <polygon points="23.5 29 0 29 0 10.9 2 10.9 2 27 23.5 27 23.5 29" />
+                        </svg>
+                      </span>
+                    </div>
+                    <div class="row gy-4">
+                      <div class="col-lg-4 col-md-6">
+                        <div class="card-block card-common-bg">
+                          <div class="bodyCard" (click)="openCelebrationPopup()"
+                            [class.active]="selectedType === 'Celebration'" (click)="loadAnnouncements('Celebration')">
+                            <div class="cardhead">
+                              <div class="w-100 text-left">
+                                <h2 class="headlevel-three-normal-black">
+                                  Celebrations
+                                </h2>
+                              </div>
+                              <dotlottie-player
+                                src="https://lottie.host/ab26f44d-d3b3-4daa-a446-845988bffa13/vTr0T2XTW7.lottie"
+                                background="transparent" speed="1" style="width: 250px; height: 250px" loop
+                                class="dotlottie-player-class" autoplay></dotlottie-player>
+                            </div>
+                          </div>
+                          <div class="modal-overlay" *ngIf="showCelebrationPopup">
+                            <div class="modal-content">
+                              <div class="modal-header">
+                                <div>
+                                  <h3 class="headlevel-three mb-0">
+                                    Celebrations
+                                  </h3>
+                                </div>
+                                <button class="closeicon" (click)="closeCelebrationPopup()">
+                                  x
+                                </button>
+                              </div>
+                              <div class="modal-body event-body">
+                                <div *ngIf="announcements.length > 0; else noData" class="event-subblock">
+                                  <div *ngFor="let item of announcements" class="event-message">
+                                    <h5 class="headlevel-three-normal">
+                                      {{ item.title }}
+                                    </h5>
+                                    <p class="mb-1 desc-one-ed">
+                                      {{ item.description }}
+                                    </p>
+                                    <small class="text-muted">{{
+                                      item.date | date : "mediumDate"
+                                      }}</small>
+                                  </div>
+                                </div>
+
+                                <ng-template #noData>
+                                  <p class="text-muted nodata">
+                                    No {{ selectedType.toLowerCase() }} found.
+                                  </p>
+                                </ng-template>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-lg-4 col-md-6">
+                        <div class="card-block card-common-bg">
+                          <div class="bodyCard" (click)="openOperationsPopup()"
+                            [class.active]="selectedType === 'Operation'" (click)="loadAnnouncements('Operation')">
+                            <div class="cardhead">
+                              <div class="w-100 text-left">
+                                <h2 class="headlevel-three-normal-black">
+                                  Operations
+                                </h2>
+                              </div>
+
+                              <dotlottie-player
+                                src="https://lottie.host/215df238-c40c-4d26-81ee-8a6b4356e5ba/TyWwgcohQ9.lottie"
+                                background="transparent" speed="1" style="width: 250px; height: 250px" loop
+                                autoplay></dotlottie-player>
+                            </div>
+                          </div>
+                          <div class="modal-overlay" *ngIf="showOperationsPopup">
+                            <div class="modal-content">
+                              <div class="modal-header">
+                                <div>
+                                  <h3 class="headlevel-three mb-0">
+                                    Operations
+                                  </h3>
+                                </div>
+                                <button class="closeicon" (click)="closeOperationsPopup()">
+                                  x
+                                </button>
+                              </div>
+                              <div class="modal-body event-body">
+                                <div *ngIf="announcements.length > 0; else noData" class="event-subblock">
+                                  <div *ngFor="let item of announcements" class="event-message">
+                                    <h5 class="headlevel-three-normal">
+                                      {{ item.title }}
+                                    </h5>
+                                    <p class="mb-2 desc-one-ed">
+                                      {{ item.description }}
+                                    </p>
+                                    <small class="text-muted">{{
+                                      item.date | date : "mediumDate"
+                                      }}</small>
+                                  </div>
+                                </div>
+
+                                <ng-template #noData>
+                                  <p class="text-muted nodata">
+                                    No {{ selectedType.toLowerCase() }} found.
+                                  </p>
+                                </ng-template>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-lg-4 col-md-6">
+                        <div class="card-block card-common-bg">
+                          <div class="bodyCard" (click)="openAnnouncePopup()"
+                            [class.active]="selectedType === 'Announcement'"
+                            (click)="loadAnnouncements('Announcement')">
+                            <div class="cardhead">
+                              <div class="w-100 text-left">
+                                <h2 class="headlevel-three-normal-black">
+                                  Announcement
+                                </h2>
+                              </div>
+                              <dotlottie-player
+                                src="https://lottie.host/5e1b9f09-9a50-4d3e-a63b-7e55ae0f2f4c/S4uLD1XKzY.lottie"
+                                background="transparent" speed="1" style="width: 250px; height: 250px" loop
+                                autoplay></dotlottie-player>
+                            </div>
+                          </div>
+                          <div class="modal-overlay" *ngIf="showAnnouncePopup">
+                            <div class="modal-content">
+                              <div class="modal-header">
+                                <div>
+                                  <h3 class="headlevel-three mb-0">
+                                    Announcement
+                                  </h3>
+                                </div>
+                                <button class="closeicon" (click)="closeAnnouncePopup()">
+                                  x
+                                </button>
+                              </div>
+                              <div class="modal-body event-body">
+                                <div *ngIf="announcements.length > 0; else noData" class="event-subblock">
+                                  <div *ngFor="let item of announcements" class="event-message">
+                                    <h5 class="headlevel-three-normal">
+                                      {{ item.title }}
+                                    </h5>
+                                    <p class="mb-2 desc-one-ed">
+                                      {{ item.description }}
+                                    </p>
+                                    <small class="text-muted">{{
+                                      item.date | date : "mediumDate"
+                                      }}</small>
+                                  </div>
+                                </div>
+
+                                <ng-template #noData>
+                                  <p class="text-muted nodata">
+                                    No {{ selectedType.toLowerCase() }} found.
+                                  </p>
+                                </ng-template>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="regonisation">
+                  <div class="reg-card card-common-bg">
+                    <!-- <span class="edit-icon" (click)="openModal()">&#9998;</span> -->
+
+                    <div class="header-block">
+                      <h2 class="headersub headlevel-three-normal">
+                        Recognition Wall
+                      </h2>
+                      <p class="desc desc-one-b">
+                        Recognizing our team’s extraordinary efforts, we express
+                        heartfelt gratitude for your dedication, hard work, and
+                        the positive impact you bring daily
+                      </p>
+                    </div>
+                    <div class="regonisation-badge">
+                      <div class="inline-badge-edit" *ngIf="isEditBadgeModalOpen && selectedBadge">
+                        <div class="edit-header">
+                          <h3><i class="fas fa-edit"></i> Edit Badge</h3>
+                          <button class="close-edit-btn" (click)="closeEditBadgeModal()" title="Close">
+                            <i class="fas fa-times"></i>
+                          </button>
+                        </div>
+                        <div class="edit-content">
+                          <div class="current-badge-preview">
+                            <h4><i class="fas fa-medal"></i> Current Badge</h4>
+                            <div class="badge-preview-card">
+                              <img [src]="selectedBadge.image_url" [alt]="selectedBadge.title" />
+                              <div class="badge-info">
+                                <h5>{{ selectedBadge.title }}</h5>
+                                <p class="badge-count-display">
+                                  Count: {{ selectedBadge.count }}
+                                </p>
+                                <p class="badge-date">
+                                  Created:
+                                  {{
+                                  selectedBadge.created_at
+                                  | date : "MMM dd, yyyy"
+                                  }}
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="edit-form-section">
+                            <h4><i class="fas fa-cog"></i> Edit Details</h4>
+                            <form class="badge-edit-form" (ngSubmit)="updateBadge()">
+                              <div class="form-group">
+                                <label for="editBadgeTitle">
+                                  <i class="fas fa-tag"></i> Badge Title
+                                </label>
+                                <input id="editBadgeTitle" type="text" class="form-control" [(ngModel)]="editBadgeTitle"
+                                  name="editBadgeTitle" placeholder="Enter badge title" required />
+                                <div class="error-message" *ngIf="!editBadgeTitle">
+                                  <i class="fas fa-exclamation-circle"></i>
+                                  Badge title is required
+                                </div>
+                              </div>
+                              <div class="form-group">
+                                <label for="editBadgeCount">
+                                  <i class="fas fa-hashtag"></i> Count
+                                </label>
+                                <input id="editBadgeCount" type="number" class="form-control"
+                                  [(ngModel)]="editBadgeCount" name="editBadgeCount" min="1" max="99"
+                                  placeholder="Enter count" required />
+                                <div class="error-message" *ngIf="editBadgeCount < 1">
+                                  <i class="fas fa-exclamation-circle"></i>
+                                  Count must be at least 1
+                                </div>
+                              </div>
+                              <div class="form-group image-upload-section">
+                                <label>
+                                  <i class="fas fa-image"></i> Badge Image
+                                </label>
+                                <div class="image-upload-container">
+                                  <div class="upload-preview" *ngIf="imagePreviewUrl">
+                                    <img [src]="imagePreviewUrl" alt="Preview" class="preview-new-image" />
+                                    <button type="button" class="remove-preview" (click)="removeImagePreview()"
+                                      title="Remove">
+                                      <i class="fas fa-times"></i>
+                                    </button>
+                                  </div>
+                                  <div class="upload-hint" *ngIf="!imagePreviewUrl">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>Upload new image (optional)</p>
+                                    <small>JPG, PNG, GIF up to 5MB</small>
+                                  </div>
+                                  <input type="file" class="form-control file-input"
+                                    (change)="onEditImageChange($event)" accept="image/*" />
+                                </div>
+                              </div>
+                              <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" (click)="closeEditBadgeModal()">
+                                  <i class="fas fa-times"></i> Cancel
+                                </button>
+                                <button type="button" class="btn btn-danger" (click)="openDeleteConfirmation()">
+                                  <i class="fas fa-trash"></i> Delete
+                                </button>
+                                <button type="submit" class="btn btn-primary" [disabled]="
+                                    !editBadgeTitle || editBadgeCount < 1
+                                  ">
+                                  <i class="fas fa-save"></i> Update Badge
+                                </button>
+                              </div>
+                            </form>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div *ngIf="!isEditBadgeModalOpen">
+                        <div *ngIf="displayBadges.length > 0; else noBadgesOnWall" class="recognition-wall-display">
+                          <div class="wall-slider-container" *ngIf="displayBadges.length">
+                            <button class="wall-nav-btn prev" (click)="scrollWallBadges('left')">
+                              &#10094;
+                            </button>
+
+                            <div class="wall-badge-slider" #wallBadgeSlider>
+                              <div *ngFor="let badge of displayBadges" class="wall-badge-item" [title]="
+                                  badge.title + ' (x' + badge.count + ')'
+                                " (click)="openRecognitionPopup(badge)">
+                                <img [src]="badge.image_url" [alt]="badge.title" class="wall-badge-image"
+                                  loading="lazy" />
+                                <span *ngIf="badge.count > 0" class="wall-badge-count">x{{ badge.count }}</span>
+                                <!-- <span class="award">{{ badge.title }}</span> -->
+                              </div>
+                              <!-- New -->
+
+                              <div class="modal-overlay" *ngIf="isRecognitionPopupOpen"
+                                (click)="closeRecognitionPopup()">
+                                <div class="modal-content" (click)="$event.stopPropagation()">
+                                  <div class="modal-header">
+                                    <h2 class="headlevel-three mb-0">
+                                      Recognition
+                                    </h2>
+                                    <button class="closeicon" (click)="closeRecognitionPopup()">
+                                      X
+                                    </button>
+                                  </div>
+                                  <div class="modal-body align-items-center" *ngIf="selectedBadge">
+                                    <img [src]="selectedBadge.image_url" [alt]="selectedBadge.title"
+                                      class="big-badge-image model_badge-img" />
+                                    <div class="badge-box">
+                                      <h3 class="mt-2 badge-head">
+                                        {{ selectedBadge.title }}
+                                      </h3>
+                                      <p class="m-0">
+                                        {{ selectedBadge.description }}
+                                      </p>
+                                      <!-- <p *ngIf="selectedBadge.count > 0">Count: x{{ selectedBadge.count }}</p> -->
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <!-- Exit -->
+                            </div>
+
+                            <button class="wall-nav-btn next" (click)="scrollWallBadges('right')">
+                              &#10095;
+                            </button>
+                          </div>
+                        </div>
+
+                        <ng-template #noBadgesOnWall>
+                          <div class="no-badges-message" style="padding-top: 20px">
+                            <p>
+                              <span>&#9998;</span> Recognition Awards only
+                              updated by the HR Management
+                            </p>
+                          </div>
+                        </ng-template>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="modal-overlay" *ngIf="isModalOpen">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h3 class="headlevel-three">Edit Recognition Badges</h3>
+                      <span class="closeicon" (click)="closeModal()">X</span>
+                    </div>
+
+                    <form [formGroup]="recognitionForm" (ngSubmit)="onSubmit()">
+                      <div class="modal-body">
+                        <h4 class="headlevel-three mb-0">
+                          Your Current Badges
+                        </h4>
+                        <div class="badge-carousel" *ngIf="
+                            displayBadges.length > 0 && !isEditBadgeModalOpen;
+                            else noBadges
+                          ">
+                          <div class="carousel-nav" *ngIf="displayBadges.length > 3">
+                            <button type="button" class="nav-btn prev-btn" (click)="scrollBadges('left')">
+                              &lt;
+                            </button>
+                          </div>
+                          <div class="imageBadge-block badge-slider" #badgeSlider>
+                            <div class="imageBadge-one d-badge" *ngFor="let badge of displayBadges">
+                              <div class="badge-content">
+                                <img [src]="badge.image_url" [alt]="badge.title" loading="lazy" />
+                                <span class="award">{{ badge.title }}</span>
+                                <span class="badge-count" *ngIf="badge.count > 1">x{{ badge.count }}</span>
+                              </div>
+                              <div class="badge-actions">
+                                <button type="button" class="gradientBtn small" (click)="openEditBadgeModal(badge)"
+                                  title="Edit Badge">
+                                  <i class="fas fa-edit"></i> Edit
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="carousel-nav" *ngIf="displayBadges.length > 3">
+                            <button type="button" class="nav-btn next-btn" (click)="scrollBadges('right')">
+                              &gt;
+                            </button>
+                          </div>
+                        </div>
+
+                        <ng-template #noBadges>
+                          <div class="imageBadge-block" *ngIf="!isEditBadgeModalOpen">
+                            <div class="no-badges-message">
+                              <p>
+                                No recognition badges yet. Add one using the
+                                form below!
+                              </p>
+                            </div>
+                          </div>
+                        </ng-template>
+                        <hr style="margin: 20px 0" />
+                        <div formArrayName="badges">
+                          <div *ngFor="let badge of badges.controls; let i = index" [formGroupName]="i"
+                            class="badge-field-group">
+                            <h4>New Badge #{{ i + 1 }}</h4>
+
+                            <div class="form-group">
+                              <label for="title-{{ i }}">Badge Title</label>
+                              <input id="title-{{ i }}" type="text" formControlName="title"
+                                placeholder="e.g., Star Achiever" />
+                            </div>
+
+                            <div class="form-group">
+                              <label for="count-{{ i }}">Badge Description</label>
+                              <textarea id="count-{{ i }}" type="number" formControlName="description"
+                                placeholder="e.g., 5"></textarea>
+                            </div>
+                            <div class="form-group">
+                              <label for="count-{{ i }}">Count</label>
+                              <input id="count-{{ i }}" type="number" formControlName="count" placeholder="e.g., 5" />
+                            </div>
+
+                            <div class="form-group">
+                              <label for="image-{{ i }}">Badge Image</label>
+                              <input id="image-{{ i }}" type="file" (change)="onFileChange($event, i)" />
+                            </div>
+
+                            <button type="button" class="btn-remove" (click)="removeBadgeField(i)">
+                              Remove Badge
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary add-badge-btn" (click)="addBadgeField()">
+                          <span class="plus-icon">+</span> Add New Badge
+                        </button>
+                        <button type="submit" class="gradientBtn">
+                          Save Changes
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-3 order-lg-2">
+                <div class="d-flex flex-column gap-4">
+                  <div class="checkbox card-common-bg">
+                    <div class="loginclick">
+                      <div class="imgBlock">
+                        <div class="imgGroup">
+                          <img src="assets/images/fuoday/dashboard/ofcdesk.png" alt="" />
+                        </div>
+                      </div>
+                      <div class="time-calculation">
+                        <div class="time-display">
+                          <h2>{{ hours }} : {{ minutes }} : {{ seconds }}</h2>
+                          <p class="time-space mb-2">
+                            <span>HRS</span><span>MIN</span><span>SEC</span>
+                          </p>
+                        </div>
+                        <div class="timerBlock">
+                          <div class="btn-block">
+                            <!-- State 1: Not Logged In -->
+                            <button *ngIf="!isLoggedIn" (click)="handleMainAction()" class="logon-btn logon">
+                              Log on
+                            </button>
+
+                            <!-- State 2: Logged In (Unified Pill) -->
+                            <!-- Note: Logic - If Working (!isOnBreak), button is Red (Take Break). If On Break, button is Green (Resume Work). -->
+                            <div *ngIf="isLoggedIn" class="unified-pill"
+                              [ngClass]="isOnBreak ? 'gradient-green' : 'gradient-red'">
+
+                              <button (click)="handleMainAction()" class="main-action">
+                                {{ isOnBreak ? "Resume Work" : "Take Break" }}
+                              </button>
+
+                              <button (click)="logout()" class="logout-action" title="Log Out">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                  viewBox="0 0 16 16">
+                                  <path d="M7.5 1v7h1V1z" />
+                                  <path
+                                    d="M3 8.812a4.999 4.999 0 0 1 2.578-4.375l-.485-.874A6 6 0 1 0 11 3.616l-.501.865A5 5 0 1 1 3 8.812" />
+                                </svg>
+                              </button>
+
+                            </div>
+                          </div>
+                          <p class="text-center status-txt">
+                            Status:
+                            {{ !isLoggedIn ? "Not Checked in" : (isOnBreak ? "On Break" : "Checked in") }}
+                          </p>
+
+                          <!-- ---------- GEO STATUS BADGE (replace existing .badge-cover) ---------- -->
+                          <div class="badge-cover geo-badge-wrap">
+                            <div class="geo-badge" [ngClass]="{
+                                onsite: geoStatus === 'onsite',
+                                remote: geoStatus === 'remote',
+                                unknown: geoStatus === 'unknown' || !geoStatus
+                              }">
+                              <!-- <span class="dot"></span> -->
+                              <div class="geo-info">
+                                <div class="geo-line">Location :
+                                  <div>
+                                    <strong>{{ geoStatus | titlecase }}</strong>
+                                  </div>
+                                  <div class="geo-line small" *ngIf="
+                                    geoDistance !== null &&
+                                    geoDistance !== undefined
+                                  ">
+                                    {{ geoDistance }} Km away
+                                  </div>
+                                </div>
+
+                              </div>
+                            </div>
+                          </div>
+                          <!-- --------------------------------------------------------------------- -->
+                        </div>
+                        <!-- <div class="timerBlock">
+                          <div class="btn-block">
+                            <button
+                              (click)="toggleBreak()"
+                              class="break-btn"
+                              [ngClass]="
+                                isOnBreak ? 'break-end' : 'break-start'
+                              "
+                            >
+                              {{ isOnBreak ? "End Break" : "Start Break" }}
+                            </button>
+                          </div>
+
+                          <p class="text-center status-txt">
+                            Break Status:
+                            {{ isOnBreak ? "On Break" : "Not on Break" }}
+                          </p>
+
+                          <div class="badge-cover" *ngIf="lastBreak">
+                            <p class="badge-site mb-0">
+                              {{ lastBreakLabel }}
+                              {{ isOnBreak ? "Ongoing" : "Ended" }}
+                            </p>
+                          </div>
+                        </div> -->
+
+                        <div class="d-flex justify-content-between crtShift">
+                          <div class="crtshiftin-time log gap-2">
+                            <span class="logIcon">
+                              <svg xmlns="http://www.w3.org/2000/svg" id="Layer_1" class="icon" data-name="Layer 1"
+                                width="28" height="28" viewBox="0 0 28 28">
+                                <path
+                                  d="m11.2,13.1c-3.7,0-6.7-2.9-6.7-6.6S7.5,0,11.2,0s6.7,2.9,6.7,6.6-3,6.6-6.7,6.6Zm0-11.1c-2.5,0-4.6,2-4.6,4.5s2.1,4.5,4.6,4.5,4.6-2,4.6-4.5-2.1-4.5-4.6-4.5Z" />
+                                <path
+                                  d="m.3,23.4c-.7-3.1-.2-5.5,1.6-7.3,4.7-4.7,16.6-2.3,17.1-2.2l-.4,2c-3.1-.6-11.9-1.6-15.2,1.7-1.3,1.2-1.6,3-1.1,5.4l-2.1.5Z" />
+                                <rect x="19" y="23.5" width="4.2" height=".7" />
+                                <polygon
+                                  points="28 28 13.9 28 13.9 17.6 20.5 17.6 20.5 19 15.3 19 15.3 26.6 26.6 26.6 26.6 19.7 23.1 19.7 23.1 18.3 28 18.3 28 28" />
+                                <rect x="20.2" y="15.6" width="1.4" height="4.1" />
+                              </svg>
+                            </span>
+                            <span class="logbadge">{{ displayLoginTime }}</span>
+                          </div>
+                          <div class="crtshiftout-time log gap-2">
+                            <span class="logIcon">
+                              <svg id="Layer_1" data-name="Layer 1" class="icon" xmlns="http://www.w3.org/2000/svg"
+                                width="29.5" height="29.5" viewBox="0 0 29.5 29.5">
+                                <path
+                                  d="m12.5,13.9c-4,0-7.3-3.1-7.3-7S8.5,0,12.5,0s7.3,3.1,7.3,7-3.3,7-7.3,7Zm0-12.4c-3.2,0-5.8,2.5-5.8,5.5s2.6,5.5,5.8,5.5,5.8-2.5,5.8-5.5S15.6,1.5,12.5,1.5Z" />
+                                <path
+                                  d="m22.2,29.5c-4,0-7.3-3.1-7.3-7s3.3-7,7.3-7,7.3,3.1,7.3,7-3.3,7-7.3,7Zm0-12.4c-3.2,0-5.8,2.5-5.8,5.5s2.6,5.5,5.8,5.5,5.8-2.5,5.8-5.5-2.6-5.5-5.8-5.5Z" />
+                                <path
+                                  d="m.3,25.8c-.8-3.2-.2-5.8,1.6-7.7,5.2-5.3,18.9-2.7,19.5-2.5l-.3,1.5c-.1,0-13.5-2.6-18.1,2.1-1.5,1.5-1.8,3.6-1.2,6.3l-1.5.3Z" />
+                                <rect x="22" y="18.5" width=".5" height="5.6"
+                                  transform="translate(-8.6 22.7) rotate(-46.3)" />
+                                <rect x="19.4" y="21.1" width="5.6" height=".5"
+                                  transform="translate(-8.6 21.3) rotate(-43.7)" />
+                                <rect x="19.8" y="24.6" width="4.9" height=".5" />
+                              </svg>
+                            </span>
+                            <span class="logbadge">{{
+                              displayLogoutTime
+                              }}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="isEditBadgeModalOpen">
+  <div class="modal-content enhanced-edit-modal">
+    <div class="modal-header">
+      <h3 class="headlevel-three">Edit Recognition Badge</h3>
+      <span class="closeicon" (click)="closeEditBadgeModal()">X</span>
+    </div>
+
+    <div class="modal-body" *ngIf="editingBadge">
+      <div class="edit-badge-container">
+        <div class="current-badge-section">
+          <h4><i class="fas fa-eye"></i> Current Badge</h4>
+          <div class="badge-preview-card">
+            <div class="preview-badge">
+              <img [src]="editingBadge.image_url" [alt]="editingBadge.title" class="current-badge-image" />
+              <div class="badge-overlay" *ngIf="editingBadge.count > 1">
+                <span class="count-badge">x{{ editingBadge.count }}</span>
+              </div>
+            </div>
+            <div class="badge-details">
+              <h5>{{ editingBadge.title }}</h5>
+              <p class="badge-meta">
+                <i class="fas fa-trophy"></i> Count: {{ editingBadge.count }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="edit-form-section">
+          <h4><i class="fas fa-pencil-alt"></i> Edit Details</h4>
+
+          <form [formGroup]="editBadgeForm" (ngSubmit)="updateBadge()" class="enhanced-edit-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="editTitle">
+                  <i class="fas fa-tag"></i> Badge Title
+                </label>
+                <input type="text" id="editTitle" formControlName="title" class="form-control"
+                  placeholder="Enter badge title" />
+                <div *ngIf="
+                    editBadgeForm.get('title')?.invalid &&
+                    editBadgeForm.get('title')?.touched
+                  " class="error-message">
+                  <i class="fas fa-exclamation-circle"></i> Badge title is
+                  required.
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="editCount">
+                  <i class="fas fa-hashtag"></i> Count
+                </label>
+                <input type="number" id="editCount" formControlName="count" min="1" max="999" class="form-control"
+                  placeholder="1" />
+                <div *ngIf="
+                    editBadgeForm.get('count')?.invalid &&
+                    editBadgeForm.get('count')?.touched
+                  " class="error-message">
+                  <i class="fas fa-exclamation-circle"></i> Count must be
+                  between 1 and 999.
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group image-upload-section">
+              <label for="editImage">
+                <i class="fas fa-image"></i> Update Badge Image
+              </label>
+              <div class="image-upload-container">
+                <input type="file" id="editImage" (change)="onEditImageChange($event)" accept="image/*"
+                  class="form-control file-input" #fileInput />
+                <div class="upload-preview" *ngIf="newImagePreview">
+                  <img [src]="newImagePreview" alt="New image preview" class="preview-new-image" />
+                  <button type="button" class="remove-preview" (click)="removeImagePreview()">
+                    <i class="fas fa-times"></i>
+                  </button>
+                </div>
+                <div class="upload-hint" *ngIf="!newImagePreview">
+                  <i class="fas fa-cloud-upload-alt"></i>
+                  <p>Click to upload new image or drag & drop</p>
+                  <small>Supports: JPG, PNG, GIF (Max: 2MB)</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions d-flex justify-content-end gap-2">
+              <!-- <button type="button" class="cancel-btn" (click)="closeEditBadgeModal()">
+                               Cancel
+                          </button> -->
+              <button type="button" class="btn btn-danger" (click)="confirmDeleteBadge()">
+                <i class="fas fa-trash"></i> Delete
+              </button>
+              <button type="submit" class="gradientBtn" [disabled]="editBadgeForm.invalid">
+                <i class="fas fa-save"></i> Update Badge
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="showDeleteConfirmation">
+  <div class="modal-content delete-confirmation-modal">
+    <div class="modal-header">
+      <h3 class="headlevel-three">Confirm Delete</h3>
+    </div>
+    <div class="modal-body">
+      <div class="delete-warning">
+        <div class="warning-icon"></div>
+        <div class="warning-content">
+          <h4>Delete "{{ editingBadge?.title }}" Badge?</h4>
+          <p>
+            This action cannot be undone. The badge will be permanently removed
+            from your recognition wall.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="cancelDelete()">
+        <i class="fas fa-times"></i> Cancel
+      </button>
+      <button type="button" class="btn btn-danger" (click)="confirmDelete()">
+        <i class="fas fa-trash"></i> Delete Badge
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="showLogoutPopup">
+  <div class="modal-content logout-confirmation-modal">
+    <div class="modal-header">
+      <h3 class="headlevel-three">Confirm Logout</h3>
+    </div>
+    <div class="modal-body">
+      <div class="delete-warning">
+        <div class="warning-content" style="text-align: center; width: 100%;">
+          <h4>Are you sure you want to log out?</h4>
+          <p>
+            This will end your work session for the day.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer" style="justify-content: center;">
+      <button type="button" class="btn btn-secondary" (click)="closeLogoutPopup()">
+        Cancel
+      </button>
+      <button type="button" class="btn btn-danger" (click)="confirmLogout()">
+        Log Out
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="loading-overlay" class="loading-overlay" [class.visible]="isLoading">
+  <div class="loading-container">
+    <img src="assets/images/fuoday/logo/loginLogo13232.png" alt="Loading" class="loading-image" />
+    <div class="circular-loader"></div>
+  </div>
+</div>

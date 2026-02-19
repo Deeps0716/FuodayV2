@@ -1,0 +1,124 @@
+<div class="container mb-5">
+  <div class="mb-4">
+    <h1 class="h3">Grace Timing Policies</h1>
+  </div>
+
+  <!-- This *ngIf waits for policyForm to be created before rendering the form -->
+  <div>
+    <!-- Form for Creating and Updating Policies -->
+    <form [formGroup]="policyForm" (ngSubmit)="onSubmit()" class="mb-5 card p-4 shadow-sm">
+      <h5 class="mb-3">
+        {{ editingPolicyId ? "Edit Policy" : "Add New Policy" }}
+      </h5>
+
+      <div class="mb-3">
+        <label for="title" class="form-label">Title <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" id="title" formControlName="title" placeholder="Enter policy title"
+          (focus)="policyForm.get('title')?.markAsTouched()" [class.is-invalid]="
+            policyForm.get('title')?.invalid && policyForm.get('title')?.touched
+          " />
+        <div class="invalid-feedback" *ngIf="
+            policyForm.get('title')?.invalid && policyForm.get('title')?.touched
+          ">
+          Title is required and must be less than 255 characters.
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="day" class="form-label">Day <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" id="day" formControlName="day" placeholder="Enter number of days"
+          (focus)="policyForm.get('day')?.markAsTouched()" [class.is-invalid]="
+            policyForm.get('day')?.invalid && policyForm.get('day')?.touched
+          " />
+        <div class="invalid-feedback" *ngIf="
+            policyForm.get('day')?.invalid && policyForm.get('day')?.touched
+          ">
+          Day is required and must be valid.
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="time" class="form-label">Time <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" id="time" formControlName="time" placeholder="Enter time (e.g., 15min)"
+          (focus)="policyForm.get('time')?.markAsTouched()" [class.is-invalid]="
+            policyForm.get('time')?.invalid && policyForm.get('time')?.touched
+          " />
+
+        <div class="invalid-feedback" *ngIf="
+            policyForm.get('time')?.hasError('required') &&
+            policyForm.get('time')?.touched
+          ">
+          Time is required.
+        </div>
+        <div class="invalid-feedback" *ngIf="
+            policyForm.get('time')?.hasError('pattern') &&
+            policyForm.get('time')?.touched
+          ">
+          Please enter a valid format like "15min", "1hr", or "1hr 30min".
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea class="form-control" id="description" formControlName="description" rows="3"
+          placeholder="Enter policy description (optional)" [class.is-invalid]="
+            policyForm.get('description')?.invalid &&
+            policyForm.get('description')?.touched
+          ">
+        </textarea>
+        <div class="invalid-feedback" *ngIf="
+            policyForm.get('description')?.invalid &&
+            policyForm.get('description')?.touched
+          ">
+          Description must be less than 1000 characters.
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-end">
+        <button type="button" class="btn btn-secondary me-2" (click)="resetForm()" *ngIf="editingPolicyId">
+          Cancel
+        </button>
+        <button type="submit" class="btn btn-primary" [disabled]="policyForm.invalid || isSubmitting">
+          <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2" role="status"></span>
+          {{ editingPolicyId ? "Update Policy" : "Create Policy" }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Table to Display Existing Policies -->
+  <h5 class="mb-3">Existing Policies</h5>
+  <div class="table-responsive">
+    <table class="table table-hover table-bordered">
+      <thead class="table-light">
+        <tr>
+          <th scope="col">Title</th>
+          <th scope="col">Policy</th>
+          <th scope="col">Description</th>
+          <th scope="col" class="text-center">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let policy of policies; trackBy: trackByPolicyId">
+          <td>{{ policy.title }}</td>
+          <td>{{ policy.policy }}</td>
+          <td>{{ policy.description || "No description" }}</td>
+          <td class="text-center">
+            <button class="btn btn-sm btn-info me-1" (click)="editPolicy(policy)" [disabled]="isSubmitting">
+              Edit
+            </button>
+            <button class="btn btn-sm btn-danger" (click)="deletePolicy(policy.id)"
+              [disabled]="isSubmitting || policy.description === 'compulsory'">
+              Delete
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="policies.length === 0">
+          <td colspan="4" class="text-center text-muted">
+            No policies have been added yet.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

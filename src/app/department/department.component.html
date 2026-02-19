@@ -1,0 +1,78 @@
+<div class="container mt-4">
+  <div class="card p-4 shadow-sm mb-4">
+    <h3 class="mb-3">{{ editingDepartmentId ? "Edit Department" : "Add New Department" }}</h3>
+
+    <form [formGroup]="departmentForm" (ngSubmit)="onSubmit()">
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Department Name <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" formControlName="department" placeholder="Enter Department Name"
+            [class.is-invalid]="
+              departmentForm.get('department')?.invalid &&
+              departmentForm.get('department')?.touched
+            " />
+          <div class="invalid-feedback" *ngIf="departmentForm.get('department')?.invalid">
+            Department name is required.
+          </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Department Team</label>
+          <input type="text" class="form-control" formControlName="department_team"
+            placeholder="Enter Department Team" />
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Description</label>
+          <textarea class="form-control" rows="1" formControlName="description"
+            placeholder="Enter Description (optional)"></textarea>
+        </div>
+      </div>
+
+      <div class="text-end">
+        <button type="button" class="btn btn-secondary me-2" *ngIf="editingDepartmentId" (click)="resetForm()">
+          Cancel
+        </button>
+        <button type="submit" class="btn btn-primary" [disabled]="departmentForm.invalid || isSubmitting">
+          <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2"></span>
+          {{ editingDepartmentId ? "Update Department" : "Create Department" }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Department List -->
+  <div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Department List</h5>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-striped table-hover">
+        <thead class="table-light">
+          <tr>
+            <!-- <th>ID</th> -->
+            <th>Department Name</th>
+            <th>Team</th>
+            <th>Description</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let dept of departments; trackBy: trackById">
+            <!-- <td>{{ dept.id }}</td> -->
+            <td>{{ dept.department }}</td>
+            <td>{{ dept.department_team || '-' }}</td>
+            <td>{{ dept.description || '-' }}</td>
+            <td class="text-center">
+              <button class="btn btn-sm btn-info me-1" (click)="editDepartment(dept)">Edit</button>
+              <button class="btn btn-sm btn-danger" (click)="deleteDepartment(dept.id)">Delete</button>
+            </td>
+          </tr>
+          <tr *ngIf="departments.length === 0">
+            <td colspan="5" class="text-center text-muted">No departments found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

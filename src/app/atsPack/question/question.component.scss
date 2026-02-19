@@ -1,0 +1,19 @@
+ol{
+    li{
+        list-style: none;
+    }
+}
+
+.grade-correct {
+  background-color: #d4edda; /* Light green */
+  color: #155724;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.grade-incorrect {
+  background-color: #f8d7da; /* Light red */
+  color: #721c24;
+  padding: 10px;
+  border-radius: 5px;
+}

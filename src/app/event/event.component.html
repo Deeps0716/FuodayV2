@@ -1,0 +1,76 @@
+<div class="container mb-5" style="margin-left: 250px;">
+  <div class="mb-4">
+    <h1 class="h3">{{ isEditMode ? 'Update Event' : 'Add New Event' }}</h1>
+  </div>
+
+  <form (ngSubmit)="submitEvent()" #eventForm="ngForm">
+    <div class="mb-3">
+      <label for="event" class="form-label">Event</label>
+      <input type="text" class="form-control" id="event" name="event" [(ngModel)]="eventData.event" />
+    </div>
+
+    <div class="mb-3">
+      <label for="title" class="form-label">
+        Title <span class="text-danger">*</span>
+      </label>
+      <input type="text" class="form-control" id="title" name="title" [(ngModel)]="eventData.title" required />
+    </div>
+
+    <div class="mb-3">
+      <label for="date" class="form-label">
+        Date <span class="text-danger">*</span>
+      </label>
+      <input type="date" class="form-control" id="date" name="date" [(ngModel)]="eventData.date" required />
+    </div>
+
+    <div class="mb-3">
+      <label for="description" class="form-label">Description</label>
+      <textarea class="form-control" id="description" name="description" rows="3"
+        [(ngModel)]="eventData.description"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+      {{ isEditMode ? 'Update Event' : 'Save Event' }}
+    </button>
+    <button *ngIf="isEditMode" type="button" class="btn btn-secondary ms-2" (click)="cancelEdit()">
+      Cancel
+    </button>
+  </form>
+  <hr class="my-5" />
+
+  <h2 class="h4 mb-3">Upcoming Events</h2>
+  <div class="table-responsive">
+    <table class="table table-striped table-bordered table-hover align-middle">
+      <thead class="thead-dark">
+        <tr>
+          <th scope="col">Event</th>
+          <th scope="col">Title</th>
+          <th scope="col">Date</th>
+          <th scope="col">Description</th>
+          <th scope="col" style="width: 150px">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let event of events">
+          <td>{{ event.event }}</td>
+          <td>{{ event.title }}</td>
+          <td>{{ event.date }}</td>
+          <td>{{ event.description }}</td>
+          <td>
+            <div class="d-flex gap-2">
+              <button class="btn btn-sm btn-info me-1" (click)="startEdit(event)">
+                Edit
+              </button>
+              <button class="btn btn-sm btn-danger" (click)="deleteEvent(event.id)">
+                Delete
+              </button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="events.length === 0">
+          <td colspan="5" class="text-center text-muted">No events found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

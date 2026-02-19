@@ -1,0 +1,32 @@
+.info-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #000;
+    /* Thicker border to match image */
+    border-radius: 50%;
+    color: #000;
+    font-family: 'Times New Roman', Times, serif;
+    /* serif style for the 'i' */
+    font-weight: 700;
+    /* Bold to match the image density */
+    font-size: 15px;
+    line-height: normal;
+    padding-bottom: 1px;
+    /* Optical adjustment to center the serif 'i' */
+    cursor: pointer;
+    background-color: #fff;
+    margin-left: 10px;
+    transition: transform 0.2s ease;
+
+    /* Ensure the text inside is crisp */
+    -webkit-font-smoothing: antialiased;
+
+    &:hover {
+        transform: scale(1.05);
+        background-color: #000;
+        color: #fff;
+    }
+}

@@ -1,0 +1,283 @@
+@use "sass:color";
+
+/* Classic Design Variables */
+$primary-text: #2c3e50;
+$secondary-text: #607d8b;
+$accent-color: #3f51b5;
+/* Classic Indigo/Royal Blue */
+$success-color: #2e7d32;
+$warning-color: #fbc02d;
+$danger-color: #c62828;
+$border-color: #e0e0e0;
+$card-bg: #ffffff;
+$page-bg: #f5f7fa;
+
+/* Page Layout */
+.dashboard-wrapper {
+    background-color: $page-bg;
+    min-height: 100vh;
+    padding: 2rem;
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    color: $primary-text;
+}
+
+.header-section {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2rem;
+
+    .icon-box {
+        background-color: rgba($accent-color, 0.1);
+        color: $accent-color;
+        padding: 0.75rem;
+        border-radius: 8px;
+        margin-right: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    h2 {
+        font-size: 1.75rem;
+        font-weight: 600;
+        margin: 0;
+        font-family: 'Georgia', serif;
+        /* Classic touch */
+        color: #1a237e;
+    }
+}
+
+/* Classic Card */
+.dashboard-card {
+    background-color: $card-bg;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    border: 1px solid $border-color;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+
+    &.chart-card {
+        min-height: 480px;
+    }
+
+    .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid $border-color;
+        padding-bottom: 1rem;
+        margin-bottom: 1.5rem;
+
+        h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: $primary-text;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .record-count {
+            font-size: 0.85rem;
+            color: $secondary-text;
+            font-style: italic;
+        }
+    }
+}
+
+/* Chart */
+.chart-container {
+    padding: 1rem;
+}
+
+:host ::ng-deep highcharts-chart {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+}
+
+/* Classic Table */
+.table-responsive {
+    overflow-x: auto;
+}
+
+.classic-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+
+    thead {
+        th {
+            background-color: #fafbfc;
+            color: $secondary-text;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 1rem;
+            border-bottom: 2px solid $border-color;
+            text-align: left;
+
+            &.text-end {
+                text-align: right;
+            }
+
+            &.text-center {
+                text-align: center;
+            }
+        }
+    }
+
+    tbody {
+        td {
+            padding: 1.25rem 1rem;
+            border-bottom: 1px solid $border-color;
+            vertical-align: top;
+            font-size: 0.95rem;
+
+            &.text-end {
+                text-align: right;
+            }
+
+            &.text-center {
+                text-align: center;
+            }
+
+            strong {
+                font-weight: 600;
+                color: #1a237e;
+            }
+
+            .text-muted {
+                color: $secondary-text;
+                font-size: 0.85rem;
+
+                &.small {
+                    font-size: 0.8rem;
+                }
+            }
+
+            .plan-detail-group {
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .addon-block {
+                margin-top: 0.5rem;
+                padding-top: 0.5rem;
+                border-top: 1px dashed $border-color;
+            }
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #fcfcfc;
+        }
+    }
+}
+
+/* Status Pills */
+.status-pill {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: 1px solid transparent;
+
+    /* Plan Status Styles */
+    &.status-active {
+        background-color: rgba($success-color, 0.08);
+        color: $success-color;
+        border-color: rgba($success-color, 0.2);
+    }
+
+    &.status-upcoming {
+        background-color: rgba($accent-color, 0.08);
+        color: $accent-color;
+        border-color: rgba($accent-color, 0.2);
+    }
+
+    &.status-expired {
+        background-color: rgba($secondary-text, 0.1);
+        color: $secondary-text;
+        border-color: rgba($secondary-text, 0.2);
+    }
+
+    /* Payment Status Styles */
+    &.status-paid {
+        background-color: rgba($success-color, 0.1);
+        color: $success-color;
+    }
+
+    &.status-pending {
+        background-color: rgba($warning-color, 0.1);
+        color: color.adjust($warning-color, $lightness: -15%);
+    }
+
+    &.status-overdue {
+        background-color: rgba($danger-color, 0.1);
+        color: $danger-color;
+    }
+}
+
+/* Custom Spinner */
+.classic-spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #e0e0e0;
+    border-top: 5px solid $accent-color;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 1050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.close-btn {
+    font-size: 1.5rem;
+    cursor: pointer;
+
+    &:hover {
+        color: crimson;
+    }
+}

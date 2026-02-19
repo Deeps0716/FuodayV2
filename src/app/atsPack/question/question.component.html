@@ -1,0 +1,71 @@
+<form [formGroup]="questionForm" (ngSubmit)="onSubmit()">
+  <div class="form-group">
+    <label>Job Description</label>
+    <textarea formControlName="job_description" rows="5" class="form-control"></textarea>
+  </div>
+
+  <div class="form-group">
+    <label>Number of Questions</label>
+    <input type="text" formControlName="noq" class="form-control" />
+  </div>
+
+  <div class="form-group">
+    <label>Difficulty</label>
+    <select formControlName="difficulty" class="form-control">
+      <option value="Easy">Easy</option>
+      <option value="Medium">Medium</option>
+      <option value="Hard">Hard</option>
+    </select>
+  </div>
+
+  <button class="btn btn-primary mt-3" [disabled]="loading || questionForm.invalid">
+    {{ loading ? 'Generating...' : 'Generate Questions' }}
+  </button>
+</form>
+
+<!-- <div *ngIf="generatedQuestions.length" class="mt-4">
+  <h3>Generated Questions:</h3>
+  <ol>
+    <li *ngFor="let q of generatedQuestions">{{ q }}</li>
+  </ol>
+</div> -->
+
+<!-- Evaluate-Answers -->
+
+<form [formGroup]="answerForm" (ngSubmit)="submitAnswers()">
+  <div formArrayName="qna_list">
+    <div *ngFor="let qna of qnaList.controls; let i = index" [formGroupName]="i" class="qna-block">
+      <label>Question {{ i + 1 }}</label>
+      <textarea formControlName="question" rows="2" class="form-control mb-2"></textarea>
+
+      <label>Your Answer</label>
+      <textarea formControlName="user_answer" rows="3" class="form-control mb-3"></textarea>
+
+      <button class="btn btn-danger btn-sm mb-4" type="button" (click)="removeQnA(i)" *ngIf="qnaList.length > 1">
+        Remove
+      </button>
+      <hr />
+    </div>
+  </div>
+
+  <button class="btn btn-secondary mb-3" type="button" (click)="addQnA()">+ Add Another</button>
+  <br />
+  <button class="btn btn-primary" type="submit" [disabled]="submitting || answerForm.invalid">
+    {{ submitting ? 'Evaluating...' : 'Submit Answers' }}
+  </button>
+</form>
+
+<!-- Evaluation Result -->
+<div *ngIf="evaluationResults.length" class="mt-4">
+  <h4>Evaluation Results:</h4>
+  <div *ngFor="let result of evaluationResults; let i = index" class="mb-3">
+    <p><strong>Q{{ i + 1 }}:</strong> {{ result.question }}</p>
+    <p><strong>Answer:</strong> {{ result.user_answer }}</p>
+    <p  [ngClass]="{
+  'grade-correct': result.grade === 'Correct',
+  'grade-incorrect': result.grade === 'Incorrect'
+}"><strong>Grade:</strong> {{ result.grade }}</p>
+    <p><strong>Feedback:</strong> {{ result.grading_feedback || result.message || 'No feedback provided' }}</p>
+    <hr />
+  </div>
+</div>

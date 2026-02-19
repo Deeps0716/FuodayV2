@@ -1,0 +1,689 @@
+<div class="admin-creation-container">
+    <div class="card-img animate__animated animate__zoomIn">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <div>
+                <h2>Super Admin Dashboard</h2>
+                <p>Create and Manage Admin Users</p>
+            </div>
+            <button class="btn btn-sm btn-outline-danger" (click)="onLogout()">Sign Out</button>
+        </div>
+
+        <div *ngIf="message" class="alert" [ngClass]="isSuccess ? 'alert-success' : 'alert-danger'">
+            {{ message }}
+        </div>
+
+        <!-- TABS -->
+        <ul class="nav nav-tabs mb-4" style="padding-left: 2rem; border-bottom: 1px solid #dee2e6;">
+            <li class="nav-item">
+                <a class="nav-link" [class.active]="activeTab === 'create'" (click)="activeTab = 'create'"
+                    style="cursor: pointer; color: #495057; border: 1px solid transparent; border-top-left-radius: .25rem; border-top-right-radius: .25rem; padding: .5rem 1rem;">
+                    {{ isEditMode ? 'Edit Admin' : 'Create Admin' }}
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" [class.active]="activeTab === 'list'" (click)="activeTab = 'list'"
+                    style="cursor: pointer; color: #495057; border: 1px solid transparent; border-top-left-radius: .25rem; border-top-right-radius: .25rem; padding: .5rem 1rem;">
+                    View List
+                </a>
+            </li>
+        </ul>
+
+        <!-- Create/Edit Form -->
+        <form [formGroup]="createAdminForm" (ngSubmit)="onSubmit()" *ngIf="activeTab === 'create'">
+
+            <div class="form-row">
+                <div class="form-group half-width">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" formControlName="name" placeholder="Ex: John Doe" class="tabs__input"
+                        [class.is-invalid]="createAdminForm.get('name')?.invalid && createAdminForm.get('name')?.touched">
+                    <div *ngIf="createAdminForm.get('name')?.invalid && createAdminForm.get('name')?.touched"
+                        class="error-text">
+                        Name is required
+                    </div>
+                </div>
+
+                <div class="form-group half-width">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" formControlName="email" placeholder="Ex: admin@example.com"
+                        class="tabs__input"
+                        [class.is-invalid]="createAdminForm.get('email')?.invalid && createAdminForm.get('email')?.touched">
+                    <div *ngIf="createAdminForm.get('email')?.invalid && createAdminForm.get('email')?.touched"
+                        class="error-text">
+                        <span *ngIf="createAdminForm.get('email')?.errors?.['required']">Email is required</span>
+                        <span *ngIf="createAdminForm.get('email')?.errors?.['email']">Invalid email format</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group half-width">
+                    <label for="phone">Phone</label>
+                    <input type="text" id="phone" formControlName="phone" placeholder="Ex: 1234567890"
+                        class="tabs__input"
+                        [class.is-invalid]="createAdminForm.get('phone')?.invalid && createAdminForm.get('phone')?.touched">
+                    <div *ngIf="createAdminForm.get('phone')?.invalid && createAdminForm.get('phone')?.touched"
+                        class="error-text">
+                        Phone is required
+                    </div>
+                </div>
+
+                <div class="form-group half-width">
+                    <label for="password">Password {{ isEditMode ? '(Leave blank to keep current)' : '' }}</label>
+                    <div style="position: relative;">
+                        <input [type]="showPassword ? 'text' : 'password'" id="password" formControlName="password"
+                            placeholder="********" class="tabs__input" style="padding-right: 35px;"
+                            [class.is-invalid]="createAdminForm.get('password')?.invalid && createAdminForm.get('password')?.touched">
+                        <span class="eye-icon" (click)="showPassword = !showPassword"
+                            style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer; display: flex; align-items: center;">
+                            <span *ngIf="showPassword">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.5"
+                                    stroke-linejoin="round" stroke-align="center">
+                                    <path
+                                        d="M22,12c0,1.29-4.48,6.47-10,6.47S2,13.29,2,12,6.48,5.53,12,5.53s10,5.18,10,6.47Zm-10-2.94c-1.62,0-2.94,1.32-2.94,2.94s1.32,2.94,2.94,2.94,2.94-1.32,2.94-2.94-1.32-2.94-2.94-2.94Z" />
+                                </svg>
+                            </span>
+                            <span *ngIf="!showPassword">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" height="24" viewBox="0 0 24 24"
+                                    width="24">
+                                    <g fill="#b5b4b4">
+                                        <path clip-rule="evenodd"
+                                            d="m20.5303 4.53033c.2929-.29289.2929-.76777 0-1.06066s-.7677-.29289-1.0606 0l-16.00003 16.00003c-.29289.2929-.29289.7677 0 1.0606s.76777.2929 1.06066 0l2.8469-2.8469c1.3663.6432 2.93997 1.0666 4.62277 1.0666 2.684 0 5.0903-1.0771 6.8206-2.405.8668-.6653 1.5826-1.4074 2.0883-2.1361.4917-.7086.8411-1.4862.8411-2.2089s-.3494-1.5003-.8411-2.20885c-.5057-.72871-1.2215-1.47087-2.0883-2.13612-.2621-.20118-.5398-.39661-.8316-.5834zm-3.6308 3.6308-1.7708 1.77083c.3926.59284.6213 1.30374.6213 2.06804 0 2.0711-1.6789 3.75-3.75 3.75-.7643 0-1.4752-.2287-2.06804-.6213l-1.41672 1.4167c1.06553.4341 2.24686.7046 3.48476.7046 2.2865 0 4.3802-.9229 5.9073-2.095.7619-.5847 1.3641-1.2176 1.7693-1.8014.4191-.6039.5734-1.0763.5734-1.3536s-.1543-.7497-.5734-1.3536c-.4052-.5838-1.0074-1.21668-1.7693-1.80143-.3132-.24036-.6502-.47025-1.0078-.68384zm-5.8696 5.86957c.2938.1406.6227.2193.9701.2193 1.2426 0 2.25-1.0074 2.25-2.25 0-.3474-.0787-.6763-.2193-.9701z"
+                                            fill-rule="evenodd" />
+                                        <path
+                                            d="m12 5.25c1.0323 0 2.0236.15934 2.9511.43101.1785.05227.2316.27561.1002.40709l-.8246.82455c-.0619.06186-.1515.08663-.2367.06702-.6394-.1471-1.3061-.22967-1.99-.22967-2.28655 0-4.38022.92292-5.90733 2.09497-.76189.58475-1.3641 1.21763-1.76924 1.80143-.41912.6039-.57343 1.0763-.57343 1.3536s.15431.7497.57343 1.3536c.35382.5099.85795 1.0571 1.48748 1.5771.11586.0957.1269.2708.02065.3771l-.70891.7089c-.09031.0903-.23442.0982-.33228.0162-.69298-.5812-1.27135-1.2074-1.69927-1.824-.49173-.7086-.8411-1.4862-.8411-2.2089s.34937-1.5003.8411-2.20885c.50571-.72871 1.22152-1.47087 2.08831-2.13612 1.73024-1.32795 4.13657-2.40503 6.82059-2.40503z" />
+                                        <path
+                                            d="m12 8.25c.1185 0 .2357.00549.3513.01624.1969.01829.2681.25367.1283.39346l-1.2122 1.21226c-.6533.22484-1.1706.74214-1.39544 1.39544l-1.21226 1.2122c-.13979.1398-.37517.0686-.39346-.1283-.01075-.1156-.01624-.2328-.01624-.3513 0-2.07107 1.67893-3.75 3.75-3.75z" />
+                                    </g>
+                                </svg>
+                            </span>
+                        </span>
+                    </div>
+                    <div *ngIf="createAdminForm.get('password')?.invalid && createAdminForm.get('password')?.touched"
+                        class="error-text">
+                        Password must be at least 8 characters
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group half-width">
+                    <label for="company_name">Company Name</label>
+                    <input type="text" id="company_name" formControlName="company_name" placeholder="Ex: Acme Corp"
+                        class="tabs__input"
+                        [class.is-invalid]="createAdminForm.get('company_name')?.invalid && createAdminForm.get('company_name')?.touched">
+                    <div *ngIf="createAdminForm.get('company_name')?.invalid && createAdminForm.get('company_name')?.touched"
+                        class="error-text">
+                        Company name is required
+                    </div>
+                </div>
+
+                <div class="form-group half-width">
+                    <label for="address">Address</label>
+                    <input type="text" id="address" formControlName="address" placeholder="Ex: 123 Main St"
+                        class="tabs__input"
+                        [class.is-invalid]="createAdminForm.get('address')?.invalid && createAdminForm.get('address')?.touched">
+                    <div *ngIf="createAdminForm.get('address')?.invalid && createAdminForm.get('address')?.touched"
+                        class="error-text">
+                        Address is required
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group half-width">
+                    <label for="support_by">Support By</label>
+                    <input type="text" id="support_by" formControlName="support_by" placeholder="Ex: Support Team"
+                        class="tabs__input"
+                        [class.is-invalid]="createAdminForm.get('support_by')?.invalid && createAdminForm.get('support_by')?.touched">
+                    <div *ngIf="createAdminForm.get('support_by')?.invalid && createAdminForm.get('support_by')?.touched"
+                        class="error-text">
+                        Support By is required
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRICING & LIMITS -->
+            <div class="form-row">
+
+
+                <div class="form-group half-width">
+                    <label for="hrms_limit">HRMS Allowed Users <span *ngIf="isEditMode"
+                            style="font-size: 12px; color: #666; font-weight: normal;">(Current: {{existingHrmsLimit}})
+                            - Add
+                            New</span></label>
+                    <input type="number" id="hrms_limit" formControlName="hrms_limit" class="tabs__input" min="0"
+                        placeholder="0"
+                        [class.is-invalid]="createAdminForm.get('hrms_limit')?.invalid && createAdminForm.get('hrms_limit')?.touched">
+                    <div *ngIf="createAdminForm.get('hrms_limit')?.invalid && createAdminForm.get('hrms_limit')?.touched"
+                        class="error-text">
+                        Required
+                    </div>
+                </div>
+
+                <div class="form-group half-width">
+                    <label for="ats_limit">ATS Allowed Users <span *ngIf="isEditMode"
+                            style="font-size: 12px; color: #666; font-weight: normal;">(Current: {{existingAtsLimit}}) -
+                            Add New</span></label>
+                    <input type="number" id="ats_limit" formControlName="ats_limit" class="tabs__input" min="0"
+                        placeholder="0"
+                        [class.is-invalid]="createAdminForm.get('ats_limit')?.invalid && createAdminForm.get('ats_limit')?.touched">
+                    <div *ngIf="createAdminForm.get('ats_limit')?.invalid && createAdminForm.get('ats_limit')?.touched"
+                        class="error-text">
+                        Required
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group half-width">
+                    <label>Plan Duration</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="number" formControlName="plan_duration_value" class="tabs__input" min="1"
+                            placeholder="1" style="flex: 1;">
+                        <select formControlName="plan_duration_type" class="tabs__input" style="flex: 1;">
+                            <option value="Days">Days</option>
+                            <option value="Months">Months</option>
+                            <option value="Years">Years</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group half-width">
+                    <label for="price_per_user">Price Per User (Monthly in &#8377;)</label>
+                    <input type="number" id="price_per_user" formControlName="price_per_user" class="tabs__input"
+                        min="0" placeholder="0">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group half-width">
+                    <label for="one_time_installation_fee">One Time Installation Fee (&#8377;)</label>
+                    <input type="number" id="one_time_installation_fee" formControlName="one_time_installation_fee"
+                        class="tabs__input" min="0" placeholder="0">
+                </div>
+                <div class="form-group half-width"></div> <!-- Spacer for alignment -->
+            </div>
+
+            <!-- CALCULATION DISPLAY -->
+            <div class="form-row"
+                style="background: #f1f4f9; padding: 20px; border-radius: 10px; margin-bottom: 25px; border: 1px solid #dae1e7;">
+                <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+                    <div class="text-center">
+                        <small style="color: #6c757d; display: block; margin-bottom: 4px; font-weight: 500;">Total
+                            Users</small>
+                        <h4 style="margin: 0; font-weight: 700; color: #343a40;">{{ totalUsers }}</h4>
+                    </div>
+                    <div style="height: 40px; border-right: 1px solid #cbd3da;"></div>
+                    <div class="text-center">
+                        <small style="color: #6c757d; display: block; margin-bottom: 4px; font-weight: 500;">Base
+                            Amount</small>
+                        <h4 style="margin: 0; font-weight: 700; color: #343a40;">&#8377; {{ baseAmount | number:'1.2-2'
+                            }}</h4>
+                    </div>
+                    <div style="height: 40px; border-right: 1px solid #cbd3da;"></div>
+                    <div class="text-center">
+                        <small style="color: #6c757d; display: block; margin-bottom: 4px; font-weight: 500;">GST
+                            (18%)</small>
+                        <h4 style="margin: 0; font-weight: 700; color: #343a40;">&#8377; {{ gstAmount | number:'1.2-2'
+                            }}</h4>
+                    </div>
+                    <div style="height: 40px; border-right: 1px solid #cbd3da;"></div>
+                    <div class="text-center">
+                        <small style="color: #28a745; display: block; margin-bottom: 4px; font-weight: 600;">Grand
+                            Total</small>
+                        <h3 style="margin: 0; font-weight: 800; color: #28a745;">&#8377; {{ totalPlanAmount |
+                            number:'1.2-2' }}</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group half-width">
+                    <label for="logo">Company Logo (Image)</label>
+                    <input type="file" id="logo" (change)="onFileSelected($event)" accept="image/*"
+                        [class.is-invalid]="createAdminForm.get('logo')?.invalid && createAdminForm.get('logo')?.touched">
+                    <div *ngIf="createAdminForm.get('logo')?.hasError('required') && createAdminForm.get('logo')?.touched"
+                        class="error-text">
+                        Logo is required
+                    </div>
+                    <div *ngIf="createAdminForm.get('logo')?.hasError('maxSize')" class="error-text">
+                        File size must be less than 2MB
+                    </div>
+                </div>
+
+                <div class="form-group half-width">
+                    <label for="brand_logo">Brand Logo (Image)</label>
+                    <input type="file" id="brand_logo" (change)="onBrandLogoSelected($event)" accept="image/*"
+                        [class.is-invalid]="createAdminForm.get('brand_logo')?.invalid && createAdminForm.get('brand_logo')?.touched">
+                    <div *ngIf="createAdminForm.get('brand_logo')?.hasError('required') && createAdminForm.get('brand_logo')?.touched"
+                        class="error-text">
+                        Brand Logo is required
+                    </div>
+                    <div *ngIf="createAdminForm.get('brand_logo')?.hasError('maxSize')" class="error-text">
+                        File size must be less than 2MB
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex;justify-content: flex-end; gap: 20px;">
+                <button type="button" class="btn btn-secondary" style="width: 130px;" *ngIf="isEditMode"
+                    (click)="onCancelEdit()">Cancel</button>
+                <button type="submit" class="submit-btn" [disabled]="createAdminForm.invalid || isLoading">
+                    <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+                    {{ isEditMode ? 'Update' : 'Create' }} Admin
+                </button>
+            </div>
+        </form>
+
+        <!-- Admin Users List -->
+
+        <div class="table-responsive mt-5" *ngIf="activeTab === 'list'">
+            <h3 class="mb-3">Existing Admin Users</h3>
+            <table class="table table-bordered table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Company</th>
+                        <th>Email</th>
+                        <th>Support By</th>
+                        <th>Address </th>
+                        <th>Allowed Users</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let user of adminUsers | paginate: { itemsPerPage: 5, currentPage: currentPage }">
+                        <td>{{ user.id }}</td>
+                        <td>{{ user.name }}</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img *ngIf="user.logo" [src]="user.logo" alt="logo" class="me-2"
+                                    style="width: 30px; height: 30px; object-fit: cover; border-radius: 50%;">
+                                {{ user.company_name }}
+                            </div>
+                        </td>
+                        <td>{{ user.email }}</td>
+                        <td>{{user.support_by}}</td>
+                        <td>{{ user.address}}</td>
+                        <td>{{ user.allowed_users }}</td>
+                        <td>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5px;">
+                                <button class="btn btn-sm btn-outline-info"
+                                    (click)="viewInvoices(user)">Invoices</button>
+                                <button class="btn btn-sm btn-outline-success" (click)="onAddon(user)">Addon</button>
+                                <button class="btn btn-sm btn-outline-primary" (click)="onEdit(user)">Edit</button>
+                                <button class="btn btn-sm btn-outline-danger"
+                                    (click)="onDelete(user.id)">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr *ngIf="adminUsers.length === 0">
+                        <td colspan="8" class="text-center py-3">No admin users found.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pagination-controls (pageChange)="currentPage = $event" class="pagination-controls"></pagination-controls>
+
+        </div>
+
+    </div>
+
+    <!-- INVOICE LIST MODAL -->
+    <div class="modal-overlay" *ngIf="showInvoiceListModal">
+        <div class="modal-content" style="max-width: 800px; width: 90%;">
+            <div class="modal-header d-flex justify-content-between">
+                <h3>Invoices for {{ selectedAdminNameForInvoice }}</h3>
+                <span class="close-btn" (click)="closeInvoiceModals()"
+                    style="cursor: pointer; font-size: 1.5rem;">&times;</span>
+            </div>
+            <div class="modal-body table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Invoice #</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let inv of invoices">
+                            <td>{{ inv.invoice_number }}</td>
+                            <td>{{ inv.issued_date | date }}</td>
+                            <td>&#8377; {{ inv.grand_total | number:'1.2-2' }}</td>
+                            <td><span class="badge bg-success">{{ inv.status }}</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-primary" (click)="openInvoiceDetail(inv)">View</button>
+                            </td>
+                        </tr>
+                        <tr *ngIf="invoices.length === 0">
+                            <td colspan="5" class="text-center">No invoices found.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" (click)="closeInvoiceModals()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- INVOICE DETAIL (PRINTABLE) MODAL -->
+    <div class="modal-overlay" *ngIf="showInvoiceDetailModal">
+        <div class="modal-content" style="max-width: 900px; width: 95%;">
+            <div class="modal-header d-flex justify-content-between">
+                <h3>Invoice Details</h3>
+                <div>
+                    <button class="btn btn-success me-2" (click)="downloadInvoice()">Download PDF</button>
+                    <button class="btn btn-secondary" (click)="showInvoiceDetailModal = false">Back</button>
+                </div>
+            </div>
+            <div class="modal-body" style="background: #fdfdfd;">
+
+                <!-- INVOICE TEMPLATE START -->
+                <div id="invoice-content"
+                    style="padding: 40px; background: white; border: 1px solid #eee; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;">
+
+                    <!-- Header -->
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 50px;">
+                        <div>
+                            <!-- Replace with your actual Logo URL -->
+                            <img src="https://fuoday-s3-bucket.s3.ap-south-1.amazonaws.com/Thikse/thikse.png"
+                                alt="Fuoday" style="height: 150px; width: 200px; margin-bottom: 15px;">
+                        </div>
+                        <div style="text-align: right;">
+                            <h2 style="font-size: 2.5rem; color: #333; margin: 0;">INVOICE</h2>
+                            <p style="margin: 5px 0; color: #777;"># {{ currentInvoice?.invoice_number }}</p>
+                            <p style="margin: 5px 0;"><strong>Issued:</strong> {{ currentInvoice?.issued_date |
+                                date:'mediumDate' }}</p>
+                            <p style="margin: 5px 0;"><strong>Due:</strong> {{ currentInvoice?.due_date |
+                                date:'mediumDate' }}</p>
+                        </div>
+                    </div>
+
+                    <!-- From / To -->
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 40px;">
+                        <div style="width: 45%;">
+                            <h5 style="border-bottom: 2px solid #eee; padding-bottom: 10px; color: #555;">From:</h5>
+                            <p style="margin: 0; font-weight: bold;">Fuoday Solutions Pvt Ltd</p>
+                            <p style="margin: 5px 0; color: #666;">123 Tech Park, Innovation Street</p>
+                            <p style="margin: 5px 0; color: #666;">Chennai, India 600001</p>
+                            <p style="margin: 5px 0; color: #666;">contact&#64;fuoday.com</p>
+                        </div>
+                        <div style="width: 45%;">
+                            <h5 style="border-bottom: 2px solid #eee; padding-bottom: 10px; color: #555;">To:</h5>
+                            <!-- Admin Details (Need to come from join or stored in invoice, assuming simple link) -->
+                            <p style="margin: 0; font-weight: bold;">{{ currentInvoice?.admin_user?.company_name ||
+                                'Client Company' }}</p>
+                            <p style="margin: 5px 0; color: #666;">{{ currentInvoice?.admin_user?.name }}</p>
+                            <p style="margin: 5px 0; color: #666;">{{ currentInvoice?.admin_user?.address }}</p>
+                            <p style="margin: 5px 0; color: #666;">{{ currentInvoice?.admin_user?.email }}</p>
+                        </div>
+                    </div>
+
+                    <!-- Pre-calculate metrics -->
+                    <ng-container *ngIf="calculateInvoiceDetails(currentInvoice) as m">
+                        <!-- Items Table -->
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+                            <thead>
+                                <tr style="background-color: #f8f9fa;">
+                                    <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">
+                                        Description</th>
+                                    <th style="padding: 12px; text-align: center; border-bottom: 2px solid #ddd;">Qty
+                                        (Users)</th>
+                                    <th style="padding: 12px; text-align: right; border-bottom: 2px solid #ddd;">Price
+                                    </th>
+                                    <th style="padding: 12px; text-align: right; border-bottom: 2px solid #ddd;">Total
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- PLAN ITEMS -->
+                                <tr *ngIf="currentInvoice?.hrms_qty > 0">
+                                    <td style="padding: 12px; border-bottom: 1px solid #eee;">
+                                        <strong>HRMS Plan</strong><br>
+                                        <small style="color: #777;">Duration: {{ currentInvoice?.duration_value }} {{
+                                            currentInvoice?.duration_type }}</small>
+                                    </td>
+                                    <td style="padding: 12px; text-align: center; border-bottom: 1px solid #eee;">{{
+                                        currentInvoice?.hrms_qty }}</td>
+                                    <td style="padding: 12px; text-align: right; border-bottom: 1px solid #eee;">&#8377;
+                                        {{ currentInvoice?.hrms_price | number:'1.2-2' }}</td>
+                                    <td style="padding: 12px; text-align: right; border-bottom: 1px solid #eee;">
+                                        &#8377; {{ (currentInvoice?.hrms_qty * currentInvoice?.hrms_price *
+                                        (currentInvoice?.duration_type === 'Years' ? 12 : (currentInvoice?.duration_type
+                                        === 'Days' ? 0.033 : 1)) * currentInvoice?.duration_value) | number:'1.2-2' }}
+                                    </td>
+                                </tr>
+                                <tr *ngIf="currentInvoice?.ats_qty > 0">
+                                    <td style="padding: 12px; border-bottom: 1px solid #eee;">
+                                        <strong>ATS Plan</strong><br>
+                                        <small style="color: #777;">Duration: {{ currentInvoice?.duration_value }} {{
+                                            currentInvoice?.duration_type }}</small>
+                                    </td>
+                                    <td style="padding: 12px; text-align: center; border-bottom: 1px solid #eee;">{{
+                                        currentInvoice?.ats_qty }}</td>
+                                    <td style="padding: 12px; text-align: right; border-bottom: 1px solid #eee;">&#8377;
+                                        {{ currentInvoice?.ats_price | number:'1.2-2' }}</td>
+                                    <td style="padding: 12px; text-align: right; border-bottom: 1px solid #eee;">
+                                        &#8377; {{ (currentInvoice?.ats_qty * currentInvoice?.ats_price *
+                                        (currentInvoice?.duration_type === 'Years' ? 12 : (currentInvoice?.duration_type
+                                        === 'Days' ? 0.033 : 1)) * currentInvoice?.duration_value) | number:'1.2-2' }}
+                                    </td>
+                                </tr>
+                                <tr *ngIf="currentInvoice?.one_time_installation_fee > 0">
+                                    <td style="padding: 12px; border-bottom: 1px solid #eee;">
+                                        <strong>One Time Installation Fee</strong>
+                                    </td>
+                                    <td style="padding: 12px; text-align: center; border-bottom: 1px solid #eee;">1</td>
+                                    <td style="padding: 12px; text-align: right; border-bottom: 1px solid #eee;">&#8377;
+                                        {{ currentInvoice?.one_time_installation_fee | number:'1.2-2' }}</td>
+                                    <td style="padding: 12px; text-align: right; border-bottom: 1px solid #eee;">
+                                        &#8377; {{ currentInvoice?.one_time_installation_fee | number:'1.2-2' }}
+                                    </td>
+                                </tr>
+
+                                <!-- PLAN TOTALS (if applicable) -->
+                                <ng-container *ngIf="m.planBase > 0">
+                                    <tr>
+                                        <td colspan="3"
+                                            style="padding: 8px 12px; text-align: right; font-weight: bold; background-color: #f5f5f5;">
+                                            Plan Subtotal:</td>
+                                        <td
+                                            style="padding: 8px 12px; text-align: right; font-weight: bold; background-color: #f5f5f5;">
+                                            &#8377; {{ m.planBase | number:'1.2-2' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"
+                                            style="padding: 8px 12px; text-align: right; font-weight: bold; background-color: #f5f5f5;">
+                                            Plan GST (18%):</td>
+                                        <td
+                                            style="padding: 8px 12px; text-align: right; font-weight: bold; background-color: #f5f5f5;">
+                                            &#8377; {{ m.planGst | number:'1.2-2' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"
+                                            style="padding: 8px 12px; text-align: right; font-weight: bold; background-color: #f5f5f5;">
+                                            Plan Total:</td>
+                                        <td
+                                            style="padding: 8px 12px; text-align: right; font-weight: bold; background-color: #f5f5f5;">
+                                            &#8377; {{ m.planTotal | number:'1.2-2' }}</td>
+                                    </tr>
+                                    <!-- Spacer -->
+                                    <tr *ngIf="m.addonBase > 0">
+                                        <td colspan="4" style="height: 20px;"></td>
+                                    </tr>
+                                </ng-container>
+
+                                <!-- ADDON ITEMS -->
+                                <tr *ngIf="currentInvoice?.addon_total_amount > 0">
+                                    <td style="padding: 12px; border-bottom: 1px solid #eee;">
+                                        <strong>Addon Charges</strong><br>
+                                        <small style="color: #777;">
+                                            Addon Users (HRMS: {{ currentInvoice?.addon_hrms_qty || 0 }}, ATS: {{
+                                            currentInvoice?.addon_ats_qty || 0 }})
+                                        </small>
+                                    </td>
+                                    <td style="padding: 12px; text-align: center; border-bottom: 1px solid #eee;">1</td>
+                                    <td style="padding: 12px; text-align: right; border-bottom: 1px solid #eee;">&#8377;
+                                        {{ m.addonBase | number:'1.2-2' }}</td>
+                                    <td style="padding: 12px; text-align: right; border-bottom: 1px solid #eee;">
+                                        &#8377; {{ m.addonBase | number:'1.2-2' }}
+                                    </td>
+                                </tr>
+
+                                <!-- ADDON TOTALS -->
+                                <ng-container *ngIf="m.addonBase > 0">
+                                    <tr>
+                                        <td colspan="3"
+                                            style="padding: 8px 12px; text-align: right; font-weight: bold; background-color: #f0f8ff;">
+                                            Addon Subtotal:</td>
+                                        <td
+                                            style="padding: 8px 12px; text-align: right; font-weight: bold; background-color: #f0f8ff;">
+                                            &#8377; {{ m.addonBase | number:'1.2-2' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"
+                                            style="padding: 8px 12px; text-align: right; font-weight: bold; background-color: #f0f8ff;">
+                                            Addon GST (18%):</td>
+                                        <td
+                                            style="padding: 8px 12px; text-align: right; font-weight: bold; background-color: #f0f8ff;">
+                                            &#8377; {{ m.addonGst | number:'1.2-2' }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"
+                                            style="padding: 8px 12px; text-align: right; font-weight: bold; background-color: #f0f8ff;">
+                                            Addon Total:</td>
+                                        <td
+                                            style="padding: 8px 12px; text-align: right; font-weight: bold; background-color: #f0f8ff;">
+                                            &#8377; {{ m.addonTotal | number:'1.2-2' }}</td>
+                                    </tr>
+                                    <!-- Spacer for Grand Total -->
+                                    <tr style="height: 20px;">
+                                        <td colspan="4"></td>
+                                    </tr>
+
+                                    <!-- GRAND TOTAL ROW -->
+                                    <tr>
+                                        <td colspan="3"
+                                            style="padding: 15px 12px; text-align: right; border-top: 2px solid #333;">
+                                            <strong
+                                                style="font-size: 1.2rem; color: #2e7d32; white-space: nowrap;">Grand
+                                                Total (Plan + Addon):</strong>
+                                        </td>
+                                        <td style="padding: 15px 12px; text-align: right; border-top: 2px solid #333;">
+                                            <strong
+                                                style="font-size: 1.2rem; color: #2e7d32; white-space: nowrap;">&#8377;
+                                                {{ currentInvoice?.grand_total | number:'1.2-2' }}</strong>
+                                        </td>
+                                    </tr>
+                                </ng-container>
+                            </tbody>
+                        </table>
+                    </ng-container>
+
+                    <!-- Footer -->
+                    <div style="margin-top: 50px; text-align: center; color: #999; font-size: 0.9rem;">
+                        <p>Thank you for your business!</p>
+                        <p>This is a computer-generated invoice.</p>
+
+                    </div>
+                    <!-- INVOICE TEMPLATE END -->
+
+                </div>
+            </div>
+        </div>
+
+        <!-- DELETE CONFIRMATION MODAL -->
+        <div class="modal-overlay" [class.show]="showDeletePopup" *ngIf="showDeletePopup">
+            <div class="modal-content logout-confirmation-modal">
+                <div class="modal-header">
+                    <h3 class="headlevel-three">Confirm Delete</h3>
+                </div>
+                <div class="modal-body">
+                    <div class="delete-warning">
+                        <div class="warning-content" style="text-align: center; width: 100%;">
+                            <h4>Are you sure you want to delete this admin user?</h4>
+                            <p>
+                                This action cannot be undone.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer" style="justify-content: center;">
+                    <button type="button" class="btn-cancel-modal" (click)="cancelDelete()">
+                        Cancel
+                    </button>
+                    <button type="button" class="btn-delete-modal" (click)="confirmDelete()">
+                        Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADDON MODAL -->
+        <div class="modal-overlay" *ngIf="showAddonModal">
+            <div class="modal-content" style="max-width: 500px;">
+                <div class="modal-header">
+                    <h3>Addon Users</h3>
+                    <span class="close-btn" (click)="closeAddonModal()"
+                        style="cursor: pointer; font-size: 1.5rem;">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form (ngSubmit)="submitAddon()">
+                        <div class="mb-3">
+                            <label class="form-label">Extra HRMS Users</label>
+                            <input type="number" [(ngModel)]="addonHrms" name="addonHrms"
+                                class="form-control tabs__input" min="0" placeholder="0">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Extra ATS Users</label>
+                            <input type="number" [(ngModel)]="addonAts" name="addonAts" class="form-control tabs__input"
+                                min="0" placeholder="0">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Price Per User (&#8377;)</label>
+                            <input type="number" [(ngModel)]="addonPrice" name="addonPrice"
+                                class="form-control tabs__input" min="0" placeholder="0">
+                        </div>
+
+                        <!-- Summary -->
+                        <div class="p-3 bg-light rounded border mt-3">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Total Extra Users:</span>
+                                <strong>{{ addonHrms + addonAts }}</strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Base Amount:</span>
+                                <!-- users * price -->
+                                <span>&#8377; {{ ((addonHrms + addonAts) * addonPrice) | number:'1.2-2' }}</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>GST (18%):</span>
+                                <span>&#8377; {{ ((addonHrms + addonAts) * addonPrice * 0.18) | number:'1.2-2' }}</span>
+                            </div>
+                            <div class="d-flex justify-content-between pt-2 border-top">
+                                <span class="text-success fw-bold">Grand Total:</span>
+                                <span class="text-success fw-bold">&#8377; {{ ((addonHrms + addonAts) * addonPrice *
+                                    1.18) |
+                                    number:'1.2-2' }}</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 d-flex justify-content-end gap-2">
+                            <button type="button" class="btn btn-secondary" (click)="closeAddonModal()">Cancel</button>
+                            <button type="submit" class="submit-btn"
+                                [disabled]="isLoading || (addonHrms === 0 && addonAts === 0)">
+                                <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+                                Confirm Addon
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>

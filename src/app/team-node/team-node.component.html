@@ -1,0 +1,60 @@
+<!-- <div class="node-container" *ngIf="member">
+  <div class="node-card" [class.has-children]="member.children && member.children.length > 0" (click)="toggleCollapse(member)">
+    <img
+      [src]="member.profile"
+      [alt]="member.name"
+      class="profile-pic"
+      (error)="onImageError($event)">
+    <div class="member-info">
+      <div class="member-name">{{ member.name }}</div>
+      <div class="member-designation">{{ member.designation }}</div>
+    </div>
+    <div *ngIf="member.children && member.children.length > 0" class="toggler">
+      {{ member.isCollapsed ? '+' : '-' }}
+    </div>
+  </div>
+
+  <ul *ngIf="member.children && member.children.length > 0 && !member.isCollapsed" class="children-list">
+    <li *ngFor="let child of member.children">
+      <app-team-node [member]="child"></app-team-node>
+    </li>
+  </ul>
+</div> -->
+
+
+<div class="body genealogy-body genealogy-scroll" *ngIf="role === 'hr'">
+  <div class="genealogy-tree">
+    <ul>
+     <li *ngIf="member">
+  <a href="javascript:void(0);" (click)="toggleCollapse($event)">
+    <div class="member-view-box">
+      <!-- <div class="member-header">
+        <span>{{ member.designation || 'Leader' }}</span>
+      </div> -->
+      <div class="member-image">
+        <img
+          [src]="member.profile"
+          [alt]="member.name"
+          (error)="onImageError($event)">
+      </div>
+      <div class="member-footer">
+        <div class="name">
+          <p class="leads-name">{{ member.name }}</p>
+           <p class="leads-designation">{{ member.designation }}</p>
+        </div>
+        <!-- <div class="downline">
+          <span>{{ member.leftCount || 0 }} | {{ member.rightCount || 0 }}</span>
+        </div> -->
+      </div>
+    </div>
+  </a>
+
+  <ul *ngIf="member.children?.length && !member.isCollapsed" class="active">
+    <li *ngFor="let child of member.children">
+      <app-team-node [member]="child"></app-team-node>
+    </li>
+  </ul>
+</li>
+    </ul>
+  </div>
+</div>

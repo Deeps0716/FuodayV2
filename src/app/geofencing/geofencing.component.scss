@@ -1,0 +1,45 @@
+.container {
+  padding: 20px;
+}
+
+.geo-form {
+  display: grid;
+  gap: 10px;
+  width: 300px;
+  margin-bottom: 20px;
+}
+
+.geo-form input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.geo-form button {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.geo-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.geo-table th, .geo-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+.geo-table button {
+  margin-right: 6px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.mt-20px{
+  margin-top: 20px;
+}

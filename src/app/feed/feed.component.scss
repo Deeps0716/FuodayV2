@@ -1,0 +1,512 @@
+@use "./../../styles.scss" as *;
+
+// --- Responsive Breakpoint Variables ---
+$xxs-min: 320px;
+$xxs-max: 574px;
+$sm-min: 576px;
+$sm-max: 767px;
+$md-min: 768px;
+$md-max: 991px;
+$lg-min: 992px;
+$lg-max: 1199px;
+$xl-min: 1200px;
+$xl-max: 1399px;
+$xxl-min: 1400px;
+
+
+
+.box {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+
+  &.assigned,
+  &.pending,
+  &.table-report {
+    h2 {
+      padding: 10px 20px;
+      border-bottom: 1px solid #ddd;
+
+      @media (min-width: $xxs-min) and (max-width: $xxs-max) {
+        padding: 10px 15px;
+      }
+    }
+  }
+
+  .task-block {
+    max-height: 300px;
+    overflow: auto;
+    padding: 0px 20px;
+
+    @media (min-width: $xxs-min) and (max-width: $xxs-max) {
+      padding: 0 15px;
+      max-height: 250px;
+    }
+  }
+}
+
+.task {
+  margin-bottom: 10px;
+  border-left: 3px solid #2f98ff;
+  padding: 5px 10px;
+  background: #80808012;
+  border-radius: 10px;
+
+
+}
+
+.pending .task {
+  border-left: 3px solid #c21c1c;
+}
+
+.task-title {
+  font-weight: 600;
+  margin-bottom: 5px;
+  font-size: 18px;
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    font-size: 16px;
+  }
+
+  @media (min-width: $xxs-min) and (max-width: $xxs-max) {
+    font-size: 15px;
+  }
+}
+
+.assigned .task-title {
+  color: #000;
+}
+
+.pending .task-title {
+  color: #000;
+}
+
+.common-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.common-table table th,
+.common-table table td {
+  padding: 10px;
+  text-align: left;
+
+  @media (min-width: $xxs-min) and (max-width: $xxs-max) {
+    padding: 8px 5px;
+    font-size: 13px;
+  }
+}
+
+.progress-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-bar {
+  background: #eee;
+  border-radius: 10px;
+  overflow: hidden;
+  height: 10px;
+  width: 100%;
+}
+
+.progress {
+  height: 100%;
+}
+
+.schedule-calendar {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.calendar-day {
+  width: 14.28%; // 7 days
+  padding: 10px;
+  box-sizing: border-box;
+  text-align: center;
+
+  // Tablet
+  @media (min-width: $md-min) and (max-width: $md-max) {
+    width: 20%; // 5 days
+    padding: 8px;
+  }
+
+  // Smartphone
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    width: 33.33%; // 3 days
+    padding: 8px;
+  }
+
+  // Small Phone
+  @media (min-width: $xxs-min) and (max-width: $xxs-max) {
+    width: 100%; // 1 day
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+  }
+}
+
+.extraFit {
+  border-top: 1px solid #80808030;
+  padding: 20px;
+}
+
+.event {
+  background: #c9e7ff;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-top: 5px;
+  padding: 2px;
+
+  @media (min-width: $xxs-min) and (max-width: $xxs-max) {
+    display: inline-block;
+    margin-right: 5px;
+  }
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: 600;
+
+  @media (min-width: $xxs-min) and (max-width: $xxs-max) {
+    font-size: 18px;
+  }
+}
+
+.text-mute {
+  font-size: 16px;
+  color: #7c7b7b;
+
+  @media (min-width: $xxs-min) and (max-width: $xxs-max) {
+    font-size: 14px;
+  }
+}
+
+.assigngt {
+  display: flex;
+  justify-content: space-between;
+
+  @media (min-width: $xxs-min) and (max-width: $xxs-max) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+.completedBtn {
+  border: unset;
+  background: #40f740;
+  border-radius: 5px;
+  transition: 0.3ms;
+  color: $white-color;
+
+  &:hover {
+    background: #13ff7c;
+  }
+}
+
+// Status Color
+
+.status-completed {
+  font-weight: 500;
+  padding: 0 10px;
+  background: #10b981;
+  border-radius: 5px;
+  color: #fff;
+
+  @media (min-width: $xxs-min) and (max-width: $xxs-max) {
+    font-size: 13px;
+    padding: 0 6px;
+  }
+}
+
+.status-progress {
+  font-weight: 500;
+  padding: 0 10px;
+  background: #f59e0b;
+  border-radius: 5px;
+  color: #fff;
+
+  @media (min-width: $xxs-min) and (max-width: $xxs-max) {
+    font-size: 13px;
+    padding: 0 6px;
+  }
+}
+
+.status-pending {
+  font-weight: 500;
+  padding: 0 10px;
+  background: #ef4444;
+  border-radius: 5px;
+  color: #fff;
+
+  @media (min-width: $xxs-min) and (max-width: $xxs-max) {
+    font-size: 13px;
+    padding: 0 6px;
+  }
+}
+
+// Calender Design Style
+// (User-commented styles omitted)
+
+// Model popup
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+
+  &.lite {
+    background: rgba(0, 0, 0, 0.09);
+  }
+
+  .modal-content {
+    background: #fff;
+    border-radius: 10px;
+    width: 500px;
+    position: relative;
+
+    // Standard Smartphone
+    @media (min-width: $sm-min) and (max-width: $sm-max) {
+      width: 90%;
+    }
+
+    // Small Phone
+    @media (min-width: $xxs-min) and (max-width: $xxs-max) {
+      width: 95%;
+      margin: 10px;
+    }
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.3490196078);
+  }
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1rem;
+  padding: 16px;
+
+  .same-line {
+    display: flex;
+    gap: 20px;
+
+    // Small Phone
+    @media (min-width: $xxs-min) and (max-width: $xxs-max) {
+      flex-direction: column;
+      gap: 5px;
+    }
+  }
+}
+
+.modal-body label {
+  font-weight: bold;
+  max-width: 200px;
+  width: 100%;
+
+  @media (min-width: $xxs-min) and (max-width: $xxs-max) {
+    max-width: 100%; // Allow label to be full width
+  }
+}
+
+.modal-body input,
+.modal-body select,
+.modal-body textarea {
+  margin-top: 5px;
+  margin-bottom: 10px;
+  padding: 8px;
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+/* --- Clear Filter Button Style --- */
+
+.btn-clear {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  background-color: #e74c3c; // A distinct red for the clear action
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  white-space: nowrap; // Ensures "Clear" stays on one line
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: #c0392b; // A darker red on hover
+  }
+
+  @media (min-width: $xxs-min) and (max-width: $xxs-max) {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+}
+
+/* --- TAB STYLES --- */
+.vertical-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+
+  .tab-item {
+    font-size: 16px;
+    font-weight: 400;
+    color: #666;
+    cursor: pointer;
+    padding: 8px 16px;
+    transition: all 0.3s ease;
+    // border-radius: 5px;
+
+    &:hover {
+      background-color: #f0f0f0;
+      color: #333;
+    }
+
+    &.active {
+      color: #0d6efd;
+      background-color: #e7f1ff;
+    }
+
+    @media (min-width: $xxs-min) and (max-width: $xxs-max) {
+      font-size: 15px;
+      padding: 6px 12px;
+    }
+  }
+}
+
+.sub-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+
+  .sub-tab-item {
+    font-size: 14px;
+    font-weight: 500;
+    color: #888;
+    cursor: pointer;
+    padding: 5px 12px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+
+    &:hover {
+      color: #555;
+    }
+
+    &.active {
+      color: #0d6efd;
+      border-bottom-color: #0d6efd;
+    }
+  }
+}
+
+.pagination-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+  padding-bottom: 10px;
+
+  ::ng-deep .ngx-pagination {
+    margin-bottom: 0;
+
+    .current {
+      background: #0d6efd;
+    }
+  }
+}
+
+
+// .common-table table {
+//   width: 100%;
+//   border-collapse: separate;
+//   border-spacing: 0;
+//   margin-top: 10px;
+
+//   thead {
+//     background-color: #f8f9fa;
+
+//     tr th {
+//       color: #333;
+//       font-weight: 600;
+//       border-bottom: 2px solid #dee2e6;
+//     }
+//   }
+
+//   tbody tr:hover {
+//     background-color: #fafafa;
+//   }
+
+//   td {
+//     vertical-align: middle;
+//     color: #444;
+//   }
+
+//   /* Task Description Column Width */
+//   th:nth-child(3),
+//   td:nth-child(3) {
+//     width: 250px;
+//     max-width: 250px;
+//   }
+// }
+
+.task-desc-wrapper {
+  .task-text {
+    word-break: break-word;
+
+    &.collapsed {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+
+  .more-btn {
+    background: none;
+    border: none;
+    color: #0d6efd;
+    padding: 0;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.capitalize {
+  text-transform: capitalize;
+}
+
+.space-minmax{
+  width:50%;
+  padding-bottom: 20px;
+  @media (min-width: $xxs-min) and (max-width: $xxs-max) {
+    width:100%;
+    padding: 10px;
+  }
+}
+.tab-content{
+  padding: 20px;
+  padding-bottom: 0;
+}

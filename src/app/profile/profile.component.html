@@ -1,0 +1,1530 @@
+<div class="body" *ngIf="profileData">
+  <!---else errorBlock-->
+  <!-- Profile Header -->
+  <div class="profile-header" [ngStyle]="{
+      'background-image': backgroundStyle,
+      'background-size': 'cover'
+    }">
+    <div class="edit-button" (click)="openEditPopup(userId)">
+      <i class="fas fa-pencil-alt"></i>
+    </div>
+    <!-- Edit Popup (Modal) -->
+
+    <div class="d-flex align-items-center justify-content-center">
+      <div class="profile-img-container">
+        <img [src]="
+            profileData.profile_photo || 'assets/images/fuoday/logo/default.jpg'
+          " class="profile-img" alt="{{ profileData.name }}" />
+        <!-- {{profile_photo}} -->
+      </div>
+      <div class="profile-info">
+        <p class="profile-name-w mb-1">{{ profileData.name }}</p>
+        <p class="profile-smfont-w mb-1">
+          Employee ID : {{ profileData.emp_id }}
+        </p>
+        <p class="profile-smfont-w mb-0">
+          {{ profileData.personal_contact_no }}
+        </p>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="showEditPopup" class="modal-overlay">
+    <div class="modal-content">
+      <form [formGroup]="editForm" (ngSubmit)="submitEdit()">
+        <div class="editProfileHeader">
+          <div class="editProfileBlock">
+            <div class="headerBlock">
+              <h4 class="headlevel-three mb-0">Edit Profile</h4>
+            </div>
+            <div>
+              <button type="button" class="closeicon" (click)="closeEditPopup()">
+                x
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="model-body">
+          <div class="body-block">
+            <div class="image-block">
+              <img *ngIf="profileData.profile_photo" [src]="profileData.profile_photo" alt="Profile" width="100"
+                height="100" />
+            </div>
+            <div class="formlabel-group">
+              <div class="block-flex">
+                <label>Name</label>
+                <input type="text" formControlName="name" />
+              </div>
+
+              <div class="block-flex">
+                <label>Phone</label>
+                <input type="text" formControlName="phone" />
+              </div>
+
+              <div class="block-flex">
+                <label>Profile Image</label>
+                <input type="file" (change)="onFileChange($event)" />
+              </div>
+            </div>
+            <div *ngIf="successMessage" class="alert-success">
+              {{ successMessage }}
+            </div>
+          </div>
+
+          <div class="modal-buttons">
+            <button type="submit" class="gradientBtn">Save</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Welcome Card Edit Popup -->
+  <div *ngIf="showWelcomeEditPopup" class="modal-overlay">
+    <div class="modal-content">
+      <form [formGroup]="welcomeForm" (ngSubmit)="submitWelcomeEdit()">
+        <div class="editProfileHeader">
+          <div class="editProfileBlock">
+            <div class="headerBlock">
+              <h4 class="headlevel-three mb-0">Edit Welcome Card</h4>
+            </div>
+            <div>
+              <button type="button" class="closeicon" (click)="closeWelcomeEditPopup()">
+                x
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="model-body">
+          <div class="image-block" *ngIf="profileData.welcome_card?.image">
+            <img [src]="profileData.welcome_card.image" alt="Trophy" width="100" height="100" style="
+                border-radius: 10px;
+                margin-bottom: 10px;
+                border: 1px solid #80808063;
+              " />
+          </div>
+          <div class="formlabel-group">
+            <div class="block-flex">
+              <label>Quote</label>
+              <textarea formControlName="quote" rows="3" placeholder="Enter inspirational quote"></textarea>
+            </div>
+
+            <div class="block-flex">
+              <label>Author</label>
+              <input type="text" formControlName="author" placeholder="Enter author name" />
+            </div>
+
+            <div class="block-flex">
+              <label>Trophy Image</label>
+              <input type="file" (change)="onWelcomeImageChange($event)" accept="image/*" />
+            </div>
+          </div>
+          <div *ngIf="welcomeSuccessMessage" class="alert-success">
+            {{ welcomeSuccessMessage }}
+          </div>
+
+          <div class="modal-buttons mt-3 d-flex justify-content-end">
+            <button type="submit" class="gradientBtn">Save</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="profile-detBlock">
+    <div class="row">
+      <div class="col-lg-6 col-md-12">
+        <div class="card">
+          <div class="welcome-card">
+            <div class="edit-welcome-button" (click)="enableWelcomeEdit()">
+              <i class="fas fa-pencil-alt"></i>
+            </div>
+            <div class="welcome-text">
+              <p class="headlevel-three desc_p">Welcome back,</p>
+              <h2>{{ profileData.name }}</h2>
+              <p class="desc-base">Glad to see you again!</p>
+              <div class="quote">
+                {{
+                profileData.quote ||
+                "Strive not to be a success, but rather to be of value"
+                }}
+              </div>
+              <div class="quote-author">
+                {{ profileData.author ? "- " + profileData.author : "" }}
+              </div>
+            </div>
+            <img [src]="
+                profileData.welcome_image ||
+                'assets/images/fuoday/profile/trophy-img.svg'
+              " class="profile-circle" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Referral Tracking -->
+      <div class="col-lg-6 col-md-12">
+        <div class="card referral-card">
+          <div class="referral-header">
+            <div class="referral-title headlevel-three">Referral Tracking</div>
+            <!-- <div class="referral-options">
+                      <i class="fas fa-ellipsis-h"></i>
+                  </div> -->
+          </div>
+          <div class="referral-stats">
+            <div class="referral-boxes">
+              <!-- <div class="referral-box">
+                <div class="referral-box-title">Invited</div>
+                <div class="referral-box-value">
+                  {{ profileData.referred_summary?.total ?? 0 }} people
+                </div>
+              </div> -->
+              <div class="referral-box" (click)="openReferralPopup()" style="cursor: pointer">
+                <div class="referral-box-title">Selected</div>
+                <div class="referral-box-value">
+                  {{ profileData?.referred_summary?.selected ?? 0 }} people
+                </div>
+              </div>
+            </div>
+            <!-- <div class="progress-circle">
+              <svg width="120" height="120" viewBox="0 0 120 120">
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="54"
+                  fill="none"
+                  stroke="#f3f3f3"
+                  stroke-width="12"
+                />
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="54"
+                  fill="none"
+                  stroke="#1de9b6"
+                  stroke-width="12"
+                  stroke-dasharray="339.3"
+                  stroke-dashoffset="254.5"
+                  transform="rotate(-90 60 60)"
+                />
+              </svg>
+              <div class="progress-circle-text">
+                <div class="progress-circle-value">{{ profileData.referred_summary?.onboarded ?? 0 }}</div>
+                <div class="progress-circle-label">Onboarded</div>
+              </div>
+            </div> -->
+            <div class="progress-circle">
+              <svg width="120" height="120" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="54" fill="none" stroke="#f3f3f3" stroke-width="12" />
+                <circle cx="60" cy="60" r="54" fill="none" stroke="#1de9b6" stroke-width="12"
+                  [attr.stroke-dasharray]="circumference" [attr.stroke-dashoffset]="strokeOffset"
+                  transform="rotate(-90 60 60)" />
+              </svg>
+              <div class="progress-circle-text">
+                <div class="progress-circle-value">
+                  {{ profileData.referred_summary?.onboarded ?? 0 }}
+                </div>
+                <div class="progress-circle-label">Onboarded</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="showReferralPopup" class="popup-overlay" (click)="closeReferralPopup()">
+        <div class="popup-content" (click)="$event.stopPropagation()">
+          <div class="popup-header">
+            <h3 class="headlevel-three mb-0">Referred Employees</h3>
+            <button class="closeicon" (click)="closeReferralPopup()">X</button>
+          </div>
+          <div class="popup-body">
+            <div *ngIf="referredEmployees.length === 0" class="no-data">
+              <p>No referred employees found.</p>
+            </div>
+            <div *ngIf="referredEmployees.length > 0" class="referral-list">
+              <div class="referral-item" *ngFor="let employee of referredEmployees">
+                <div class="employee-info">
+                  <div class="employee-name">
+                    <strong>{{ employee.emp_name }}</strong>
+                  </div>
+                  <div class="employee-details">
+                    <span class="detail-item">
+                      <strong>Employee ID:</strong> {{ employee.emp_id }}
+                    </span>
+                    <span class="detail-item">
+                      <strong>Department:</strong>
+                      {{ employee.department || "N/A" }}
+                    </span>
+                    <span class="detail-item">
+                      <strong>Designation:</strong>
+                      {{ employee.designation || "N/A" }}
+                    </span>
+                    <span class="detail-item">
+                      <strong>Reporting Manager:</strong>
+                      {{ employee.reporting_manager_name || "N/A" }}
+                    </span>
+                    <span class="detail-item">
+                      <strong>Date of Joining:</strong>
+                      {{
+                      employee.date_of_joining
+                      ? (employee.date_of_joining | date : "dd-MM-yyyy")
+                      : "N/A"
+                      }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Table -->
+            <div class="table-container">
+              <div class="table-responsive">
+                <div class="common-table">
+                  <div class="table table-bordered table-striped"></div>
+                </div>
+              </div>
+            </div>
+            <!-- Table -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Satisfaction Level -->
+      <!-- <div class="col-lg-4 col-md-12">
+        <div class="card satisfaction-card">
+          <div class="satisfaction-title headlevel-three">
+            Satisfaction Level
+          </div>
+          <div class="satisfaction-chart">
+            <div class="donut-chart">
+              <svg width="150" height="150" viewBox="0 0 150 150">
+                <circle
+                  cx="75"
+                  cy="75"
+                  r="60"
+                  fill="none"
+                  stroke="#f3f3f3"
+                  stroke-width="15"
+                />
+                <circle
+                  cx="75"
+                  cy="75"
+                  r="60"
+                  fill="none"
+                  stroke="#9370DB"
+                  stroke-width="15"
+                  stroke-dasharray="377"
+                  stroke-dashoffset="75.4"
+                  transform="rotate(-90 75 75)"
+                />
+                <circle
+                  cx="75"
+                  cy="75"
+                  r="60"
+                  fill="none"
+                  stroke="#ADD8E6"
+                  stroke-width="15"
+                  stroke-dasharray="377"
+                  stroke-dashoffset="320.45"
+                  transform="rotate(264.6 75 75)"
+                />
+                <circle
+                  cx="75"
+                  cy="75"
+                  r="60"
+                  fill="none"
+                  stroke="#FF6B6B"
+                  stroke-width="15"
+                  stroke-dasharray="377"
+                  stroke-dashoffset="358.15"
+                  transform="rotate(320.4 75 75)"
+                />
+                <circle cx="75" cy="75" r="45" fill="white" />
+              </svg>
+            </div>
+            <div class="satisfaction-legend">
+              <div class="legend-item">
+                <div
+                  class="legend-color"
+                  style="background-color: #9370db"
+                ></div>
+                <div class="legend-text">80% (Positive)</div>
+              </div>
+              <div class="legend-item">
+                <div
+                  class="legend-color"
+                  style="background-color: #add8e6"
+                ></div>
+                <div class="legend-text">15% (Neutral)</div>
+              </div>
+              <div class="legend-item">
+                <div
+                  class="legend-color"
+                  style="background-color: #ff6b6b"
+                ></div>
+                <div class="legend-text">5% (Negative)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> -->
+    </div>
+
+    <div class="row mt-3">
+      <!-- About Section -->
+      <div class="col-lg-6 col-md-12">
+        <div class="card" *ngIf="!isAboutEditing">
+          <div class="box-header d-flex align-items-center justify-content-between">
+            <div>
+              <p class="mb-0">About</p>
+            </div>
+            <div class="cursor-pointer" (click)="enableAboutEdit()">
+              <i class="fas fa-pencil-alt"></i>
+            </div>
+          </div>
+          <div class="section-content">
+            <p class="about-text mb-0">
+              {{ profileData.about }}
+            </p>
+          </div>
+        </div>
+        <div *ngIf="isAboutEditing" class="">
+          <div class="card">
+            <div class="box-header d-flex align-items-center justify-content-between">
+              <div>
+                <p class="mb-0">About</p>
+              </div>
+            </div>
+            <div class="section-content">
+              <form [formGroup]="aboutForm" (ngSubmit)="saveAbout()">
+                <div class="form-group row">
+                  <label class="col-lg-6 col-md-4 col-sm-4 col-form-label">About</label>
+                  <div class="col-lg-6 col-md-8 col-sm-8">
+                    <textarea class="border-bottom-line w-100" formControlName="about" rows="5"></textarea>
+                  </div>
+                  <div class="d-flex justify-content-end gap-2 mt-2 desk-app">
+                    <button type="button" class="cancel-btn" (click)="cancelAboutEdit()">
+                      Cancel
+                    </button>
+
+                    <button type="submit" class="gradientBtn">Save</button>
+                  </div>
+                  <div class="d-flex justify-content-end gap-2 mt-2 mob-app">
+                    <button type="button" class="cancel-icon" (click)="cancelAboutEdit()">
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="#000000" width="800px" height="800px"
+                        viewBox="0 0 32 32" version="1.1">
+                        <title>cancel1</title>
+                        <path
+                          d="M16 29c-7.18 0-13-5.82-13-13s5.82-13 13-13 13 5.82 13 13-5.82 13-13 13zM16 6c-5.522 0-10 4.478-10 10s4.478 10 10 10c5.523 0 10-4.478 10-10s-4.477-10-10-10zM20.537 19.535l-1.014 1.014c-0.186 0.186-0.488 0.186-0.675 0l-2.87-2.87-2.87 2.87c-0.187 0.186-0.488 0.186-0.675 0l-1.014-1.014c-0.186-0.186-0.186-0.488 0-0.675l2.871-2.869-2.871-2.87c-0.186-0.187-0.186-0.489 0-0.676l1.014-1.013c0.187-0.187 0.488-0.187 0.675 0l2.87 2.87 2.87-2.87c0.187-0.187 0.489-0.187 0.675 0l1.014 1.013c0.186 0.187 0.186 0.489 0 0.676l-2.871 2.87 2.871 2.869c0.186 0.187 0.186 0.49 0 0.675z" />
+                      </svg>
+                    </button>
+
+                    <button type="submit" class="common-icon">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 24 24"
+                        fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                          d="M18.1716 1C18.702 1 19.2107 1.21071 19.5858 1.58579L22.4142 4.41421C22.7893 4.78929 23 5.29799 23 5.82843V20C23 21.6569 21.6569 23 20 23H4C2.34315 23 1 21.6569 1 20V4C1 2.34315 2.34315 1 4 1H18.1716ZM4 3C3.44772 3 3 3.44772 3 4V20C3 20.5523 3.44772 21 4 21L5 21L5 15C5 13.3431 6.34315 12 8 12L16 12C17.6569 12 19 13.3431 19 15V21H20C20.5523 21 21 20.5523 21 20V6.82843C21 6.29799 20.7893 5.78929 20.4142 5.41421L18.5858 3.58579C18.2107 3.21071 17.702 3 17.1716 3H17V5C17 6.65685 15.6569 8 14 8H10C8.34315 8 7 6.65685 7 5V3H4ZM17 21V15C17 14.4477 16.5523 14 16 14L8 14C7.44772 14 7 14.4477 7 15L7 21L17 21ZM9 3H15V5C15 5.55228 14.5523 6 14 6H10C9.44772 6 9 5.55228 9 5V3Z"
+                          fill="#0F0F0F" />
+                      </svg>
+
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skillset Section -->
+      <div class="col-lg-6 col-md-12">
+        <div class="card" *ngIf="!isSkillEditing">
+          <div class="box-header d-flex align-items-center justify-content-between">
+            <div>
+              <p class="mb-0">Skillset</p>
+            </div>
+            <div class="cursor-pointer" (click)="enableSkillEdit()">
+              <i class="fas fa-pencil-alt"></i>
+            </div>
+          </div>
+          <div class="section-content">
+            <!-- <h5 class="mb-4 text-center">Skillset</h5> -->
+            <div class="row">
+              <div class="col-md-7 w-100">
+                <div class="row" *ngFor="let skill of profileData.skills">
+                  <div class="skill-item">
+                    <div class="col-4 col-sm-4 col-md-4 col-lg-2">
+                      <div class="skill-name">{{ skill.skill }}</div>
+                    </div>
+                    <div class="col-8 col-sm-8 col-md-8 col-lg-10">
+                      <div class="skill-bar">
+                        <div class="skill-progress" [style.width]="getWidth(skill.level)"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Edit skill -->
+        <div *ngIf="isSkillEditing">
+          <div class="card">
+            <div class="box-header d-flex align-items-center justify-content-between">
+              <div>
+                <p class="mb-0">Skillset</p>
+              </div>
+            </div>
+            <div class="section-content">
+              <form [formGroup]="skillForm" (ngSubmit)="saveSkill()">
+                <input formControlName="web_user_id" type="hidden" />
+
+                <div formArrayName="skills" class="skillGroup-block">
+                  <div *ngFor="let skillGroup of skills.controls; let i = index" [formGroupName]="i" class="skill-row">
+                    <input formControlName="skill" placeholder="Skill" required />
+                    <select formControlName="level" required>
+                      <option value="" disabled>Select level</option>
+                      <option value="Beginner">Beginner</option>
+                      <option value="Intermediate">Intermediate</option>
+                      <option value="Advanced">Advanced</option>
+                      <option value="Expert">Expert</option>
+                    </select>
+                    <button type="button" class="cancel-btn" (click)="removeSkill(i)">
+                      Remove
+                    </button>
+                  </div>
+                </div>
+                <!-- Desktop Version -->
+                <div class="d-flex justify-content-end gap-2 mt-3 desk-app">
+                  <button type="button" class="gradientBtn" (click)="addSkill()">
+                    Add Skill
+                  </button>
+                  <button type="button" class="cancel-btn" (click)="cancelSkillEdit()">
+                    Cancel
+                  </button>
+                  <button type="submit" class="gradientBtn" [disabled]="skillForm.invalid">
+                    Save
+                  </button>
+                </div>
+                <!-- Mobile Version -->
+                <div class="d-flex justify-content-end gap-2 mt-3 mob-app">
+                  <button type="button" class="common-icon" (click)="addSkill()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 24 24"
+                      fill="none">
+                      <path
+                        d="M11 8C11 7.44772 11.4477 7 12 7C12.5523 7 13 7.44772 13 8V11H16C16.5523 11 17 11.4477 17 12C17 12.5523 16.5523 13 16 13H13V16C13 16.5523 12.5523 17 12 17C11.4477 17 11 16.5523 11 16V13H8C7.44771 13 7 12.5523 7 12C7 11.4477 7.44772 11 8 11H11V8Z"
+                        fill="#0F0F0F" />
+                      <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M23 12C23 18.0751 18.0751 23 12 23C5.92487 23 1 18.0751 1 12C1 5.92487 5.92487 1 12 1C18.0751 1 23 5.92487 23 12ZM3.00683 12C3.00683 16.9668 7.03321 20.9932 12 20.9932C16.9668 20.9932 20.9932 16.9668 20.9932 12C20.9932 7.03321 16.9668 3.00683 12 3.00683C7.03321 3.00683 3.00683 7.03321 3.00683 12Z"
+                        fill="#0F0F0F" />
+                    </svg>
+                  </button>
+                  <button type="button" class="cancel-icon" (click)="cancelSkillEdit()">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="#000000" width="800px" height="800px"
+                      viewBox="0 0 32 32" version="1.1">
+                      <title>cancel1</title>
+                      <path
+                        d="M16 29c-7.18 0-13-5.82-13-13s5.82-13 13-13 13 5.82 13 13-5.82 13-13 13zM16 6c-5.522 0-10 4.478-10 10s4.478 10 10 10c5.523 0 10-4.478 10-10s-4.477-10-10-10zM20.537 19.535l-1.014 1.014c-0.186 0.186-0.488 0.186-0.675 0l-2.87-2.87-2.87 2.87c-0.187 0.186-0.488 0.186-0.675 0l-1.014-1.014c-0.186-0.186-0.186-0.488 0-0.675l2.871-2.869-2.871-2.87c-0.186-0.187-0.186-0.489 0-0.676l1.014-1.013c0.187-0.187 0.488-0.187 0.675 0l2.87 2.87 2.87-2.87c0.187-0.187 0.489-0.187 0.675 0l1.014 1.013c0.186 0.187 0.186 0.489 0 0.676l-2.871 2.87 2.871 2.869c0.186 0.187 0.186 0.49 0 0.675z" />
+                    </svg>
+                  </button>
+                  <button type="submit" class="common-icon" [disabled]="skillForm.invalid">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 24 24"
+                      fill="none">
+                      <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M18.1716 1C18.702 1 19.2107 1.21071 19.5858 1.58579L22.4142 4.41421C22.7893 4.78929 23 5.29799 23 5.82843V20C23 21.6569 21.6569 23 20 23H4C2.34315 23 1 21.6569 1 20V4C1 2.34315 2.34315 1 4 1H18.1716ZM4 3C3.44772 3 3 3.44772 3 4V20C3 20.5523 3.44772 21 4 21L5 21L5 15C5 13.3431 6.34315 12 8 12L16 12C17.6569 12 19 13.3431 19 15V21H20C20.5523 21 21 20.5523 21 20V6.82843C21 6.29799 20.7893 5.78929 20.4142 5.41421L18.5858 3.58579C18.2107 3.21071 17.702 3 17.1716 3H17V5C17 6.65685 15.6569 8 14 8H10C8.34315 8 7 6.65685 7 5V3H4ZM17 21V15C17 14.4477 16.5523 14 16 14L8 14C7.44772 14 7 14.4477 7 15L7 21L17 21ZM9 3H15V5C15 5.55228 14.5523 6 14 6H10C9.44772 6 9 5.55228 9 5V3Z"
+                        fill="#0F0F0F" />
+                    </svg>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Personal Details -->
+      <div class="col-lg-6 col-md-12">
+        <div class="card" *ngIf="!isEditing">
+          <div class="box-header d-flex align-items-center justify-content-between">
+            <div>
+              <p class="mb-0">Personal Details</p>
+            </div>
+            <div class="cursor-pointer" (click)="enableEdit()">
+              <i class="fas fa-pencil-alt"></i>
+            </div>
+          </div>
+          <div class="section-content">
+            <div class="form-group row">
+              <label class="col-6 col-md-4 col-sm-4 col-form-label">First name</label>
+              <div class="col-6 col-md-8 col-sm-8">
+                <p class="personal-content">
+                  {{ profileData.name.split(" ")[0] }}
+                </p>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-6 col-md-4 col-sm-4 col-form-label">Last name</label>
+              <div class="col-6 col-md-8 col-sm-8">
+                <p class="personal-content">
+                  {{ profileData.name.split(" ")[1] }}
+                </p>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-6 col-md-4 col-sm-4 col-form-label">Date of Birth</label>
+              <div class="col-6 col-md-8 col-sm-8">
+                <p class="personal-content">
+                  {{ profileData.dob | date : "dd-MM-yyyy" }}
+                </p>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-6 col-md-4 col-sm-4 col-form-label">Contact Information</label>
+              <div class="col-6 col-md-8 col-sm-8">
+                <p class="personal-content">{{ profileData.email }}</p>
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <label class="col-6 col-md-4 col-sm-4 col-form-label">Address</label>
+              <div class="col-6 col-md-8 col-sm-8">
+                <p class="personal-content">{{ profileData.address }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Profile Edit Form -->
+
+        <div *ngIf="isEditing" class="">
+          <div class="card">
+            <div class="box-header d-flex align-items-center justify-content-between">
+              <div>
+                <p class="mb-0">Personal Details</p>
+              </div>
+            </div>
+            <div class="section-content">
+              <form [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+                <div class="form-group row">
+                  <label class="col-6 col-md-4 col-sm-4 col-form-label">First name</label>
+                  <div class="col-6 col-md-8 col-sm-8">
+                    <input class="border-bottom-line" formControlName="first_name" />
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label class="col-6 col-md-4 col-sm-4 col-form-label">Last name</label>
+                  <div class="col-6 col-md-8 col-sm-8">
+                    <input class="border-bottom-line" formControlName="last_name" />
+                  </div>
+                </div>
+
+                <div class="form-group row">
+                  <label class="col-6 col-md-4 col-sm-4 col-form-label">Date of Birth</label>
+                  <div class="col-6 col-md-8 col-sm-8">
+                    <input class="border-bottom-line" type="date" formControlName="dob" />
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label class="col-6 col-md-4 col-sm-4 col-form-label">Contact Information</label>
+                  <div class="col-6 col-md-8 col-sm-8">
+                    <input class="border-bottom-line" formControlName="official_email" readonly />
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label class="col-6 col-md-4 col-sm-4 col-form-label">Address</label>
+                  <div class="col-6 col-md-8 col-sm-8">
+                    <input class="border-bottom-line" formControlName="address" />
+                  </div>
+                </div>
+                <div class="d-flex justify-content-end gap-2 mt-2 desk-app">
+                  <button class="cancel-btn" type="cancel" (click)="cancelPersonalEdit()">
+                    cancel
+                  </button>
+                  <button type="submit" class="gradientBtn">Save</button>
+                </div>
+                <div class="d-flex justify-content-end gap-2 mt-2 mob-app">
+                  <button class="cancel-icon" type="cancel" (click)="cancelPersonalEdit()">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="#000000" width="800px" height="800px"
+                      viewBox="0 0 32 32" version="1.1">
+                      <title>cancel1</title>
+                      <path
+                        d="M16 29c-7.18 0-13-5.82-13-13s5.82-13 13-13 13 5.82 13 13-5.82 13-13 13zM16 6c-5.522 0-10 4.478-10 10s4.478 10 10 10c5.523 0 10-4.478 10-10s-4.477-10-10-10zM20.537 19.535l-1.014 1.014c-0.186 0.186-0.488 0.186-0.675 0l-2.87-2.87-2.87 2.87c-0.187 0.186-0.488 0.186-0.675 0l-1.014-1.014c-0.186-0.186-0.186-0.488 0-0.675l2.871-2.869-2.871-2.87c-0.186-0.187-0.186-0.489 0-0.676l1.014-1.013c0.187-0.187 0.488-0.187 0.675 0l2.87 2.87 2.87-2.87c0.187-0.187 0.489-0.187 0.675 0l1.014 1.013c0.186 0.187 0.186 0.489 0 0.676l-2.871 2.87 2.871 2.869c0.186 0.187 0.186 0.49 0 0.675z" />
+                    </svg>
+                  </button>
+                  <button type="submit" class="common-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 24 24"
+                      fill="none">
+                      <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M18.1716 1C18.702 1 19.2107 1.21071 19.5858 1.58579L22.4142 4.41421C22.7893 4.78929 23 5.29799 23 5.82843V20C23 21.6569 21.6569 23 20 23H4C2.34315 23 1 21.6569 1 20V4C1 2.34315 2.34315 1 4 1H18.1716ZM4 3C3.44772 3 3 3.44772 3 4V20C3 20.5523 3.44772 21 4 21L5 21L5 15C5 13.3431 6.34315 12 8 12L16 12C17.6569 12 19 13.3431 19 15V21H20C20.5523 21 21 20.5523 21 20V6.82843C21 6.29799 20.7893 5.78929 20.4142 5.41421L18.5858 3.58579C18.2107 3.21071 17.702 3 17.1716 3H17V5C17 6.65685 15.6569 8 14 8H10C8.34315 8 7 6.65685 7 5V3H4ZM17 21V15C17 14.4477 16.5523 14 16 14L8 14C7.44772 14 7 14.4477 7 15L7 21L17 21ZM9 3H15V5C15 5.55228 14.5523 6 14 6H10C9.44772 6 9 5.55228 9 5V3Z"
+                        fill="#0F0F0F" />
+                    </svg>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Employment Detail -->
+      <div class="col-lg-6 col-md-12">
+        <div class="card">
+          <!-- *ngIf="!isEmployeeEditing" -->
+          <div class="box-header d-flex align-items-center justify-content-between">
+            <div>
+              <p class="mb-0">Employee Details</p>
+            </div>
+            <!-- <div class="cursor-pointer" (click)="enableEmployeeEdit()">
+              <i class="fas fa-pencil-alt"></i>
+            </div> -->
+          </div>
+          <div class="section-content">
+            <div class="form-group row">
+              <label class="col-6 col-md-4 col-sm-4 col-form-label">Department</label>
+              <div class="col-6 col-md-8 col-sm-8">
+                <p class="personal-content">{{ profileData.department }}</p>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-6 col-md-4 col-sm-4 col-form-label">Job role</label>
+              <div class="col-6 col-md-8 col-sm-8">
+                <p class="personal-content">{{ profileData.designation }}</p>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-6 col-md-4 col-sm-4 col-form-label">Date of Joining</label>
+              <div class="col-6 col-md-8 col-sm-8">
+                <p class="personal-content">
+                  {{ profileData.date_of_joining | date : "dd-MM-yyyy" }}
+                </p>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-6 col-md-4 col-sm-4 col-form-label">Reporting Manager</label>
+              <div class="col-6 col-md-8 col-sm-8">
+                <p class="personal-content">
+                  {{ profileData.reporting_manager_name }}
+                </p>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-6 col-md-4 col-sm-4 col-form-label">Employee ID</label>
+              <div class="col-6 col-md-8 col-sm-8">
+                <p class="personal-content">{{ profileData.emp_id }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Onboarding -->
+      <div class="col-lg-6 col-md-12">
+        <div class="card" *ngIf="!isOnboardEditing">
+          <div class="box-header d-flex align-items-center justify-content-between">
+            <div>
+              <p class="mb-0">Onboarding</p>
+            </div>
+            <div class="cursor-pointer" (click)="enableOnboardEdit()">
+              <i class="fas fa-pencil-alt"></i>
+            </div>
+          </div>
+          <div class="section-content" *ngFor="let onboard of profileData.onboardings">
+            <div class="form-group row">
+              <label class="col-6 col-md-4 col-sm-4 col-form-label">Welcome Email Management</label>
+              <div class="col-6 col-md-8 col-sm-8">
+                <p class="personal-content">
+                  Sent on {{ onboard.welcome_email_sent | date : "dd-MM-yyyy" }}
+                </p>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-6 col-md-4 col-sm-4 col-form-label">Onboarding</label>
+              <div class="col-6 col-md-8 col-sm-8">
+                <p class="personal-content">
+                  Completed on
+                  {{ onboard.scheduled_date | date : "dd-MM-yyyy" }}
+                </p>
+              </div>
+            </div>
+
+            <div class="form-group row">
+              <label class="col-6 col-md-4 col-sm-4 col-form-label">Photo</label>
+              <div class="col-6 col-md-8 col-sm-8 d-flex justify-content-between align-items-center position-relative">
+                <p class="personal-content mb-0">
+                  {{ getFileName(onboard.photo) }}
+                </p>
+                <!-- <button *ngIf="onboard.photo && onboard.photo !== 'not uploaded'" (click)="viewFile(onboard.photo)" class="btn btn-sm view-btn">View</button> -->
+                <span *ngIf="onboard.photo && onboard.photo !== 'not uploaded'" (click)="viewFile(onboard.photo)"
+                  class="hover-change">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.5" stroke-linejoin="round"
+                    stroke-align="center">
+                    <path
+                      d="M22,12c0,1.29-4.48,6.47-10,6.47S2,13.29,2,12,6.48,5.53,12,5.53s10,5.18,10,6.47Zm-10-2.94c-1.62,0-2.94,1.32-2.94,2.94s1.32,2.94,2.94,2.94,2.94-1.32,2.94-2.94-1.32-2.94-2.94-2.94Z" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-6 col-md-4 col-sm-4 col-form-label">PAN</label>
+              <div class="col-6 col-md-8 col-sm-8 d-flex justify-content-between align-items-center position-relative">
+                <p class="personal-content mb-0">
+                  {{ getFileName(onboard.pan) }}
+                </p>
+                <!-- <button *ngIf="onboard.pan && onboard.pan !== 'not uploaded'" (click)="viewFile(onboard.pan)" class="btn btn-sm view-btn">View</button> -->
+                <span *ngIf="onboard.pan && onboard.pan !== 'not uploaded'" (click)="viewFile(onboard.pan)"
+                  class="hover-change">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.5" stroke-linejoin="round"
+                    stroke-align="center">
+                    <path
+                      d="M22,12c0,1.29-4.48,6.47-10,6.47S2,13.29,2,12,6.48,5.53,12,5.53s10,5.18,10,6.47Zm-10-2.94c-1.62,0-2.94,1.32-2.94,2.94s1.32,2.94,2.94,2.94,2.94-1.32,2.94-2.94-1.32-2.94-2.94-2.94Z" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-6 col-md-4 col-sm-4 col-form-label">Bank Passbook</label>
+              <div class="col-6 col-md-8 col-sm-8 d-flex justify-content-between align-items-center position-relative">
+                <p class="personal-content mb-0">
+                  {{ getFileName(onboard.passbook) }}
+                </p>
+                <!-- <button *ngIf="onboard.passbook && onboard.passbook !== 'not uploaded'" (click)="viewFile(onboard.passbook)" class="btn btn-sm view-btn">View</button> -->
+                <span *ngIf="
+                    onboard.passbook && onboard.passbook !== 'not uploaded'
+                  " (click)="viewFile(onboard.passbook)" class="hover-change">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.5" stroke-linejoin="round"
+                    stroke-align="center">
+                    <path
+                      d="M22,12c0,1.29-4.48,6.47-10,6.47S2,13.29,2,12,6.48,5.53,12,5.53s10,5.18,10,6.47Zm-10-2.94c-1.62,0-2.94,1.32-2.94,2.94s1.32,2.94,2.94,2.94,2.94-1.32,2.94-2.94-1.32-2.94-2.94-2.94Z" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-6 col-md-4 col-sm-4 col-form-label">Payslip</label>
+              <div class="col-6 col-md-8 col-sm-8 d-flex justify-content-between align-items-center position-relative">
+                <p class="personal-content mb-0">
+                  {{ getFileName(onboard.payslip) }}
+                </p>
+                <!-- <button *ngIf="onboard.payslip && onboard.payslip !== 'not uploaded'" (click)="viewFile(onboard.payslip)" class="btn btn-sm view-btn">View</button> -->
+                <span *ngIf="onboard.payslip && onboard.payslip !== 'not uploaded'" (click)="viewFile(onboard.payslip)"
+                  class="hover-change">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.5" stroke-linejoin="round"
+                    stroke-align="center">
+                    <path
+                      d="M22,12c0,1.29-4.48,6.47-10,6.47S2,13.29,2,12,6.48,5.53,12,5.53s10,5.18,10,6.47Zm-10-2.94c-1.62,0-2.94,1.32-2.94,2.94s1.32,2.94,2.94,2.94,2.94-1.32,2.94-2.94-1.32-2.94-2.94-2.94Z" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-6 col-md-4 col-sm-4 col-form-label">Adhaar</label>
+              <div class="col-6 col-md-8 col-sm-8 d-flex justify-content-between align-items-center position-relative">
+                <p class="personal-content mb-0">
+                  {{ getFileName(onboard.adhaar) }}
+                </p>
+                <span (click)="viewFile(onboard.adhaar)" class="hover-change">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.5" stroke-linejoin="round"
+                    stroke-align="center">
+                    <path
+                      d="M22,12c0,1.29-4.48,6.47-10,6.47S2,13.29,2,12,6.48,5.53,12,5.53s10,5.18,10,6.47Zm-10-2.94c-1.62,0-2.94,1.32-2.94,2.94s1.32,2.94,2.94,2.94,2.94-1.32,2.94-2.94-1.32-2.94-2.94-2.94Z" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-6 col-md-4 col-sm-4 col-form-label">Offer Letter Management</label>
+              <div class="col-6 col-md-8 col-sm-8 d-flex justify-content-between align-items-center position-relative">
+                <p class="personal-content mb-0">
+                  {{ getFileName(onboard.offer_letter) }}
+                </p>
+                <span (click)="viewFile(onboard.offer_letter)" class="hover-change">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.5" stroke-linejoin="round"
+                    stroke-align="center">
+                    <path
+                      d="M22,12c0,1.29-4.48,6.47-10,6.47S2,13.29,2,12,6.48,5.53,12,5.53s10,5.18,10,6.47Zm-10-2.94c-1.62,0-2.94,1.32-2.94,2.94s1.32,2.94,2.94,2.94,2.94-1.32,2.94-2.94-1.32-2.94-2.94-2.94Z" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label class="col-6 col-md-4 col-sm-4 col-form-label">Close Letter
+              </label>
+              <div class="col-6 col-md-8 col-sm-8 d-flex justify-content-between align-items-center position-relative">
+                <p class="personal-content mb-0">
+                  {{ getFileName(onboard.close_letter) }}
+                </p>
+                <!-- <button *ngIf="onboard.offer_letter && onboard.offer_letter !== 'not uploaded'" (click)="viewFile(onboard.offer_letter)" class="btn btn-sm view-btn">View</button> -->
+                <span (click)="viewFile(onboard.close_letter)" class="hover-change">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.5" stroke-linejoin="round"
+                    stroke-align="center">
+                    <path
+                      d="M22,12c0,1.29-4.48,6.47-10,6.47S2,13.29,2,12,6.48,5.53,12,5.53s10,5.18,10,6.47Zm-10-2.94c-1.62,0-2.94,1.32-2.94,2.94s1.32,2.94,2.94,2.94,2.94-1.32,2.94-2.94-1.32-2.94-2.94-2.94Z" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="isOnboardEditing" class="">
+          <div class="card">
+            <div class="box-header d-flex align-items-center justify-content-between">
+              <div>
+                <p class="mb-0">Onboarding</p>
+              </div>
+            </div>
+            <div class="section-content">
+              <form [formGroup]="onboardForm" (ngSubmit)="saveonboard()">
+                <div class="form-group row">
+                  <label class="col-6 col-md-4 col-sm-4 col-form-label">Welcome Email</label>
+                  <div class="col-6 col-md-8 col-sm-8">
+                    <input type="date" class="border-bottom-line" formControlName="welcome_email_sent" />
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label class="col-6 col-md-4 col-sm-4 col-form-label">Onboarding</label>
+                  <div class="col-6 col-md-8 col-sm-8">
+                    <input type="date" class="border-bottom-line" formControlName="scheduled_date" />
+                  </div>
+                </div>
+
+                <div class="form-group row">
+                  <label class="col-6 col-md-4 col-sm-4 col-form-label">Photo</label>
+                  <div class="col-6 col-md-8 col-sm-8">
+                    <input type="file" class="border-bottom-line" accept="application/pdf"
+                      (change)="onFileSelected($event, 'photo')" *ngIf="!onboardingFileNames['photo']" />
+                    <div class="file-info-container" *ngIf="onboardingFileNames['photo']">
+                      <span class="file-name-display">{{
+                        onboardingFileNames["photo"]
+                        }}</span>
+                      <button type="button" class="btn btn-sm view-btn"
+                        (click)="viewFile(profileData.onboardings[0].photo)">
+                        View
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label class="col-6 col-md-4 col-sm-4 col-form-label">PAN</label>
+                  <div class="col-6 col-md-8 col-sm-8">
+                    <input type="file" class="border-bottom-line" accept="application/pdf"
+                      (change)="onFileSelected($event, 'pan')" *ngIf="!onboardingFileNames['pan']" />
+                    <div class="file-info-container" *ngIf="onboardingFileNames['pan']">
+                      <span class="file-name-display">{{
+                        onboardingFileNames["pan"]
+                        }}</span>
+                      <button type="button" class="btn btn-sm view-btn"
+                        (click)="viewFile(profileData.onboardings[0].pan)">
+                        View
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label class="col-6 col-md-4 col-sm-4 col-form-label">Bank Passbook</label>
+                  <div class="col-6 col-md-8 col-sm-8">
+                    <input type="file" class="border-bottom-line" accept="application/pdf"
+                      (change)="onFileSelected($event, 'passbook')" *ngIf="!onboardingFileNames['passbook']" />
+                    <div class="file-info-container" *ngIf="onboardingFileNames['passbook']">
+                      <span class="file-name-display">{{
+                        onboardingFileNames["passbook"]
+                        }}</span>
+                      <button type="button" class="btn btn-sm view-btn"
+                        (click)="viewFile(profileData.onboardings[0].passbook)">
+                        View
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label class="col-6 col-md-4 col-sm-4 col-form-label">Payslip</label>
+                  <div class="col-6 col-md-8 col-sm-8">
+                    <input type="file" class="border-bottom-line" accept="application/pdf"
+                      (change)="onFileSelected($event, 'payslip')" *ngIf="!onboardingFileNames['payslip']" />
+                    <div class="file-info-container" *ngIf="onboardingFileNames['payslip']">
+                      <span class="file-name-display">{{
+                        onboardingFileNames["payslip"]
+                        }}</span>
+                      <button type="button" class="btn btn-sm view-btn"
+                        (click)="viewFile(profileData.onboardings[0].payslip)">
+                        View
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label class="col-6 col-md-4 col-sm-4 col-form-label">Adhaar</label>
+                  <div class="col-6 col-md-8 col-sm-8">
+                    <input type="file" class="border-bottom-line" accept="application/pdf"
+                      (change)="onFileSelected($event, 'adhaar')" *ngIf="!onboardingFileNames['adhaar']" />
+                    <div class="file-info-container" *ngIf="onboardingFileNames['adhaar']">
+                      <span class="file-name-display">{{
+                        onboardingFileNames["adhaar"]
+                        }}</span>
+                      <button type="button" class="btn btn-sm view-btn"
+                        (click)="viewFile(profileData.onboardings[0].adhaar)">
+                        View
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label class="col-6 col-md-4 col-sm-4 col-form-label">Offer Letter</label>
+                  <div class="col-6 col-md-8 col-sm-8 d-flex justify-content-between align-items-center">
+                    <span class="file-name-display">{{
+                      getFileName(profileData.onboardings[0].offer_letter)
+                      }}</span>
+                    <button type="button" class="btn btn-sm view-btn" (click)="
+                        viewFile(profileData.onboardings[0].offer_letter)
+                      ">
+                      View
+                    </button>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label class="col-6 col-md-4 col-sm-4 col-form-label">Close Letter</label>
+                  <div class="col-6 col-md-8 col-sm-8 d-flex justify-content-between align-items-center">
+                    <span class="file-name-display">{{
+                      getFileName(profileData.onboardings[0].close_letter)
+                      }}</span>
+                    <button type="button" class="btn btn-sm view-btn" (click)="
+                        viewFile(profileData.onboardings[0].close_letter)
+                      ">
+                      View
+                    </button>
+                  </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-2 desk-app">
+                  <button class="cancel-btn" type="button" (click)="isOnboardEditing = false">
+                    Cancel
+                  </button>
+                  <button type="submit" class="gradientBtn">Save</button>
+                </div>
+                <div class="d-flex justify-content-end gap-2 mt-2 mob-app">
+                  <button class="cancel-icon" type="cancel" (click)="isOnboardEditing = false">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="#000000" width="800px" height="800px"
+                      viewBox="0 0 32 32" version="1.1">
+                      <title>cancel1</title>
+                      <path
+                        d="M16 29c-7.18 0-13-5.82-13-13s5.82-13 13-13 13 5.82 13 13-5.82 13-13 13zM16 6c-5.522 0-10 4.478-10 10s4.478 10 10 10c5.523 0 10-4.478 10-10s-4.477-10-10-10zM20.537 19.535l-1.014 1.014c-0.186 0.186-0.488 0.186-0.675 0l-2.87-2.87-2.87 2.87c-0.187 0.186-0.488 0.186-0.675 0l-1.014-1.014c-0.186-0.186-0.186-0.488 0-0.675l2.871-2.869-2.871-2.87c-0.186-0.187-0.186-0.489 0-0.676l1.014-1.013c0.187-0.187 0.488-0.187 0.675 0l2.87 2.87 2.87-2.87c0.187-0.187 0.489-0.187 0.675 0l1.014 1.013c0.186 0.187 0.186 0.489 0 0.676l-2.871 2.87 2.871 2.869c0.186 0.187 0.186 0.49 0 0.675z" />
+                    </svg>
+                  </button>
+                  <button type="submit" class="common-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 24 24"
+                      fill="none">
+                      <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M18.1716 1C18.702 1 19.2107 1.21071 19.5858 1.58579L22.4142 4.41421C22.7893 4.78929 23 5.29799 23 5.82843V20C23 21.6569 21.6569 23 20 23H4C2.34315 23 1 21.6569 1 20V4C1 2.34315 2.34315 1 4 1H18.1716ZM4 3C3.44772 3 3 3.44772 3 4V20C3 20.5523 3.44772 21 4 21L5 21L5 15C5 13.3431 6.34315 12 8 12L16 12C17.6569 12 19 13.3431 19 15V21H20C20.5523 21 21 20.5523 21 20V6.82843C21 6.29799 20.7893 5.78929 20.4142 5.41421L18.5858 3.58579C18.2107 3.21071 17.702 3 17.1716 3H17V5C17 6.65685 15.6569 8 14 8H10C8.34315 8 7 6.65685 7 5V3H4ZM17 21V15C17 14.4477 16.5523 14 16 14L8 14C7.44772 14 7 14.4477 7 15L7 21L17 21ZM9 3H15V5C15 5.55228 14.5523 6 14 6H10C9.44772 6 9 5.55228 9 5V3Z"
+                        fill="#0F0F0F" />
+                    </svg>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Professional Experience -->
+      <div class="col-lg-6 col-md-12">
+        <div class="card" *ngIf="!isExperienceEditing">
+          <div class="box-header d-flex align-items-center justify-content-between">
+            <div>
+              <p class="mb-0">Professional Experience</p>
+            </div>
+            <div class="cursor-pointer" (click)="enableExperienceEdit()">
+              <i class="fas fa-pencil-alt"></i>
+            </div>
+          </div>
+          <div class="sectionBlock">
+            <div class="section-content exp" *ngFor="let experience of profileData.experiences">
+              <div class="company-name">
+                <p class="headlevel-three mb-2 mt-2">
+                  {{ experience.company_name }}
+                </p>
+              </div>
+              <div class="form-group row">
+                <label class="col-6 col-md-4 col-sm-4 col-form-label">Company</label>
+                <div class="col-6 col-md-8 col-sm-8">
+                  <p class="personal-content">{{ experience.company_name }}</p>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label class="col-6 col-md-4 col-sm-4 col-form-label">Experience</label>
+                <div class="col-6 col-md-8 col-sm-8">
+                  <p class="personal-content">
+                    {{ experience.no_of_yrs }}
+                  </p>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label class="col-6 col-md-4 col-sm-4 col-form-label">Job Role</label>
+                <div class="col-6 col-md-8 col-sm-8">
+                  <p class="personal-content">{{ experience.role }}</p>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label class="col-6 col-md-4 col-sm-4 col-form-label">Duration of Employment</label>
+                <div class="col-6 col-md-8 col-sm-8">
+                  <p class="personal-content">{{ experience.duration }}</p>
+                </div>
+              </div>
+
+              <div class="form-group row">
+                <label class="col-6 col-md-4 col-sm-4 col-form-label">Key Responsibilities</label>
+                <div class="col-6 col-md-8 col-sm-8">
+                  <p class="personal-content">
+                    {{ experience.responsibilities }}
+                  </p>
+                </div>
+              </div>
+
+              <div class="form-group row">
+                <label class="col-6 col-md-4 col-sm-4 col-form-label">Achievements</label>
+                <div class="col-6 col-md-8 col-sm-8">
+                  <p class="personal-content">{{ experience.achievements }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Experience Edit Form -->
+
+        <div *ngIf="isExperienceEditing" class="">
+          <div class="card">
+            <div class="box-header d-flex align-items-center justify-content-between">
+              <div>
+                <p class="mb-0">Professional Experience</p>
+              </div>
+            </div>
+            <div class="section-content">
+              <form [formGroup]="onexperienceForm" (ngSubmit)="saveExperience()">
+                <div formArrayName="experiences">
+                  <div *ngFor="let group of experiences.controls; let i = index" [formGroupName]="i">
+                    <div class="form-group row">
+                      <label class="col-6 col-md-4 col-sm-4 col-form-label">Company Name</label>
+                      <div class="col-6 col-md-8 col-sm-8">
+                        <input class="border-bottom-line" formControlName="company_name" placeholder="Company Name"
+                          type="text" />
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label class="col-6 col-md-4 col-sm-4 col-form-label">No Of Years</label>
+                      <div class="col-6 col-md-8 col-sm-8">
+                        <input class="border-bottom-line" formControlName="no_of_yrs" placeholder="Years" type="text" />
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label class="col-6 col-md-4 col-sm-4 col-form-label">Role</label>
+                      <div class="col-6 col-md-8 col-sm-8">
+                        <input class="border-bottom-line" formControlName="role" placeholder="Role" type="text" />
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label class="col-6 col-md-4 col-sm-4 col-form-label">Duration</label>
+                      <div class="col-6 col-md-8 col-sm-8">
+                        <input class="border-bottom-line" formControlName="duration" placeholder="Duration"
+                          type="text" />
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label class="col-6 col-md-4 col-sm-4 col-form-label">Responsibilities</label>
+                      <div class="col-6 col-md-8 col-sm-8">
+                        <input class="border-bottom-line" formControlName="responsibilities"
+                          placeholder="Responsibilities" type="text" />
+                      </div>
+                    </div>
+                    <div class="form-group row">
+                      <label class="col-6 col-md-4 col-sm-4 col-form-label">Achievements</label>
+                      <div class="col-6 col-md-8 col-sm-8">
+                        <input class="border-bottom-line" formControlName="achievements" placeholder="Achievements"
+                          type="text" />
+                      </div>
+                    </div>
+
+                    <div class="d-flex align-items-center justify-content-end gap-2 mb-2 desk-app">
+                      <button type="button" class="cancel-btn small" (click)="removeExperience(i)">
+                        Remove
+                      </button>
+                      <button type="button" (click)="addExperience()" class="gradientBtn small">
+                        Add
+                      </button>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-end gap-2 mb-2 mob-app">
+                      <button type="button" class="remove-icon" (click)="removeExperience(i)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 24 24"
+                          fill="#000000">
+                          <path
+                            d="M17 12C17 11.4477 16.5523 11 16 11H8C7.44772 11 7 11.4477 7 12C7 12.5523 7.44771 13 8 13H16C16.5523 13 17 12.5523 17 12Z"
+                            fill="#0F0F0F" />
+                          <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M12 23C18.0751 23 23 18.0751 23 12C23 5.92487 18.0751 1 12 1C5.92487 1 1 5.92487 1 12C1 18.0751 5.92487 23 12 23ZM12 20.9932C7.03321 20.9932 3.00683 16.9668 3.00683 12C3.00683 7.03321 7.03321 3.00683 12 3.00683C16.9668 3.00683 20.9932 7.03321 20.9932 12C20.9932 16.9668 16.9668 20.9932 12 20.9932Z"
+                            fill="#0F0F0F" />
+                        </svg>
+                      </button>
+                      <button type="button" (click)="addExperience()" class="common-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 24 24"
+                          fill="none">
+                          <path
+                            d="M11 8C11 7.44772 11.4477 7 12 7C12.5523 7 13 7.44772 13 8V11H16C16.5523 11 17 11.4477 17 12C17 12.5523 16.5523 13 16 13H13V16C13 16.5523 12.5523 17 12 17C11.4477 17 11 16.5523 11 16V13H8C7.44771 13 7 12.5523 7 12C7 11.4477 7.44772 11 8 11H11V8Z"
+                            fill="#0F0F0F" />
+                          <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M23 12C23 18.0751 18.0751 23 12 23C5.92487 23 1 18.0751 1 12C1 5.92487 5.92487 1 12 1C18.0751 1 23 5.92487 23 12ZM3.00683 12C3.00683 16.9668 7.03321 20.9932 12 20.9932C16.9668 20.9932 20.9932 16.9668 20.9932 12C20.9932 7.03321 16.9668 3.00683 12 3.00683C7.03321 3.00683 3.00683 7.03321 3.00683 12Z"
+                            fill="#0F0F0F" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 desk-app">
+                  <button type="button" class="cancel-btn" (click)="cancelExperienceEdit()">
+                    Cancel
+                  </button>
+                  <button type="submit" class="gradientBtn">Save</button>
+                </div>
+                <div class="d-flex justify-content-end gap-2 mt-2 mob-app">
+                  <button class="cancel-icon" type="cancel" (click)="cancelExperienceEdit()">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="#000000" width="800px" height="800px"
+                      viewBox="0 0 32 32" version="1.1">
+                      <title>cancel1</title>
+                      <path
+                        d="M16 29c-7.18 0-13-5.82-13-13s5.82-13 13-13 13 5.82 13 13-5.82 13-13 13zM16 6c-5.522 0-10 4.478-10 10s4.478 10 10 10c5.523 0 10-4.478 10-10s-4.477-10-10-10zM20.537 19.535l-1.014 1.014c-0.186 0.186-0.488 0.186-0.675 0l-2.87-2.87-2.87 2.87c-0.187 0.186-0.488 0.186-0.675 0l-1.014-1.014c-0.186-0.186-0.186-0.488 0-0.675l2.871-2.869-2.871-2.87c-0.186-0.187-0.186-0.489 0-0.676l1.014-1.013c0.187-0.187 0.488-0.187 0.675 0l2.87 2.87 2.87-2.87c0.187-0.187 0.489-0.187 0.675 0l1.014 1.013c0.186 0.187 0.186 0.489 0 0.676l-2.871 2.87 2.871 2.869c0.186 0.187 0.186 0.49 0 0.675z" />
+                    </svg>
+                  </button>
+                  <button type="submit" class="common-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 24 24"
+                      fill="none">
+                      <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M18.1716 1C18.702 1 19.2107 1.21071 19.5858 1.58579L22.4142 4.41421C22.7893 4.78929 23 5.29799 23 5.82843V20C23 21.6569 21.6569 23 20 23H4C2.34315 23 1 21.6569 1 20V4C1 2.34315 2.34315 1 4 1H18.1716ZM4 3C3.44772 3 3 3.44772 3 4V20C3 20.5523 3.44772 21 4 21L5 21L5 15C5 13.3431 6.34315 12 8 12L16 12C17.6569 12 19 13.3431 19 15V21H20C20.5523 21 21 20.5523 21 20V6.82843C21 6.29799 20.7893 5.78929 20.4142 5.41421L18.5858 3.58579C18.2107 3.21071 17.702 3 17.1716 3H17V5C17 6.65685 15.6569 8 14 8H10C8.34315 8 7 6.65685 7 5V3H4ZM17 21V15C17 14.4477 16.5523 14 16 14L8 14C7.44772 14 7 14.4477 7 15L7 21L17 21ZM9 3H15V5C15 5.55228 14.5523 6 14 6H10C9.44772 6 9 5.55228 9 5V3Z"
+                        fill="#0F0F0F" />
+                    </svg>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Educational Background -->
+      <div class="col-lg-6 col-md-12">
+        <div class="card" *ngIf="!isEducationEditing">
+          <div class="box-header d-flex align-items-center justify-content-between">
+            <div>
+              <p class="mb-0">Educational Background</p>
+            </div>
+            <div class="cursor-pointer" (click)="enableEducationEdit()">
+              <i class="fas fa-pencil-alt"></i>
+            </div>
+          </div>
+          <div class="section-content total-grp">
+            <div class=" " *ngFor="let educations of profileData.education">
+              <div class="edu-qulification">
+                <p class="headlevel-three mb-0 mt-0">
+                  {{ educations.qualification }}
+                </p>
+              </div>
+              <div class="form-group row">
+                <label class="col-6 col-md-4 col-sm-4 col-form-label">Highest Qualification</label>
+                <div class="col-6 col-md-8 col-sm-8">
+                  <p class="personal-content">{{ educations.qualification }}</p>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label class="col-6 col-md-4 col-sm-4 col-form-label">University/CoIIege</label>
+                <div class="col-6 col-md-8 col-sm-8">
+                  <p class="personal-content">{{ educations.university }}</p>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label class="col-6 col-md-4 col-sm-4 col-form-label">Year of Passing</label>
+                <div class="col-6 col-md-8 col-sm-8">
+                  <p class="personal-content">
+                    {{ educations.year_of_passing }}
+                  </p>
+                </div>
+              </div>
+              <!-- <div class="form-group row">
+                <label class="col-lg-6 col-md-4 col-sm-4 col-form-label"
+                  >Other Certifications</label
+                >
+                <div class="col-lg-6 col-md-8 col-sm-8">
+                  <p class="personal-content">{{ educations.certificate }}</p>
+                </div>
+              </div> -->
+            </div>
+          </div>
+        </div>
+        <!-- Education Edit Form -->
+
+        <div *ngIf="isEducationEditing" class="">
+          <div class="card">
+            <div class="box-header d-flex align-items-center justify-content-between">
+              <div>
+                <p class="mb-0">Educational Background</p>
+              </div>
+            </div>
+            <div class="section-content">
+              <form [formGroup]="educationForm" (ngSubmit)="saveEducation()">
+                <div formArrayName="educations">
+                  <div *ngFor="let eduGroup of educations.controls; let i = index" [formGroupName]="i"
+                    class="mb-3 p-3 border rounded">
+                    <ng-container *ngIf="editingEducationIndex !== i">
+                      <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="mb-0">
+                          {{ eduGroup.value.qualification || "New Entry" }}
+                        </h6>
+                        <div>
+                          <button type="button" class="common-icon me-2" (click)="editEducation(i)">
+                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                              fill="#000000" version="1.1" id="Capa_1" width="800px" height="800px"
+                              viewBox="0 0 494.936 494.936" xml:space="preserve">
+                              <g>
+                                <g>
+                                  <path
+                                    d="M389.844,182.85c-6.743,0-12.21,5.467-12.21,12.21v222.968c0,23.562-19.174,42.735-42.736,42.735H67.157    c-23.562,0-42.736-19.174-42.736-42.735V150.285c0-23.562,19.174-42.735,42.736-42.735h267.741c6.743,0,12.21-5.467,12.21-12.21    s-5.467-12.21-12.21-12.21H67.157C30.126,83.13,0,113.255,0,150.285v267.743c0,37.029,30.126,67.155,67.157,67.155h267.741    c37.03,0,67.156-30.126,67.156-67.155V195.061C402.054,188.318,396.587,182.85,389.844,182.85z" />
+                                  <path
+                                    d="M483.876,20.791c-14.72-14.72-38.669-14.714-53.377,0L221.352,229.944c-0.28,0.28-3.434,3.559-4.251,5.396l-28.963,65.069    c-2.057,4.619-1.056,10.027,2.521,13.6c2.337,2.336,5.461,3.576,8.639,3.576c1.675,0,3.362-0.346,4.96-1.057l65.07-28.963    c1.83-0.815,5.114-3.97,5.396-4.25L483.876,74.169c7.131-7.131,11.06-16.61,11.06-26.692    C494.936,37.396,491.007,27.915,483.876,20.791z M466.61,56.897L257.457,266.05c-0.035,0.036-0.055,0.078-0.089,0.107    l-33.989,15.131L238.51,247.3c0.03-0.036,0.071-0.055,0.107-0.09L447.765,38.058c5.038-5.039,13.819-5.033,18.846,0.005    c2.518,2.51,3.905,5.855,3.905,9.414C470.516,51.036,469.127,54.38,466.61,56.897z" />
+                                </g>
+                              </g>
+                            </svg>
+                          </button>
+                          <button type="button" class="remove-icon" (click)="removeEducation(i)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 24 24"
+                              fill="#000000">
+                              <path
+                                d="M17 12C17 11.4477 16.5523 11 16 11H8C7.44772 11 7 11.4477 7 12C7 12.5523 7.44771 13 8 13H16C16.5523 13 17 12.5523 17 12Z"
+                                fill="#0F0F0F" />
+                              <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M12 23C18.0751 23 23 18.0751 23 12C23 5.92487 18.0751 1 12 1C5.92487 1 1 5.92487 1 12C1 18.0751 5.92487 23 12 23ZM12 20.9932C7.03321 20.9932 3.00683 16.9668 3.00683 12C3.00683 7.03321 7.03321 3.00683 12 3.00683C16.9668 3.00683 20.9932 7.03321 20.9932 12C20.9932 16.9668 16.9668 20.9932 12 20.9932Z"
+                                fill="#0F0F0F" />
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+                      <div>
+                        <strong>Qualification:</strong>
+                        {{ eduGroup.value.qualification || "N/A" }}
+                      </div>
+                      <div>
+                        <strong>University:</strong>
+                        {{ eduGroup.value.university || "N/A" }}
+                      </div>
+                      <div>
+                        <strong>Year of Passing:</strong>
+                        {{ eduGroup.value.year_of_passing || "N/A" }}
+                      </div>
+                    </ng-container>
+
+                    <ng-container *ngIf="editingEducationIndex === i">
+                      <div class="form-group row mb-2">
+                        <label class="col-6 col-md-4 col-sm-4 col-form-label">Highest Qualification</label>
+                        <div class="col-6 col-md-8 col-sm-8">
+                          <input class="border-bottom-line" formControlName="qualification" />
+                        </div>
+                      </div>
+                      <div class="form-group row mb-2">
+                        <label class="col-6 col-md-4 col-sm-4 col-form-label">University/College</label>
+                        <div class="col-6 col-md-8 col-sm-8">
+                          <input class="border-bottom-line" formControlName="university" />
+                        </div>
+                      </div>
+
+                      <div class="form-group row mb-2">
+                        <label class="col-6 col-md-4 col-sm-4 col-form-label">Year of Passing</label>
+                        <div class="col-6 col-md-8 col-sm-8">
+                          <input class="border-bottom-line" type="date" formControlName="year_of_passing" />
+                        </div>
+                      </div>
+                      <!-- Desktop Version -->
+                      <div class="d-flex justify-content-end gap-2 mt-2 desk-app">
+                        <button type="button" class="gradientBtn" (click)="saveEditEducation(i)">
+                          Save
+                        </button>
+                        <button type="button" class="cancel-btn" (click)="editingEducationIndex = null">
+                          Cancel
+                        </button>
+                        <button type="button" class="cancel-btn" (click)="removeEducation(i)">
+                          Remove
+                        </button>
+                      </div>
+                      <!-- Mobile Version -->
+                      <div class="d-flex justify-content-end gap-2 mt-2 mob-app">
+                        <button type="button" class="common-icon" (click)="saveEditEducation(i)">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 24 24"
+                            fill="none">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                              d="M18.1716 1C18.702 1 19.2107 1.21071 19.5858 1.58579L22.4142 4.41421C22.7893 4.78929 23 5.29799 23 5.82843V20C23 21.6569 21.6569 23 20 23H4C2.34315 23 1 21.6569 1 20V4C1 2.34315 2.34315 1 4 1H18.1716ZM4 3C3.44772 3 3 3.44772 3 4V20C3 20.5523 3.44772 21 4 21L5 21L5 15C5 13.3431 6.34315 12 8 12L16 12C17.6569 12 19 13.3431 19 15V21H20C20.5523 21 21 20.5523 21 20V6.82843C21 6.29799 20.7893 5.78929 20.4142 5.41421L18.5858 3.58579C18.2107 3.21071 17.702 3 17.1716 3H17V5C17 6.65685 15.6569 8 14 8H10C8.34315 8 7 6.65685 7 5V3H4ZM17 21V15C17 14.4477 16.5523 14 16 14L8 14C7.44772 14 7 14.4477 7 15L7 21L17 21ZM9 3H15V5C15 5.55228 14.5523 6 14 6H10C9.44772 6 9 5.55228 9 5V3Z"
+                              fill="#0F0F0F" />
+                          </svg>
+                        </button>
+                        <button type="button" class="cancel-icon" (click)="editingEducationIndex = null">
+                          <svg xmlns="http://www.w3.org/2000/svg" fill="#000000" width="800px" height="800px"
+                            viewBox="0 0 32 32" version="1.1">
+                            <title>cancel1</title>
+                            <path
+                              d="M16 29c-7.18 0-13-5.82-13-13s5.82-13 13-13 13 5.82 13 13-5.82 13-13 13zM16 6c-5.522 0-10 4.478-10 10s4.478 10 10 10c5.523 0 10-4.478 10-10s-4.477-10-10-10zM20.537 19.535l-1.014 1.014c-0.186 0.186-0.488 0.186-0.675 0l-2.87-2.87-2.87 2.87c-0.187 0.186-0.488 0.186-0.675 0l-1.014-1.014c-0.186-0.186-0.186-0.488 0-0.675l2.871-2.869-2.871-2.87c-0.186-0.187-0.186-0.489 0-0.676l1.014-1.013c0.187-0.187 0.488-0.187 0.675 0l2.87 2.87 2.87-2.87c0.187-0.187 0.489-0.187 0.675 0l1.014 1.013c0.186 0.187 0.186 0.489 0 0.676l-2.871 2.87 2.871 2.869c0.186 0.187 0.186 0.49 0 0.675z" />
+                          </svg>
+                        </button>
+                        <button type="button" class="remove-icon" (click)="removeEducation(i)">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 24 24"
+                            fill="#000000">
+                            <path
+                              d="M17 12C17 11.4477 16.5523 11 16 11H8C7.44772 11 7 11.4477 7 12C7 12.5523 7.44771 13 8 13H16C16.5523 13 17 12.5523 17 12Z"
+                              fill="#0F0F0F" />
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                              d="M12 23C18.0751 23 23 18.0751 23 12C23 5.92487 18.0751 1 12 1C5.92487 1 1 5.92487 1 12C1 18.0751 5.92487 23 12 23ZM12 20.9932C7.03321 20.9932 3.00683 16.9668 3.00683 12C3.00683 7.03321 7.03321 3.00683 12 3.00683C16.9668 3.00683 20.9932 7.03321 20.9932 12C20.9932 16.9668 16.9668 20.9932 12 20.9932Z"
+                              fill="#0F0F0F" />
+                          </svg>
+                        </button>
+                      </div>
+                    </ng-container>
+                  </div>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mt-3 desk-app">
+                  <button type="button" class="gradientBtn" (click)="addEducation()">
+                    Add Education
+                  </button>
+                  <div class="d-flex gap-2">
+                    <button class="cancel-btn" type="button" (click)="cancelEducationEdit()">
+                      Cancel All
+                    </button>
+                    <button type="submit" class="gradientBtn">Save All</button>
+                  </div>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mt-3 mob-app">
+                  <button type="button" class="common-icon" (click)="addEducation()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 24 24"
+                      fill="none">
+                      <path
+                        d="M11 8C11 7.44772 11.4477 7 12 7C12.5523 7 13 7.44772 13 8V11H16C16.5523 11 17 11.4477 17 12C17 12.5523 16.5523 13 16 13H13V16C13 16.5523 12.5523 17 12 17C11.4477 17 11 16.5523 11 16V13H8C7.44771 13 7 12.5523 7 12C7 11.4477 7.44772 11 8 11H11V8Z"
+                        fill="#0F0F0F" />
+                      <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M23 12C23 18.0751 18.0751 23 12 23C5.92487 23 1 18.0751 1 12C1 5.92487 5.92487 1 12 1C18.0751 1 23 5.92487 23 12ZM3.00683 12C3.00683 16.9668 7.03321 20.9932 12 20.9932C16.9668 20.9932 20.9932 16.9668 20.9932 12C20.9932 7.03321 16.9668 3.00683 12 3.00683C7.03321 3.00683 3.00683 7.03321 3.00683 12Z"
+                        fill="#0F0F0F" />
+                    </svg>
+                  </button>
+                  <div class="d-flex gap-2">
+                    <button class="cancel-icon" type="button" (click)="cancelEducationEdit()">
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="#000000" width="800px" height="800px"
+                        viewBox="0 0 32 32" version="1.1">
+                        <title>cancel1</title>
+                        <path
+                          d="M16 29c-7.18 0-13-5.82-13-13s5.82-13 13-13 13 5.82 13 13-5.82 13-13 13zM16 6c-5.522 0-10 4.478-10 10s4.478 10 10 10c5.523 0 10-4.478 10-10s-4.477-10-10-10zM20.537 19.535l-1.014 1.014c-0.186 0.186-0.488 0.186-0.675 0l-2.87-2.87-2.87 2.87c-0.187 0.186-0.488 0.186-0.675 0l-1.014-1.014c-0.186-0.186-0.186-0.488 0-0.675l2.871-2.869-2.871-2.87c-0.186-0.187-0.186-0.489 0-0.676l1.014-1.013c0.187-0.187 0.488-0.187 0.675 0l2.87 2.87 2.87-2.87c0.187-0.187 0.489-0.187 0.675 0l1.014 1.013c0.186 0.187 0.186 0.489 0 0.676l-2.871 2.87 2.871 2.869c0.186 0.187 0.186 0.49 0 0.675z" />
+                      </svg>
+                    </button>
+                    <button type="submit" class="common-icon">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 24 24"
+                        fill="none">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                          d="M18.1716 1C18.702 1 19.2107 1.21071 19.5858 1.58579L22.4142 4.41421C22.7893 4.78929 23 5.29799 23 5.82843V20C23 21.6569 21.6569 23 20 23H4C2.34315 23 1 21.6569 1 20V4C1 2.34315 2.34315 1 4 1H18.1716ZM4 3C3.44772 3 3 3.44772 3 4V20C3 20.5523 3.44772 21 4 21L5 21L5 15C5 13.3431 6.34315 12 8 12L16 12C17.6569 12 19 13.3431 19 15V21H20C20.5523 21 21 20.5523 21 20V6.82843C21 6.29799 20.7893 5.78929 20.4142 5.41421L18.5858 3.58579C18.2107 3.21071 17.702 3 17.1716 3H17V5C17 6.65685 15.6569 8 14 8H10C8.34315 8 7 6.65685 7 5V3H4ZM17 21V15C17 14.4477 16.5523 14 16 14L8 14C7.44772 14 7 14.4477 7 15L7 21L17 21ZM9 3H15V5C15 5.55228 14.5523 6 14 6H10C9.44772 6 9 5.55228 9 5V3Z"
+                          fill="#0F0F0F" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="loading-overlay" class="loading-overlay" [class.visible]="isLoading">
+  <div class="loading-container">
+    <img src="assets/images/fuoday/logo/loginLogo13232.png" alt="Loading" class="loading-image" />
+    <div class="circular-loader"></div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRMATION MODAL (Experience) -->
+<div class="modal-overlay show" *ngIf="showDeleteExperiencePopup">
+  <div class="modal-content logout-confirmation-modal">
+    <div class="modal-header">
+      <h3 class="headlevel-three">Confirm Delete</h3>
+    </div>
+    <div class="modal-body">
+      <div class="delete-warning">
+        <div class="warning-content" style="text-align: center; width: 100%;">
+          <h4>Are you sure you want to delete this experience?</h4>
+          <p>
+            This action cannot be undone.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer" style="justify-content: center;">
+      <button type="button" class="btn-cancel-modal" (click)="cancelDeleteExperience()">
+        Cancel
+      </button>
+      <button type="button" class="btn-delete-modal" (click)="confirmDeleteExperience()">
+        Delete
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Data Collected Detail -->
+
+<!-- DELETE CONFIRMATION MODAL (Skill) -->
+<div class="modal-overlay show" *ngIf="showDeleteSkillPopup">
+  <div class="modal-content logout-confirmation-modal">
+    <div class="modal-header">
+      <h3 class="headlevel-three">Confirm Delete</h3>
+    </div>
+    <div class="modal-body">
+      <div class="delete-warning">
+        <div class="warning-content" style="text-align: center; width: 100%;">
+          <h4>Are you sure you want to delete this skill?</h4>
+          <p>
+            This action cannot be undone.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer" style="justify-content: center;">
+      <button type="button" class="btn-cancel-modal" (click)="cancelDeleteSkill()">
+        Cancel
+      </button>
+      <button type="button" class="btn-delete-modal" (click)="confirmDeleteSkill()">
+        Delete
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- DELETE CONFIRMATION MODAL (Education) -->
+<div class="modal-overlay show" *ngIf="showDeleteEducationPopup">
+  <div class="modal-content logout-confirmation-modal">
+    <div class="modal-header">
+      <h3 class="headlevel-three">Confirm Delete</h3>
+    </div>
+    <div class="modal-body">
+      <div class="delete-warning">
+        <div class="warning-content" style="text-align: center; width: 100%;">
+          <h4>Are you sure you want to delete this education entry?</h4>
+          <p>
+            This action cannot be undone.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer" style="justify-content: center;">
+      <button type="button" class="btn-cancel-modal" (click)="cancelDeleteEducation()">
+        Cancel
+      </button>
+      <button type="button" class="btn-delete-modal" (click)="confirmDeleteEducation()">
+        Delete
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- <ng-template #errorBlock>
+  <p *ngIf="errorMessage">{{ errorMessage }}</p>
+</ng-template> -->

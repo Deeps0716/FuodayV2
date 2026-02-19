@@ -1,0 +1,2464 @@
+<div class="body" *ngIf="stats">
+  <div class="profile-header" [ngStyle]="{
+      'background-image': backgroundStyle,
+      'background-size': 'cover'
+    }">
+    <div class="d-flex align-items-center justify-content-start">
+      <div class="profile-img-container me-3">
+        <img [src]="profilePhoto ? profilePhoto : 'assets/images/fuoday/logo/default.jpg'" class="profile-img"
+          alt="Profile" />
+      </div>
+      <div class="profile-info">
+        <div class="profile-name-w">{{ userName }}</div>
+        <div class="profile-smfont-w mb-1">Employee Id: {{ empId }}</div>
+        <div class="profile-smfont-w">{{ designation }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="card stats-card">
+          <div class="stats-number">{{ stats.totalEmployees }}</div>
+          <div class="stats-label">Total Employees</div>
+          <div class="cover d-flex justify-content-between">
+            <div class="cover-block d-flex align-items-center">
+              <!-- <div class="status-indicator status-green"></div>
+              <span class="small">{{ stats.totalEmployeesPercentage }} this week</span> -->
+            </div>
+            <div class="request-block" (click)="openEmployeePopup()">
+              <span class="small gradientBtn">View Employees</span>
+            </div>
+          </div>
+          <div class="stats-icon text-primary">
+            <svg class="icon-col-prim icon-22" xmlns="http://www.w3.org/2000/svg" id="Layer_1" data-name="Layer 1"
+              width="29" height="21.98" viewBox="0 0 29 21.98">
+              <g>
+                <path
+                  d="M11.56,15.8A5.47,5.47,0,0,1,6,10.41,5.47,5.47,0,0,1,11.56,5a5.48,5.48,0,0,1,5.54,5.4A5.48,5.48,0,0,1,11.56,15.8Zm0-9.79A4.47,4.47,0,0,0,7,10.41a4.47,4.47,0,0,0,4.54,4.39,4.47,4.47,0,0,0,4.54-4.39A4.48,4.48,0,0,0,11.56,6Z"
+                  transform="translate(-1.5 -5.01)" />
+                <path
+                  d="M21.8,26.7H1.5V24.3a3.26,3.26,0,0,1,1.1-1.93c1-1.05,3.64-2.76,9.05-2.78,7.48,0,10,3.79,10.07,3.95l.08.12Zm-19.3-1H20.8V24c-.45-.58-2.95-3.36-9.15-3.38h-.08c-7.2,0-9,3.22-9.07,3.71Z"
+                  transform="translate(-1.5 -5.01)" />
+                <path
+                  d="M21.28,15.92a9,9,0,0,1-3.42-.74l-.22-.09-.14-.48.14-.22a6.36,6.36,0,0,0,0-7.79l-.15-.2.11-.51.26-.12c3.89-1.6,6.09-.36,7.25,1a5.82,5.82,0,0,1,.48,6.84A4.79,4.79,0,0,1,21.28,15.92Zm-2.5-1.45c1.27.44,4.38,1.19,6-1.42a4.84,4.84,0,0,0-.38-5.67c-1.28-1.45-3.15-1.76-5.57-.9A7.32,7.32,0,0,1,18.78,14.47Z"
+                  transform="translate(-1.5 -5.01)" />
+                <path
+                  d="M30.19,27H23.88l.1-.58c.85-5.33-1.74-6.85-1.85-6.91l-1.76-1,2,0c3.36.09,5.73,1,7,2.82a6.49,6.49,0,0,1,.87,5.25Zm-5.14-1h4.36a5.39,5.39,0,0,0-.81-4c-.93-1.27-2.56-2-4.86-2.3C24.56,20.7,25.45,22.65,25.05,26Z"
+                  transform="translate(-1.5 -5.01)" />
+              </g>
+            </svg>
+          </div>
+        </div>
+        <!-- <div class="popup-overlay" *ngIf="showEmployeePopup">
+          <div class="popup-content">
+            <div
+              class="d-flex align-items-center justify-content-between popupHeader"
+            >
+              <div>
+                <h3 class="headlevel-three mb-0">Total Employees Details</h3>
+              </div>
+              <button
+                type="button"
+                class="closeicon"
+                (click)="closeEmployeePopup()"
+              >
+                x
+              </button>
+            </div>
+
+            <div class="filters-section p-3 border-bottom">
+              <div class="row align-items-end">
+                <div class="col-md-3">
+                  <label class="form-label small text-muted"
+                    >Filter by Employee ID</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control form-control-sm"
+                    placeholder="EMP_ID"
+                    [(ngModel)]="empIdFilter"
+                    (input)="applyFilters()"
+                  />
+                </div>
+
+                <div class="col-md-3">
+                  <label class="form-label small text-muted"
+                    >Filter by Name</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control form-control-sm"
+                    placeholder="Name"
+                    [(ngModel)]="nameFilter"
+                    (input)="applyFilters()"
+                  />
+                </div>
+
+                <div class="col-md-2">
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary btn-sm"
+                    (click)="clearFilters()"
+                    [disabled]="!empIdFilter && !nameFilter"
+                  >
+                    Clear Filters
+                  </button>
+                </div>
+
+                <div class="col-md-2">
+                  <div class="dropdown">
+                    <button
+                      class="gradientBtn sm dropdown-toggle"
+                      type="button"
+                      id="downloadDropdown"
+                      data-bs-toggle="dropdown"
+                      aria-expanded="false"
+                    >
+                      <i class="bi bi-download me-1"></i>
+                      Download
+                    </button>
+                    <ul
+                      class="dropdown-menu"
+                      aria-labelledby="downloadDropdown"
+                    >
+                      <li>
+                        <a
+                          class="dropdown-item"
+                          href="#"
+                          (click)="downloadAsExcel($event)"
+                        >
+                          <i class="bi bi-file-earmark-excel me-2"></i>
+                          Download as Excel
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          class="dropdown-item"
+                          href="#"
+                          (click)="downloadAsPDF($event)"
+                        >
+                          <i class="bi bi-file-earmark-pdf me-2"></i>
+                          Download as PDF
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="search-container p-3">
+              <div class="input-group">
+                <span class="input-group-text">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    class="bi bi-search"
+                    viewBox="0 0 16 16"
+                  >
+                    <path
+                      d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"
+                    />
+                  </svg>
+                </span>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Search by name, employee ID, email, or role..."
+                  [(ngModel)]="searchTerm"
+                  (input)="onSearchChange()"
+                />
+                <button
+                  class="btn btn-outline-secondary"
+                  type="button"
+                  *ngIf="searchTerm"
+                  (click)="clearSearch()"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    class="bi bi-x"
+                    viewBox="0 0 16 16"
+                  >
+                    <path
+                      d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"
+                    />
+                  </svg>
+                </button>
+              </div>
+
+              <div
+                class="search-results-info mt-2"
+                *ngIf="searchTerm || empIdFilter || nameFilter"
+              >
+                <small class="text-muted">
+                  Showing {{ filteredWebUsers.length }} of
+                  {{ webUsers.length }} employees
+                </small>
+              </div>
+            </div>
+
+            <div class="popup-body" *ngIf="hrUsers.length > 0">
+              <div class="table-container">
+                <div class="table-responsive table-scroll">
+                  <table class="leave-table common-table">
+                    <thead>
+                      <tr>
+                        <th>S.No</th>
+                        <th>Employee Id</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                      <tr
+                        *ngFor="
+                          let user of hrUsers
+                            | paginate
+                              : {
+                                  itemsPerPage: itemsPerPage,
+                                  currentPage: currentPage
+                                };
+                          let i = index
+                        "
+                      >
+                        <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}.</td>
+                        <td>{{ user.emp_id }}</td>
+                        <td>{{ user.emp_name }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.role }}</td>
+                        </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="pagination-wrapper mt-3">
+                  <pagination-controls
+                    (pageChange)="currentPage = $event"
+                  ></pagination-controls>
+                </div>
+              </div>
+            </div>
+
+            <div class="error-block" *ngIf="errorMessage" class="error">
+              <p>Error : {{ errorMessage }}</p>
+            </div>
+
+            <div
+              class="warning-block"
+              *ngIf="
+                hrUsers.length === 0 &&
+                !errorMessage &&
+                (searchTerm || empIdFilter || nameFilter)
+              "
+            >
+              <p>No employees found matching the current filters.</p>
+            </div>
+
+            <div
+              class="warning-block"
+              *ngIf="
+                webUsers.length === 0 &&
+                !errorMessage &&
+                !searchTerm &&
+                !empIdFilter &&
+                !nameFilter
+              "
+            >
+              <p>No users found.</p>
+            </div>
+          </div>
+        </div> -->
+        <!-- Employee Popup - Replace the existing popup section -->
+        <div class="popup-overlay" *ngIf="showEmployeePopup">
+          <div class="popup-content">
+            <div class="d-flex align-items-center justify-content-between popupHeader">
+              <div>
+                <h3 class="headlevel-three mb-0">Total Employees Details</h3>
+              </div>
+              <button type="button" class="closeicon" (click)="closeEmployeePopup()">
+                x
+              </button>
+            </div>
+
+            <div class="filters-section p-3 border-bottom">
+              <div class="d-flex gap-2 flex-wrap align-items-center">
+                <div class="d-flex gap-2 align-items-center">
+                  <div class="employee-selection-container" style="width: 250px;">
+                    <div class="custom-select-trigger" (click)="toggleEmployeeDropdown()">
+                      <span class="trigger-text">
+                        {{ selectedEmployees.length > 0 ? selectedEmployees.length + ' employee(s) selected' : 'Search
+                        by Name...' }}
+                      </span>
+                      <span class="dropdown-arrow" [class.up]="isEmployeeDropdownOpen"></span>
+                    </div>
+
+                    <div class="dropdown-content" *ngIf="isEmployeeDropdownOpen">
+                      <input type="text" class="employee-search-input" placeholder="Search for an employee..."
+                        [(ngModel)]="employeeSearchText" (ngModelChange)="filterEmployeesForDropdown()"
+                        [ngModelOptions]="{standalone: true}" (click)="$event.stopPropagation()" />
+                      <div class="employee-checkbox-list">
+                        <div *ngFor="let emp of filteredEmployeesForDropdown" class="employee-checkbox-item">
+                          <input type="checkbox" [id]="'emp_' + emp.web_user_id" [checked]="isEmployeeSelected(emp)"
+                            (change)="onEmployeeSelectionChange(emp, $event)" />
+                          <label [for]="'emp_' + emp.web_user_id" class="employee-label">
+                            {{ emp.emp_name }}
+                          </label>
+                        </div>
+                        <div *ngIf="filteredEmployeesForDropdown.length === 0" class="no-results">
+                          No employees found.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ms-auto d-flex gap-2">
+                  <button type="button" class="btn btn-secondary" (click)="clearFilters()"
+                    [disabled]="!empIdFilter && selectedEmployees.length === 0">
+                    Clear Filters
+                  </button>
+
+                  <div class="dropdown">
+                    <button class="gradientBtn dropdown-toggle" type="button" id="downloadDropdown"
+                      data-bs-toggle="dropdown" aria-expanded="false" [disabled]="filteredWebUsers.length === 0">
+                      Download
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="downloadDropdown">
+                      <li>
+                        <a class="dropdown-item" href="#" (click)="downloadAsExcel($event)">
+                          <i class="bi bi-file-earmark-excel me-2"></i>
+                          Download as Excel
+                        </a>
+                      </li>
+                      <li>
+                        <a class="dropdown-item" href="#" (click)="downloadAsPDF($event)">
+                          <i class="bi bi-file-earmark-pdf me-2"></i>
+                          Download as PDF
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- <div class="search-container p-3">
+              <div class="d-flex gap-2">
+                <div class="input-group">
+                  <span class="input-group-text">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                      class="bi bi-search" viewBox="0 0 16 16">
+                      <path
+                        d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z" />
+                    </svg>
+                  </span>
+                  <input type="text" class="form-control" placeholder="Search by name, employee ID, email, or role..."
+                    [(ngModel)]="searchTerm" (input)="onSearchChange()" />
+                </div>
+                <button class="btn btn-outline-secondary btn-standard" type="button" (click)="clearFilters()">
+                  Clear Filter
+                </button>
+              </div>
+            </div> -->
+
+            <div class="search-results-info mt-2" *ngIf="searchTerm || empIdFilter || nameFilter">
+              <small class="text-muted">
+                Showing {{ hrUsers.length }} of {{ webUsers.length }} employees
+              </small>
+            </div>
+
+            <div class="popup-body" *ngIf="hrUsers.length > 0">
+              <div class="table-container">
+                <div class="table-responsive table-scroll">
+                  <div class="common-table">
+                    <table class="table table-bordered table-striped">
+                      <thead>
+                        <tr>
+                          <th>S.No</th>
+                          <th>Employee Id</th>
+                          <th>Name</th>
+                          <th>Email</th>
+                          <th>Role</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr
+                          *ngFor="let user of hrUsers | paginate: { itemsPerPage: itemsPerPage, currentPage: currentPage }; let i = index">
+                          <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}.</td>
+                          <td>{{ user.emp_id }}</td>
+                          <td>{{ user.emp_name }}</td>
+                          <td>{{ user.email }}</td>
+                          <td class="font-cap">{{ user.role }}</td>
+                          <td>
+                            <span class="status-badge" [ngClass]="user.is_active ? 'primary' : 'danger'">
+                              {{ user.is_active ? 'Active' : 'Deactive' }}
+                            </span>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="pagination-wrapper mt-3">
+                  <pagination-controls (pageChange)="currentPage = $event"></pagination-controls>
+                </div>
+              </div>
+            </div>
+
+            <div class="error-block" *ngIf="errorMessage">
+              <p>Error: {{ errorMessage }}</p>
+            </div>
+
+            <div class="warning-block"
+              *ngIf="hrUsers.length === 0 && !errorMessage && (searchTerm || empIdFilter || nameFilter)">
+              <p>No employees found matching the current filters.</p>
+            </div>
+
+            <div class="warning-block"
+              *ngIf="webUsers.length === 0 && !errorMessage && !searchTerm && !empIdFilter && !nameFilter">
+              <p>No users found.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card stats-card">
+          <div class="stats-number">{{ stats.totalLeaveRequests }}</div>
+          <div class="stats-label">Total Leave Request</div>
+          <div class="cover d-flex justify-content-between">
+            <div class="cover-block d-flex align-items-center">
+              <!-- <div class="status-indicator status-green"></div>
+              <span class="small">{{ stats.totalLeaveRequestsPercentage }} This week</span> -->
+            </div>
+            <div class="request-block" (click)="openLeavePopup()">
+              <span class="small gradientBtn">View Request</span>
+            </div>
+          </div>
+          <div class="stats-icon text-primary">
+            <svg class="icon-col-prim icon-22" xmlns="http://www.w3.org/2000/svg" id="Layer_3" data-name="Layer 3"
+              width="28" height="28" viewBox="0 0 28 28">
+              <path
+                d="m14,28C6.3,28,0,21.7,0,14S6.3,0,14,0s14,6.3,14,14-6.3,14-14,14Zm0-26.1C7.3,1.9,1.9,7.3,1.9,14s5.4,12.1,12.1,12.1,12.1-5.4,12.1-12.1S20.7,1.9,14,1.9Z" />
+              <rect x="12.4" y="5.9" width="1.9" height="8.7" />
+              <rect x="12.5" y="10.3" width="6.2" height="1.9" transform="translate(-3.2 15.5) rotate(-48.5)" />
+            </svg>
+          </div>
+        </div>
+        <div class="popup-overlay" *ngIf="showLeavePopup">
+          <div class="popup-content">
+            <div class="d-flex align-items-center justify-content-between popupHeader">
+              <div>
+                <h3 class="headlevel-three mb-0">Leave Request Details</h3>
+              </div>
+              <button type="button" class="closeicon" (click)="closeLeavePopup()">
+                x
+              </button>
+            </div>
+
+            <div class="tabs text-center my-3">
+              <button class="btn me-3" [style.backgroundColor]="
+                  selectedCategory === 'approved' ? '#28a745' : '#f0f0f0'
+                " [style.color]="
+                  selectedCategory === 'approved' ? '#fff' : '#000'
+                " (click)="selectLeaveCategory('approved')">
+                Approved
+              </button>
+
+              <button class="btn me-3" [style.backgroundColor]="
+                  selectedCategory === 'rejected' ? '#dc3545' : '#f0f0f0'
+                " [style.color]="
+                  selectedCategory === 'rejected' ? '#fff' : '#000'
+                " (click)="selectLeaveCategory('rejected')">
+                Rejected
+              </button>
+
+              <button class="btn" [style.backgroundColor]="
+                  selectedCategory === 'pending' ? '#ffc107' : '#f0f0f0'
+                " [style.color]="selectedCategory === 'pending' ? '#000' : '#000'"
+                (click)="selectLeaveCategory('pending')">
+                Pending
+              </button>
+            </div>
+
+            <div class="popup-body">
+              <div *ngIf="selectedCategory === 'approved'">
+                <h5 class="mb-2">Approved Leaves</h5>
+
+                <div class="d-flex justify-content-between align-items-end mb-2">
+                  <div class="d-flex gap-2">
+                    <div class="employee-selection-container" style="width: 250px;">
+                      <div class="custom-select-trigger" (click)="toggleLeaveEmployeeDropdown()">
+                        <span class="trigger-text">
+                          {{ selectedLeaveEmployees.length > 0 ? selectedLeaveEmployees.length + ' employee(s) selected'
+                          : 'Filter by Name...' }}
+                        </span>
+                        <span class="dropdown-arrow" [class.up]="isLeaveDropdownOpen"></span>
+                      </div>
+
+                      <div class="dropdown-content" *ngIf="isLeaveDropdownOpen">
+                        <input type="text" class="employee-search-input" placeholder="Search for an employee..."
+                          [(ngModel)]="leaveEmployeeSearchText" (ngModelChange)="filterLeaveEmployeesForDropdown()"
+                          [ngModelOptions]="{standalone: true}" (click)="$event.stopPropagation()" />
+                        <div class="employee-checkbox-list">
+                          <div *ngFor="let emp of filteredLeaveEmployeesForDropdown" class="employee-checkbox-item">
+                            <input type="checkbox" [id]="'leave_emp_' + emp.name"
+                              [checked]="isLeaveEmployeeSelected(emp)"
+                              (change)="onLeaveEmployeeSelectionChange(emp, $event)" />
+                            <label [for]="'leave_emp_' + emp.name" class="employee-label">
+                              {{ emp.name }}
+                            </label>
+                          </div>
+                          <div *ngIf="filteredLeaveEmployeesForDropdown.length === 0" class="no-results">
+                            No employees found.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-outline-secondary btn-standard" (click)="clearLeaveFilter()">
+                      Clear Filter
+                    </button>
+                    <div class="dropdown">
+                      <button class="gradientBtn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                        [disabled]="filteredApprovedHR.length === 0">
+                        Download
+                      </button>
+                      <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                          <a class="dropdown-item" (click)="download('approved', 'excel')">Excel</a>
+                        </li>
+                        <li>
+                          <a class="dropdown-item" (click)="download('approved', 'pdf')">PDF</a>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <ng-container *ngIf="filteredApprovedHR.length > 0; else noData">
+                  <div class="table-container">
+                    <div class="table-responsive table-scroll">
+                      <div class="common-table">
+                        <table class="table table-bordered table-striped">
+                          <thead>
+                            <tr>
+                              <th>S.No</th>
+                              <th>Name</th>
+                              <th>Type</th>
+                              <th>From</th>
+                              <th>To</th>
+                              <th>Reason</th>
+                              <th>Status</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr *ngFor="let report of filteredApprovedHR | paginate
+                            : { itemsPerPage: itemsPerPage, currentPage: currentPage };let i = index">
+                              <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+                              <td>{{ report.name }}</td>
+                              <td>{{ report.type }}</td>
+                              <td>{{ report.from | date : "yyyy-MM-dd" }}</td>
+                              <td>{{ report.to | date : "yyyy-MM-dd" }}</td>
+                              <td>{{ report.reason }}</td>
+                              <td><span class="status-approved">Approved</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                    <div class="pagination-wrapper mt-3">
+                      <pagination-controls (pageChange)="currentPage = $event"></pagination-controls>
+                    </div>
+                  </div>
+
+                </ng-container>
+              </div>
+
+              <div *ngIf="selectedCategory === 'rejected'">
+                <h5 class="mb-2">Rejected Leaves</h5>
+
+                <div class="d-flex justify-content-between align-items-end mb-2">
+                  <div class="d-flex gap-2">
+                    <div class="employee-selection-container" style="width: 250px;">
+                      <div class="custom-select-trigger" (click)="toggleLeaveEmployeeDropdown()">
+                        <span class="trigger-text">
+                          {{ selectedLeaveEmployees.length > 0 ? selectedLeaveEmployees.length + ' employee(s) selected'
+                          : 'Filter by Name...' }}
+                        </span>
+                        <span class="dropdown-arrow" [class.up]="isLeaveDropdownOpen"></span>
+                      </div>
+
+                      <div class="dropdown-content" *ngIf="isLeaveDropdownOpen">
+                        <input type="text" class="employee-search-input" placeholder="Search for an employee..."
+                          [(ngModel)]="leaveEmployeeSearchText" (ngModelChange)="filterLeaveEmployeesForDropdown()"
+                          [ngModelOptions]="{standalone: true}" (click)="$event.stopPropagation()" />
+                        <div class="employee-checkbox-list">
+                          <div *ngFor="let emp of filteredLeaveEmployeesForDropdown" class="employee-checkbox-item">
+                            <input type="checkbox" [id]="'leave_emp_' + emp.name"
+                              [checked]="isLeaveEmployeeSelected(emp)"
+                              (change)="onLeaveEmployeeSelectionChange(emp, $event)" />
+                            <label [for]="'leave_emp_' + emp.name" class="employee-label">
+                              {{ emp.name }}
+                            </label>
+                          </div>
+                          <div *ngIf="filteredLeaveEmployeesForDropdown.length === 0" class="no-results">
+                            No employees found.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-outline-secondary btn-standard" (click)="clearLeaveFilter()">
+                      Clear Filter
+                    </button>
+                    <div class="dropdown">
+                      <button class="gradientBtn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                        [disabled]="filteredRejectedHR.length === 0">
+                        Download
+                      </button>
+                      <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="downloadDropdown">
+                        <li>
+                          <a class="dropdown-item" (click)="download('rejected', 'excel')">
+                            <i class="fas fa-file-excel me-2"></i>Download as Excel
+                          </a>
+                        </li>
+                        <li>
+                          <a class="dropdown-item" (click)="download('rejected', 'pdf')">
+                            <i class="fas fa-file-pdf me-2"></i>Download as PDF
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <ng-container *ngIf="filteredRejectedHR.length > 0; else noData">
+                  <div class="table-container">
+                    <div class="table-responsive table-scroll">
+                      <div class="common-table">
+                        <table class="table table-bordered table-striped">
+                          <thead>
+                            <tr>
+                              <th>S.No</th>
+                              <th>Name</th>
+                              <th>Type</th>
+                              <th>From</th>
+                              <th>To</th>
+                              <th>Reason</th>
+                              <th>Status</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr *ngFor="let report of filteredRejectedHR | paginate
+                            : { itemsPerPage: itemsPerPage, currentPage: currentPage };let i = index">
+                              <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+                              <td>{{ report.name }}</td>
+                              <td>{{ report.type }}</td>
+                              <td>{{ report.from | date : "yyyy-MM-dd" }}</td>
+                              <td>{{ report.to | date : "yyyy-MM-dd" }}</td>
+                              <td>{{ report.reason }}</td>
+                              <td><span class="status-rejected">Rejected</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                    <div class="pagination-wrapper mt-3">
+                      <pagination-controls (pageChange)="currentPage = $event"></pagination-controls>
+                    </div>
+                  </div>
+
+                </ng-container>
+              </div>
+
+              <div *ngIf="selectedCategory === 'pending'">
+                <h5 class="mb-2">Pending Leaves</h5>
+
+                <div class="d-flex justify-content-between align-items-end mb-2">
+                  <div class="d-flex gap-2">
+                    <div class="employee-selection-container" style="width: 250px;">
+                      <div class="custom-select-trigger" (click)="toggleLeaveEmployeeDropdown()">
+                        <span class="trigger-text">
+                          {{ selectedLeaveEmployees.length > 0 ? selectedLeaveEmployees.length + ' employee(s) selected'
+                          : 'Filter by Name...' }}
+                        </span>
+                        <span class="dropdown-arrow" [class.up]="isLeaveDropdownOpen"></span>
+                      </div>
+
+                      <div class="dropdown-content" *ngIf="isLeaveDropdownOpen">
+                        <input type="text" class="employee-search-input" placeholder="Search for an employee..."
+                          [(ngModel)]="leaveEmployeeSearchText" (ngModelChange)="filterLeaveEmployeesForDropdown()"
+                          [ngModelOptions]="{standalone: true}" (click)="$event.stopPropagation()" />
+                        <div class="employee-checkbox-list">
+                          <div *ngFor="let emp of filteredLeaveEmployeesForDropdown" class="employee-checkbox-item">
+                            <input type="checkbox" [id]="'leave_emp_' + emp.name"
+                              [checked]="isLeaveEmployeeSelected(emp)"
+                              (change)="onLeaveEmployeeSelectionChange(emp, $event)" />
+                            <label [for]="'leave_emp_' + emp.name" class="employee-label">
+                              {{ emp.name }}
+                            </label>
+                          </div>
+                          <div *ngIf="filteredLeaveEmployeesForDropdown.length === 0" class="no-results">
+                            No employees found.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-outline-secondary btn-standard" (click)="clearLeaveFilter()">
+                      Clear Filter
+                    </button>
+                    <div class="dropdown">
+                      <button class="gradientBtn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                        [disabled]="filteredPendingHR.length === 0">
+                        Download
+                      </button>
+                      <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                          <a class="dropdown-item" (click)="download('pending', 'excel')">Excel</a>
+                        </li>
+                        <li>
+                          <a class="dropdown-item" (click)="download('pending', 'pdf')">PDF</a>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <ng-container *ngIf="filteredPendingHR.length > 0; else noData">
+                  <div class="table-container">
+                    <div class="table-responsive table-scroll">
+                      <div class="common-table">
+                        <table class="table table-bordered table-striped">
+                          <thead>
+                            <tr>
+                              <th>S.No</th>
+                              <th>Name</th>
+                              <th>Type</th>
+                              <th>From</th>
+                              <th>To</th>
+                              <th>Reason</th>
+                              <th>Manager Status</th>
+                              <th>Leave Determination</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr *ngFor="let report of filteredPendingHR | paginate
+                          : { itemsPerPage: itemsPerPage, currentPage: currentPage };let i = index">
+                              <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+                              <td>{{ report.name }}</td>
+                              <td>{{ report.type }}</td>
+                              <td>{{ report.from | date : "yyyy-MM-dd" }}</td>
+                              <td>{{ report.to | date : "yyyy-MM-dd" }}</td>
+                              <td>{{ report.reason }}</td>
+                              <td>{{ report.manager_status }}</td>
+                              <td>
+                                <div class="leaveRequest-block">
+                                  <div class="leave-request">
+                                    <button class="cancel-btn small" (click)="updateStatus(report.id, 'Rejected')">
+                                      Reject
+                                    </button>
+                                    <button class="gradientBtn small" (click)="updateStatus(report.id, 'Approved')">
+                                      Approve
+                                    </button>
+                                  </div>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                    <div class="pagination-wrapper mt-3">
+                      <pagination-controls (pageChange)="currentPage = $event"></pagination-controls>
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+          <ng-template #noData>
+            <div class="warning-block text-center py-3">
+              <p>No leave report available for this category.</p>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card stats-card">
+          <div class="stats-number">
+            {{ stats.totalAttendanceDisplay || '0/0' }}
+          </div>
+          <div class="stats-label">Total Attendance Report</div>
+          <div class="cover d-flex justify-content-between">
+            <div class="cover-block d-flex align-items-center">
+              <!-- <div class="status-indicator status-green"></div>
+              <span class="small">{{ stats.permissionChangePercentage }} this week</span> -->
+            </div>
+            <div class="request-block" (click)="openAttendanceModal()">
+              <span class="small gradientBtn">View Report</span>
+            </div>
+          </div>
+          <div class="stats-icon text-primary">
+            <svg class="icon-col-prim icon-22" xmlns="http://www.w3.org/2000/svg" id="Layer_2" data-name="Layer 2"
+              width="28" height="28" viewBox="0 0 28 28">
+              <path d="m28,28H0V0h28v28Zm-26.6-1.4h25.1V1.4H1.4v25.2Z" />
+              <rect x=".6" y="6.3" width="26.9" height="1.4" />
+              <rect x="9.7" y="2.3" width="1.4" height="3.1" />
+              <rect x="5.5" y="2.3" width="1.4" height="3.1" />
+              <rect x="2.7" y=".7" width="1.4" height="6.3" />
+            </svg>
+          </div>
+        </div>
+        <div class="popup-overlay" *ngIf="showAttendanceModal">
+          <div class="popup-content" style="max-width: 95%; width: 1400px">
+            <div class="d-flex align-items-center justify-content-between popupHeader">
+              <div>
+                <h5 class="headlevel-three mb-0">All Employee Attendance</h5>
+              </div>
+              <button type="button" class="closeicon" (click)="closeAttendanceModal()">
+                x
+              </button>
+            </div>
+
+            <div class="popup-body">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <div class="d-flex gap-2 flex-wrap align-items-center">
+                  <div class="employee-selection-container" style="width: 220px;">
+                    <div class="custom-select-trigger" (click)="toggleAttendanceEmployeeDropdown()">
+                      <span class="trigger-text">
+                        {{ selectedAttendanceEmployees.length > 0 ? selectedAttendanceEmployees.length + ' employee(s)
+                        selected' : 'Select by Name...' }}
+                      </span>
+                      <span class="dropdown-arrow" [class.up]="isAttendanceDropdownOpen"></span>
+                    </div>
+
+                    <div class="dropdown-content" *ngIf="isAttendanceDropdownOpen">
+                      <input type="text" class="employee-search-input" placeholder="Search for an employee..."
+                        [(ngModel)]="attendanceEmployeeSearchText"
+                        (ngModelChange)="filterAttendanceEmployeesForDropdown()" [ngModelOptions]="{standalone: true}"
+                        (click)="$event.stopPropagation()" />
+                      <div class="employee-checkbox-list">
+                        <div *ngFor="let emp of filteredAttendanceEmployeesForDropdown" class="employee-checkbox-item">
+                          <input type="checkbox" [id]="'att_emp_' + emp.web_user_id"
+                            [checked]="isAttendanceEmployeeSelected(emp)"
+                            (change)="onAttendanceEmployeeSelectionChange(emp, $event)" />
+                          <label [for]="'att_emp_' + emp.web_user_id" class="employee-label">
+                            {{ emp.emp_name }}
+                          </label>
+                        </div>
+                        <div *ngIf="filteredAttendanceEmployeesForDropdown.length === 0" class="no-results">
+                          No employees found.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <input type="date" class="form-select w-auto" style="width: 150px;" [(ngModel)]="filterStartDate"
+                    (change)="applyAttendanceFilter()">
+
+                  <input type="date" class="form-select w-auto" style="width: 150px;" [(ngModel)]="filterEndDate"
+                    (change)="applyAttendanceFilter()">
+                  <select class="form-select w-auto" [(ngModel)]="filterMonth" (change)="applyAttendanceFilter()">
+                    <option value="">All Months</option>
+                    <option *ngFor="let m of months" [value]="m.value">
+                      {{ m.name }}
+                    </option>
+                  </select>
+                  <select class="form-select w-auto" [(ngModel)]="filterYear" (change)="applyAttendanceFilter()">
+                    <option value="">All Years</option>
+                    <option *ngFor="let y of years" [value]="y">{{ y }}</option>
+                  </select>
+                </div>
+
+                <div class="ms-auto d-flex gap-2">
+                  <button class="btn btn-secondary" (click)="clearAttendanceFilters()">
+                    Clear Filters
+                  </button>
+                  <div class="dropdown">
+                    <button class="gradientBtn dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                      Download
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                      <li>
+                        <a class="dropdown-item" (click)="downloadAttendanceAsExcel()" style="cursor:pointer;">Download Excel</a>
+                      </li>
+                      <li>
+                        <a class="dropdown-item" (click)="downloadAttendanceAsPDF()" style="cursor:pointer;">Download PDF</a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="table-container">
+                <div class="table-responsive table-scroll">
+                  <div class="common-table">
+                    <table class="table table-bordered table-striped">
+                      <thead>
+                        <tr>
+                          <th>S.No</th>
+                          <th>Date</th>
+                          <th>Name</th>
+                          <th>Emp ID</th>
+                          <th>Checkin</th>
+                          <th>Checkout</th>
+                          <th>Worked Hours</th>
+                          <th>Break Time</th>
+                          <th>Location</th>
+                          <th>Site/Office</th>
+                          <th>Distance</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <!-- <tbody>
+
+                            <tr
+                              *ngFor="let att of hrAttendance | paginate
+                              : { itemsPerPage: itemsPerPage, currentPage: currentPage };let i = index"
+                            >
+                              <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+                              <td>{{ att.date }}</td>
+                              <td>{{ att.name }}</td>
+                              <td>{{ att.emp_id }}</td>
+                              <td>{{ att.checkin }}</td>
+                              <td>{{ att.checkout }}</td>
+                              <td>{{ att.worked_hours }}</td>
+                              <td>
+                                <span
+                                  [ngClass]="{
+                        'status-present': att.status === 'Present',
+                        'status-leave': att.status === 'Leave',
+                        'status-absent': att.status === 'Absent',
+                        'status-weekend': att.status === 'Weekend',
+                        'status-late': att.status === 'Late',
+                        'status-timeout': att.status === 'Timeout',
+                        'status-holiday': att.status === 'Holiday',
+                        'status-punctual': att.status === 'Punctual',
+                      }"
+                                  >{{ att.status }}</span
+                                >
+                              </td>
+                            </tr>
+                            <tr *ngIf="hrAttendance.length === 0">
+                              <td colspan="8" class="text-center">No data found</td>
+                            </tr>
+                        </tbody> -->
+                      <tbody>
+                        <tr *ngFor="let att of filteredAttendanceData | paginate
+      : { itemsPerPage: itemsPerPage, currentPage: currentPage };let i = index">
+                          <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+                          <td>{{ att.date | date:'dd-MM-yyyy' }}</td>
+                          <td>{{ att.name }}</td>
+                          <td>{{ att.emp_id }}</td>
+                          <td>{{ att.checkin }}</td>
+                          <td>{{ att.checkout }}</td>
+                          <td>{{ att.worked_hours }}</td>
+                          <td>{{ att.break_time || '-' }}</td>
+                          <td><span class="geo-text" [ngClass]="{
+          'status-remote': att.geo_status === 'remote',
+        'status-onsite': att.geo_status === 'onsite'}">{{ att.geo_status || '-'
+                              }}</span></td>
+                          <td>{{ att.geo_office || '-' }}</td>
+                          <td>{{ att.geo_distance ? att.geo_distance + ' m' : '-' }}</td>
+                          <td>
+                            <span [ngClass]="{
+          'status-present': att.status === 'Present',
+          'status-leave': att.status === 'Leave',
+          'status-absent': att.status === 'Absent',
+          'status-weekend': att.status === 'Weekend',
+          'status-late': att.status === 'Late',
+          'status-timeout': att.status === 'Timeout',
+          'status-holiday': att.status === 'Holiday',
+          'status-punctual': att.status === 'Punctual'
+        }">{{ att.status }}</span>
+                          </td>
+                        </tr>
+                        <tr *ngIf="filteredAttendanceData.length === 0">
+                          <td colspan="8" class="text-center">No data found</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="pagination-wrapper mt-3">
+
+                  <pagination-controls (pageChange)="currentPage = $event"></pagination-controls>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="col-md-4">
+        <div class="card stats-card">
+          <div class="stats-number">{{ stats.totalPermissions }}</div>
+          <div class="stats-label">Permissions</div>
+          <div class="cover d-flex justify-content-between">
+            <div class="cover-block d-flex align-items-center">
+              <!-- <div class="status-indicator status-green"></div>
+              <span class="small"> this week</span> -->
+            </div>
+            <div class="request-block" (click)="openPermissionPopup()">
+              <span class="small gradientBtn">View Permissions</span>
+            </div>
+          </div>
+          <div class="stats-icon text-primary">
+            <svg class="icon-col-prim icon-22" xmlns="http://www.w3.org/2000/svg" id="Layer_2" data-name="Layer 2"
+              width="28" height="28" viewBox="0 0 28 28">
+              <path d="m28,28H0V0h28v28Zm-26.6-1.4h25.1V1.4H1.4v25.2Z" />
+              <rect x=".6" y="6.3" width="26.9" height="1.4" />
+              <rect x="9.7" y="2.3" width="1.4" height="3.1" />
+              <rect x="5.5" y="2.3" width="1.4" height="3.1" />
+              <rect x="2.7" y=".7" width="1.4" height="6.3" />
+            </svg>
+          </div>
+        </div>
+        <div class="popup-overlay" *ngIf="showPermissionPopup">
+          <div class="popup-content" style="max-width: 95%; width: 1400px">
+            <div class="d-flex align-items-center justify-content-between popupHeader">
+              <div>
+                <h5 class="headlevel-three mb-0">
+                  Permissions
+                </h5>
+              </div>
+              <button type="button" class="closeicon" (click)="closePermissionPopup()">
+                x
+              </button>
+            </div>
+
+            <div class="popup-body">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <div class="d-flex gap-2 align-items-center">
+                  <div class="employee-selection-container" style="width: 250px;">
+                    <div class="custom-select-trigger" (click)="togglePermissionDropdown()">
+                      <span class="trigger-text">
+                        {{ selectedPermissionEmployees.length > 0 ? selectedPermissionEmployees.length + ' employee(s)
+                        selected' : 'Search by Name...' }}
+                      </span>
+                      <span class="dropdown-arrow" [class.up]="isPermissionDropdownOpen"></span>
+                    </div>
+
+                    <div class="dropdown-content" *ngIf="isPermissionDropdownOpen">
+                      <input type="text" class="employee-search-input" placeholder="Search for an employee..."
+                        [(ngModel)]="permissionEmployeeSearchText"
+                        (ngModelChange)="filterPermissionEmployeesForDropdown()" [ngModelOptions]="{standalone: true}"
+                        (click)="$event.stopPropagation()" />
+                      <div class="employee-checkbox-list">
+                        <div *ngFor="let emp of filteredPermissionEmployeesForDropdown" class="employee-checkbox-item">
+                          <input type="checkbox" [id]="'perm_emp_' + emp.name"
+                            [checked]="isPermissionEmployeeSelected(emp)"
+                            (change)="onPermissionEmployeeSelectionChange(emp, $event)" />
+                          <label [for]="'perm_emp_' + emp.name" class="employee-label">
+                            {{ emp.name }}
+                          </label>
+                        </div>
+                        <div *ngIf="filteredPermissionEmployeesForDropdown.length === 0" class="no-results">
+                          No employees found.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="ms-auto d-flex gap-2">
+                  <button class="btn btn-secondary" (click)="clearPermissionFilters()">
+                    Clear Filters
+                  </button>
+                  <div class="dropdown">
+                    <button class="gradientBtn dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                      Download
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                      <li>
+                        <a class="dropdown-item" (click)="downloadPermissionAsExcel()">Download Excel</a>
+                      </li>
+                      <li>
+                        <a class="dropdown-item" (click)="downloadPermissionAsPDF()">Download PDF</a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="table-container">
+                <div class="table-responsive table-scroll" style="max-height: 500px; overflow-y: auto">
+                  <div class="common-table">
+                    <table class="table table-bordered table-striped">
+                      <thead style="position: sticky; top: 0; z-index: 10">
+                        <tr>
+                          <th>S.No</th>
+                          <th>Date</th>
+                          <th>Emp ID</th>
+                          <th>Name</th>
+                          <th>Designation</th>
+                          <th>Type</th>
+                          <th>From</th>
+                          <th>To</th>
+                          <th>Reason</th>
+                          <th>Day</th>
+                          <th>Regulation</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let takePermission of filteredPermission | paginate
+                            : {
+                                itemsPerPage: itemsPerPage,
+                                currentPage: currentPage
+                              }; let i = index">
+                          <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+                          <td>{{takePermission.date | date:'dd/MM/yyyy' }}</td>
+                          <td>{{takePermission.emp_id}}</td>
+                          <td>{{takePermission.emp_name}}</td>
+                          <td>{{takePermission.department}}</td>
+                          <td>{{takePermission.type}}</td>
+                          <td>{{takePermission.from | date:'dd/MM/yyyy'}}</td>
+                          <td>{{takePermission.to | date:'dd/MM/yyyy'}}</td>
+                          <td class="pre-wrap-100">{{takePermission.reason}}</td>
+                          <td>{{takePermission.days}}</td>
+                          <td>{{takePermission.regulation_date | date:'dd/MM/yyyy'}}</td>
+                          <td><span [ngClass]="{
+                  'status-pending': takePermission.status === 'Pending',
+                  'status-approve': takePermission.status === 'Approved',
+                  'status-rejected': takePermission.status === 'Rejected',
+                }">{{takePermission.status}}</span></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="pagination-wrapper mt-3">
+                  <pagination-controls (pageChange)="currentPage = $event"></pagination-controls>
+                </div>
+              </div>
+              <div *ngIf="permission && permission.length > 0 && filteredPermission.length === 0">
+                <div class="warning-block">
+                  <p>No results found for your search.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card stats-card">
+          <div class="stats-number">{{ stats.totalLateArrival }}</div>
+          <div class="stats-label">Late Arrival</div>
+          <div class="cover d-flex justify-content-between">
+            <div class="cover-block d-flex align-items-center">
+              <!-- <div class="status-indicator status-green"></div>
+              <span class="small">{{ stats.permissionChangePercentage }} this week</span> -->
+            </div>
+            <div class="request-block" (click)="openLateArrivalModal()">
+              <span class="small gradientBtn">View Report</span>
+            </div>
+          </div>
+          <div class="stats-icon text-primary">
+            <svg class="icon-col-prim icon-22" xmlns="http://www.w3.org/2000/svg" id="Layer_2" data-name="Layer 2"
+              width="28" height="28" viewBox="0 0 28 28">
+              <path d="m28,28H0V0h28v28Zm-26.6-1.4h25.1V1.4H1.4v25.2Z" />
+              <rect x=".6" y="6.3" width="26.9" height="1.4" />
+              <rect x="9.7" y="2.3" width="1.4" height="3.1" />
+              <rect x="5.5" y="2.3" width="1.4" height="3.1" />
+              <rect x="2.7" y=".7" width="1.4" height="6.3" />
+            </svg>
+          </div>
+        </div>
+        <ng-template #lateArrivalModal let-modal>
+          <div class="modal-header d-flex justify-content-between">
+            <div class="">
+              <h5 class="headlevel-three mb-0">All Employees Late Arrivals</h5>
+            </div>
+            <button type="button" class="closeicon" aria-label="Close" (click)="modal.dismiss('Close')">
+              x
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+              <div class="d-flex gap-2 flex-wrap">
+                <div class="employee-selection-container" style="width: 250px;">
+                  <div class="custom-select-trigger" (click)="toggleLateArrivalDropdown()">
+                    <span class="trigger-text">
+                      {{ selectedLateArrivalEmployees.length > 0 ? selectedLateArrivalEmployees.length + ' selected' :
+                      'Search by Name...' }}
+                    </span>
+                    <span class="dropdown-arrow" [class.up]="isLateArrivalDropdownOpen"></span>
+                  </div>
+
+                  <div class="dropdown-content" *ngIf="isLateArrivalDropdownOpen">
+                    <input type="text" class="employee-search-input" placeholder="Search..."
+                      [(ngModel)]="lateArrivalSearchText" (ngModelChange)="filterLateArrivalEmployeesForDropdown()"
+                      [ngModelOptions]="{standalone: true}" (click)="$event.stopPropagation()" />
+                    <div class="employee-checkbox-list">
+                      <div *ngFor="let emp of filteredLateArrivalEmployeesForDropdown" class="employee-checkbox-item">
+                        <input type="checkbox" [id]="'late_emp_' + emp.name"
+                          [checked]="isLateArrivalEmployeeSelected(emp)"
+                          (change)="onLateArrivalEmployeeSelectionChange(emp, $event)" />
+                        <label [for]="'late_emp_' + emp.name" class="employee-label">
+                          {{ emp.name }}
+                        </label>
+                      </div>
+                      <div *ngIf="filteredLateArrivalEmployeesForDropdown.length === 0" class="no-results">
+                        No results.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <input type="text" class="form-control w-auto" placeholder="Dept..."
+                  [(ngModel)]="lateArrivalDepartmentFilter" (input)="applyLateArrivalFilters()" style="width: 150px;" />
+              </div>
+
+              <div class="ms-auto d-flex gap-2">
+                <button class="btn btn-secondary" (click)="clearAllEmployeesFilters()">
+                  Clear Filters
+                </button>
+                <div class="dropdown">
+                  <button class="gradientBtn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                    [disabled]="filteredHrEmployeesLateData.length === 0">
+                    Download
+                  </button>
+                  <ul class="dropdown-menu dropdown-menu-end">
+                    <li>
+                      <a class="dropdown-item" (click)="downloadAllEmployeesLateCSV()"
+                        [class.disabled]="filteredHrEmployeesLateData.length === 0">
+                        Download as Excel
+                      </a>
+                    </li>
+                    <li>
+                      <a class="dropdown-item" (click)="downloadAllEmployeesLatePDF()"
+                        [class.disabled]="filteredHrEmployeesLateData.length === 0">
+                        Download as PDF
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-container">
+              <div class="table-responsive table-scroll" *ngIf="filteredHrEmployeesLateData.length > 0">
+                <div class="common-table">
+                  <table class="table table-bordered table-striped">
+                    <thead class="">
+                      <tr>
+                        <th>S.No</th>
+                        <th>Employee</th>
+                        <th>Department</th>
+                        <th>Late Days</th>
+                        <th>Total Late Time</th>
+                        <th>Average Late Time</th>
+                        <th>Late %</th>
+                        <th>Trend</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="
+                        let employee of filteredHrEmployeesLateData
+                          | paginate
+                            : {
+                                itemsPerPage: 5,
+                                currentPage: allEmployeesCurrentPage,
+                                id: 'allEmployeesPagination'
+                              };
+                        let i = index
+                      ">
+                        <td>{{ (allEmployeesCurrentPage - 1) * 5 + i + 1 }}</td>
+                        <td>
+                          <div class="d-flex align-items-center justify-content-center">
+                            <div>
+                              <strong>{{ employee.name }}</strong>
+                            </div>
+                          </div>
+                        </td>
+                        <td>
+                          <span class="">{{ employee.department || "N/A" }}</span>
+                        </td>
+                        <td>
+                          <span class="">{{
+                            getLateArrivalCount(employee)
+                            }}</span>
+                        </td>
+                        <td>
+                          <span class="text-warning fw-bold">{{
+                            formatLateDuration(employee.total_late_minutes)
+                            }}</span>
+                        </td>
+                        <td>
+                          <span class="">{{
+                            formatLateDuration(
+                            +employee.average_late_minutes || 0
+                            )
+                            }}</span>
+                        </td>
+                        <td>
+                          <span class="">
+                            {{
+                            +employee.late_arrival_percentage || 0
+                            | number : "1.1-1"
+                            }}%
+                          </span>
+                        </td>
+                        <td>
+                          <span class="" [ngClass]="{
+                            'bg-cus-success':
+                              (+employee.late_arrival_percentage || 0) <= 8,
+                            'bg-cus-warning':
+                              (+employee.late_arrival_percentage || 0) > 8 &&
+                              (+employee.late_arrival_percentage || 0) <= 15,
+                            'bg-cus-danger':
+                              (+employee.late_arrival_percentage || 0) > 15
+                          }">
+                            {{
+                            getEmployeeLatePercentageTrend(
+                            +employee.late_arrival_percentage || 0
+                            )
+                            }}
+                          </span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="pagination-wrapper mt-3">
+                <pagination-controls id="allEmployeesPagination"
+                  (pageChange)="allEmployeesCurrentPage = $event"></pagination-controls>
+              </div>
+            </div>
+
+
+
+            <div class="mt-2 text-muted small">
+              <p>
+                Showing {{ filteredHrEmployeesLateData.length }} of
+                {{ allEmployeesLateData.length }} employees
+              </p>
+            </div>
+
+            <!-- <div *ngIf="isLoadingAllEmployees" class="text-center py-4">
+              <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+              <p class="mt-2 text-muted">
+                Loading employee late arrival data...
+              </p>
+            </div> -->
+
+            <div *ngIf="allEmployeesError && !isLoadingAllEmployees" class="alert alert-danger" role="alert">
+              <i class="fas fa-exclamation-triangle me-2"></i>
+              {{ allEmployeesError }}
+              <button class="btn btn-sm btn-outline-danger ms-2" (click)="fetchAllEmployeesLateData()">
+                <i class="fas fa-redo me-1"></i>
+                Retry
+              </button>
+            </div>
+
+            <div *ngIf="
+                filteredHrEmployeesLateData.length === 0 &&
+                !isLoadingAllEmployees &&
+                !allEmployeesError
+              " class="text-center py-4">
+              <div class="text-muted">
+                <i class="fas fa-info-circle fa-2x mb-2"></i>
+                <p>No late arrival data available</p>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <!-- <button
+              type="button"
+              class="btn btn-outline-secondary"
+              (click)="modal.dismiss('Close')"
+            >
+              <i class="bi bi-x-circle me-1"></i>Close
+            </button> -->
+            <!-- <button
+              type="button"
+              class="gradientBtn sm"
+              (click)="fetchAllEmployeesLateData()"
+            >
+              <i class="bi bi-arrow-clockwise me-1"></i>Refresh Data
+            </button> -->
+          </div>
+        </ng-template>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card stats-card">
+          <div class="stats-number">{{ stats.totalEmployees }}</div>
+          <div class="stats-label">Total Employee Payroll</div>
+          <div class="cover d-flex justify-content-between">
+            <div class="cover-block d-flex align-items-center">
+              <!-- <div class="status-indicator status-green"></div>
+              <span class="small"> This month</span> -->
+            </div>
+            <div class="request-block" (click)="openPayrollPopup()">
+              <span class="small gradientBtn">View Payroll</span>
+            </div>
+          </div>
+          <div class="stats-icon text-primary">
+            <svg class="icon-col-prim icon-22" xmlns="http://www.w3.org/2000/svg" width="28" height="28"
+              viewBox="0 0 28 28">
+              <path
+                d="M14,0C6.3,0,0,6.3,0,14s6.3,14,14,14s14-6.3,14-14S21.7,0,14,0z M14,26.1C7.3,26.1,1.9,20.7,1.9,14S7.3,1.9,14,1.9S26.1,7.3,26.1,14S20.7,26.1,14,26.1z" />
+              <path
+                d="M19.2,10.8h-3.4V8.6c0-0.5-0.4-0.9-0.9-0.9s-0.9,0.4-0.9,0.9v2.2H10.6c-0.5,0-0.9,0.4-0.9,0.9s0.4,0.9,0.9,0.9h3.4v6.8c0,0.5,0.4,0.9,0.9,0.9s0.9-0.4,0.9-0.9v-6.8h3.4c0.5,0,0.9-0.4,0.9-0.9S19.7,10.8,19.2,10.8z" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="popup-overlay" *ngIf="showPayrollPopup">
+          <div class="popup-content" style="max-width: 95%; width: 1400px">
+            <div class="d-flex align-items-center justify-content-between popupHeader">
+              <div>
+                <h5 class="headlevel-three mb-0">
+                  All Employee Payroll Summary
+                </h5>
+              </div>
+              <button type="button" class="closeicon" (click)="closePayrollPopup()">
+                x
+              </button>
+            </div>
+
+            <div class="popup-body">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <div class="d-flex gap-2 flex-wrap align-items-center">
+                  <div class="employee-selection-container" style="width: 220px;">
+                    <div class="custom-select-trigger" (click)="togglePayrollEmployeeDropdown()">
+                      <span class="trigger-text">
+                        {{ selectedPayrollEmployees.length > 0 ? selectedPayrollEmployees.length + ' employee(s)
+                        selected'
+                        : 'Filter by Name...' }}
+                      </span>
+                      <span class="dropdown-arrow" [class.up]="isPayrollDropdownOpen"></span>
+                    </div>
+
+                    <div class="dropdown-content" *ngIf="isPayrollDropdownOpen">
+                      <input type="text" class="employee-search-input" placeholder="Search for an employee..."
+                        [(ngModel)]="payrollEmployeeSearchText" (ngModelChange)="filterPayrollEmployeesForDropdown()"
+                        [ngModelOptions]="{standalone: true}" (click)="$event.stopPropagation()" />
+                      <div class="employee-checkbox-list">
+                        <div *ngFor="let emp of filteredPayrollEmployeesForDropdown" class="employee-checkbox-item">
+                          <input type="checkbox" [id]="'payroll_emp_' + emp.name"
+                            [checked]="isPayrollEmployeeSelected(emp)"
+                            (change)="onPayrollEmployeeSelectionChange(emp, $event)" />
+                          <label [for]="'payroll_emp_' + emp.name" class="employee-label">
+                            {{ emp.name }}
+                          </label>
+                        </div>
+                        <div *ngIf="filteredPayrollEmployeesForDropdown.length === 0" class="no-results">
+                          No employees found.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <select class="form-select w-auto" [(ngModel)]="payrollMonthFilter" (change)="applyPayrollFilters()">
+                    <option value="">All Months</option>
+                    <option value="01">January</option>
+                    <option value="02">February</option>
+                    <option value="03">March</option>
+                    <option value="04">April</option>
+                    <option value="05">May</option>
+                    <option value="06">June</option>
+                    <option value="07">July</option>
+                    <option value="08">August</option>
+                    <option value="09">September</option>
+                    <option value="10">October</option>
+                    <option value="11">November</option>
+                    <option value="12">December</option>
+                  </select>
+                  <select class="form-select w-auto" [(ngModel)]="payrollYearFilter" (change)="applyPayrollFilters()">
+                    <option value="">All Years</option>
+                    <option *ngFor="let year of years" [value]="year">
+                      {{ year }}
+                    </option>
+                  </select>
+                </div>
+
+                <div class="ms-auto d-flex gap-2">
+                  <button class="btn btn-secondary" (click)="clearPayrollFilters()">
+                    Clear Filters
+                  </button>
+
+                  <div class="dropdown">
+                    <button class="gradientBtn dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                      Download
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                      <li>
+                        <a class="dropdown-item" (click)="downloadPayrollAsExcel()">Download Excel</a>
+                      </li>
+                      <li>
+                        <a class="dropdown-item" (click)="downloadPayrollAsPDF()">Download PDF</a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div *ngIf="payrollError" class="alert alert-danger">
+                {{ payrollError }}
+              </div>
+
+              <div class="table-container">
+                <div class="table-responsive table-scroll" *ngIf="!isLoadingPayroll && !payrollError"
+                  style="max-height: 500px; overflow-y: auto">
+                  <div class="common-table">
+                    <table class="table table-bordered table-striped">
+                      <thead style="position: sticky; top: 0; z-index: 10">
+                        <tr>
+                          <th>S.No</th>
+                          <th>Emp ID</th>
+                          <th>Name</th>
+                          <th>Designation</th>
+                          <th>Date of Joining</th>
+                          <th>Total CTC</th>
+                          <th>Latest Payslip Date</th>
+                          <th>Gross</th>
+                          <th *ngFor="let earnHead of allEarningComponents">
+                            {{ earnHead }}
+                          </th>
+                          <th *ngFor="let deductHead of allDeductionComponents">
+                            {{ deductHead }}
+                          </th>
+                          <th>Net Pay</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let earning of selectedPayroll?.earnings">
+                          <td>{{ earning.salary_component }}</td>
+                          <td class="text-end">
+                            {{ formatCurrency(earning.amount) }}
+                          </td>
+                        </tr>
+
+
+                        <!-- <tr
+                        *ngFor="
+                          let payroll of paginatedPayrollData;
+                          let i = index
+                        "
+                      >
+                        <td>{{ getPayrollSerialNumber(i) }}</td> -->
+
+                        <tr *ngFor="
+                          let payroll of filteredPayrollData
+                            | paginate: { itemsPerPage: itemsPerPage, currentPage: payrollCurrentPage };
+                          let i = index
+                        ">
+                          <td>{{ (payrollCurrentPage - 1) * itemsPerPage + i + 1 }}</td>
+                          <td>{{ payroll.emp_id || "N/A" }}</td>
+                          <td>{{ payroll.name || "N/A" }}</td>
+                          <td>{{ payroll.designation || "N/A" }}</td>
+                          <td>{{ formatDate(payroll.date_of_joining) }}</td>
+                          <td class="text-end">
+                            {{ formatCurrency(payroll.total_ctc) }}
+                          </td>
+                          <td>{{ formatDate(payroll.latest_payslip_date) }}</td>
+                          <td class="text-end">
+                            {{ formatCurrency(payroll.monthly_salary) }}
+                          </td>
+                          <td *ngFor="let earnHead of allEarningComponents" class="text-end">
+                            {{
+                            payroll.earningsMap[earnHead] !== undefined
+                            ? formatCurrency(payroll.earningsMap[earnHead])
+                            : "-"
+                            }}
+                          </td>
+
+                          <td *ngFor="let deductHead of allDeductionComponents" class="text-end">
+                            {{
+                            payroll.deductionsMap[deductHead] !== undefined
+                            ? formatCurrency(
+                            payroll.deductionsMap[deductHead]
+                            )
+                            : "-"
+                            }}
+                          </td>
+                          <td>
+                            {{ formatCurrency(payroll.monthly_salary) }}
+                          </td>
+                        </tr>
+                        <tr *ngIf="filteredPayrollData.length === 0">
+                          <td colspan="13" class="text-center py-4">
+                            <div class="text-muted">
+                              <i class="fas fa-search mb-2 fs-1"></i>
+                              <p class="mb-0">No payroll data found</p>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="pagination-wrapper mt-3" *ngIf="filteredPayrollData.length > 0">
+                  <pagination-controls (pageChange)="payrollCurrentPage = $event" previousLabel="Previous"
+                    nextLabel="Next"></pagination-controls>
+                </div>
+
+              </div>
+
+
+
+
+              <!-- <nav
+                *ngIf="filteredPayrollData.length > 0"
+                aria-label="Payroll pagination"
+                class="mt-3"
+              >
+                <ul class="pagination justify-content-center">
+                  <li
+                    class="page-item"
+                    [class.disabled]="payrollCurrentPage === 1"
+                  >
+                    <a
+                      class="page-link"
+                      href="javascript:void(0)"
+                      (click)="
+                        payrollCurrentPage > 1 &&
+                          changePayrollPage(payrollCurrentPage - 1)
+                      "
+                    >
+                      Previous
+                    </a>
+                  </li>
+                  <li
+                    class="page-item"
+                    *ngFor="let page of getPayrollPageNumbers()"
+                    [class.active]="page === payrollCurrentPage"
+                  >
+                    <a
+                      class="page-link"
+                      href="javascript:void(0)"
+                      (click)="changePayrollPage(page)"
+                      >{{ page }}</a
+                    >
+                  </li>
+                  <li
+                    class="page-item"
+                    [class.disabled]="
+                      payrollCurrentPage === getTotalPayrollPages()
+                    "
+                  >
+                    <a
+                      class="page-link"
+                      href="javascript:void(0)"
+                      (click)="
+                        payrollCurrentPage < getTotalPayrollPages() &&
+                          changePayrollPage(payrollCurrentPage + 1)
+                      "
+                    >
+                      Next
+                    </a>
+                  </li>
+                </ul>
+              </nav> -->
+
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="col-md-4">
+        <div class="card stats-card">
+          <div class="stats-number">{{ regulationStats?.pendingCount || 0 }}</div>
+          <div class="stats-label">Regulation Approval</div>
+          <div class="cover d-flex justify-content-between">
+            <div class="cover-block d-flex align-items-center">
+              <!-- <div class="status-indicator status-yellow"></div>
+              <span class="small">{{ regulationStats?.totalCount || 0 }} total requests</span> -->
+            </div>
+            <div class="request-block" (click)="openRegulationPopup()">
+              <span class="small gradientBtn">View Requests</span>
+            </div>
+          </div>
+          <div class="stats-icon text-warning">
+            <svg class="icon-col-prim icon-22" xmlns="http://www.w3.org/2000/svg" width="28" height="28"
+              viewBox="0 0 28 28">
+              <path
+                d="M14,0C6.3,0,0,6.3,0,14s6.3,14,14,14s14-6.3,14-14S21.7,0,14,0z M14,26.1C7.3,26.1,1.9,20.7,1.9,14S7.3,1.9,14,1.9S26.1,7.3,26.1,14S20.7,26.1,14,26.1z" />
+              <path
+                d="M14,6.5c-0.8,0-1.4,0.6-1.4,1.4v7c0,0.8,0.6,1.4,1.4,1.4s1.4-0.6,1.4-1.4v-7C15.4,7.1,14.8,6.5,14,6.5z" />
+              <circle cx="14" cy="18" r="1.4" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="popup-overlay" *ngIf="showRegulationPopup">
+          <div class="popup-content">
+            <div class="d-flex align-items-center justify-content-between popupHeader">
+              <div>
+                <h3 class="headlevel-three mb-0">Regulation Approval Requests</h3>
+              </div>
+              <button type="button" class="closeicon" (click)="closeRegulationPopup()">
+                x
+              </button>
+            </div>
+
+            <div class="popup-body">
+              <!-- Level 1 Tabs: Category -->
+              <div class="vertical-tabs">
+                <div class="tab-item" [class.active]="selectedRegulationCategory === 'attendance'"
+                  (click)="selectRegulationCategory('attendance')">
+                  Attendance ({{ regulationStats.attendanceTotal }})
+                </div>
+                <div class="tab-item" [class.active]="selectedRegulationCategory === 'leave'"
+                  (click)="selectRegulationCategory('leave')">
+                  Leave ({{ regulationStats.leaveTotal }})
+                </div>
+              </div>
+
+              <!-- Level 2: Status Sub-Tabs -->
+              <div class="sub-tabs">
+                <div class="sub-tab-item" [class.active]="selectedRegulationTab === 'pending'"
+                  (click)="selectRegulationTab('pending')">
+                  Pending ({{ selectedRegulationCategory === 'attendance' ? regulationStats.attendancePending :
+                  regulationStats.leavePending }})
+                </div>
+                <div class="sub-tab-item" [class.active]="selectedRegulationTab === 'approved'"
+                  (click)="selectRegulationTab('approved')">
+                  Approved ({{ selectedRegulationCategory === 'attendance' ? regulationStats.attendanceApproved :
+                  regulationStats.leaveApproved }})
+                </div>
+                <div class="sub-tab-item" [class.active]="selectedRegulationTab === 'rejected'"
+                  (click)="selectRegulationTab('rejected')">
+                  Rejected ({{ selectedRegulationCategory === 'attendance' ? regulationStats.attendanceRejected :
+                  regulationStats.leaveRejected }})
+                </div>
+              </div>
+
+              <!-- Filters & Download -->
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <div class="employee-selection-container w-auto" style="min-width: 250px;">
+                  <div class="custom-select-trigger" (click)="toggleRegulationDropdown()">
+                    <span class="trigger-text">
+                      {{ selectedRegulationEmployees.length > 0 ? selectedRegulationEmployees.length + ' employee(s)
+                      selected' : 'Select employees...' }}
+                    </span>
+                    <span class="dropdown-arrow" [class.up]="isRegulationDropdownOpen"></span>
+                  </div>
+                  <div class="dropdown-content" *ngIf="isRegulationDropdownOpen">
+                    <input type="text" class="employee-search-input" placeholder="Search for an employee..."
+                      [(ngModel)]="regulationEmployeeSearchText"
+                      (ngModelChange)="filterRegulationEmployeesForDropdown()" [ngModelOptions]="{standalone: true}"
+                      (click)="$event.stopPropagation()" />
+                    <div class="employee-checkbox-list">
+                      <div *ngFor="let emp of filteredRegulationEmployeesForDropdown" class="employee-checkbox-item">
+                        <input type="checkbox" [id]="'reg_emp_' + emp.name"
+                          [checked]="isRegulationEmployeeSelected(emp)"
+                          (change)="onRegulationEmployeeSelectionChange(emp, $event)" />
+                        <label [for]="'reg_emp_' + emp.name" class="employee-label">
+                          {{ emp.name }}
+                        </label>
+                      </div>
+                      <div *ngIf="filteredRegulationEmployeesForDropdown.length === 0" class="no-results">
+                        No employees found.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ms-auto d-flex gap-2">
+                  <button class="btn btn-secondary" (click)="clearRegulationFilters()">
+                    Clear Filters
+                  </button>
+
+                  <div class="dropdown">
+                    <button class="gradientBtn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                      [disabled]="filteredRegulations.length === 0">
+                      Download
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                      <li>
+                        <a class="dropdown-item" style="cursor: pointer" (click)="downloadRegulationsAsExcel()">
+                          <i class="bi bi-file-earmark-excel me-2"></i>Download as Excel
+                        </a>
+                      </li>
+                      <li>
+                        <a class="dropdown-item" style="cursor: pointer" (click)="downloadRegulationsAsPDF()">
+                          <i class="bi bi-file-earmark-pdf me-2"></i>Download as PDF
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="table-container">
+                <div class="table-responsive table-scroll mb-4">
+                  <div class="common-table scroll-container">
+                    <table class="table table-striped table-hover">
+                      <thead class="table-dark">
+                        <tr>
+                          <th>S.No</th>
+                          <th>Employee ID</th>
+                          <th>Name</th>
+
+                          <!-- Attendance specific columns -->
+                          <ng-container *ngIf="selectedRegulationCategory === 'attendance'">
+                            <th>Attendance Date</th>
+                            <th>Check In</th>
+                            <th>Check Out</th>
+                          </ng-container>
+
+                          <!-- Leave specific columns -->
+                          <ng-container *ngIf="selectedRegulationCategory === 'leave'">
+                            <th>Type</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Permission Timing</th>
+                          </ng-container>
+
+                          <th>Regulation Date</th>
+                          <th>Manager Status</th>
+                          <th>Status</th>
+                          <th>Reason</th>
+                          <th *ngIf="selectedRegulationTab === 'pending'">Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let regulation of filteredRegulationsHR | paginate
+                              : { itemsPerPage: itemsPerPage, currentPage: currentPage };let i = index">
+                          <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+                          <td>{{ regulation.emp_id }}</td>
+                          <td>{{ regulation.emp_name }}</td>
+
+                          <!-- Attendance specific data -->
+                          <ng-container *ngIf="selectedRegulationCategory === 'attendance'">
+                            <td>{{ regulation.date | date:'dd/MM/yyyy' }}</td>
+                            <td>{{ regulation.checkin || regulation.regulation_checkin }}</td>
+                            <td>{{ regulation.checkout || regulation.regulation_checkout }}</td>
+                          </ng-container>
+
+                          <!-- Leave specific data -->
+                          <ng-container *ngIf="selectedRegulationCategory === 'leave'">
+                            <td>{{ regulation.display_type | titlecase }}</td>
+                            <td>{{ regulation.from | date:'dd/MM/yyyy' }}</td>
+                            <td>{{ regulation.to | date:'dd/MM/yyyy' }}</td>
+                            <td>{{ regulation.days }} day(s)</td>
+                          </ng-container>
+
+                          <td>{{ regulation.regulation_date | date:'dd/MM/yyyy' }}</td>
+                          <td>{{ regulation.manager_regulation_status }}</td>
+                          <td>
+                            <span [ngClass]="{
+                            'status-pending': regulation.regulation_status === 'Pending',
+                            'status-approved': regulation.regulation_status === 'Approved',
+                            'status-rejected': regulation.regulation_status === 'Rejected'
+                          }">
+                              {{ regulation.regulation_status }}
+                            </span>
+                          </td>
+                          <td>{{ regulation.reason }}</td>
+                          <td *ngIf="selectedRegulationTab === 'pending'">
+                            <div *ngIf="regulation.regulation_status === 'Pending'" class="d-flex gap-1">
+                              <button class="btn btn-success btn-sm"
+                                (click)="updateRegulation(regulation.id, regulation.type, 'Approved')"
+                                title="Approve Request">
+                                Approve
+                              </button>
+                              <button class="btn btn-danger btn-sm"
+                                (click)="updateRegulation(regulation.id, regulation.type, 'Rejected')"
+                                title="Reject Request">
+                                Reject
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr *ngIf="filteredRegulationsHR.length === 0">
+                          <td [attr.colspan]="getRegulationTableColspan()" class="text-center text-muted">
+                            No {{ selectedRegulationCategory }} {{ selectedRegulationTab }} requests found.
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="pagination-wrapper mt-3">
+                  <pagination-controls (pageChange)="currentPage = $event"></pagination-controls>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card stats-card">
+          <div class="stats-number" style="height: 48px; width: 48px">
+            {{ stats.totalAudits }}
+          </div>
+          <div class="stats-label">Total Audit Process</div>
+          <div class="cover">
+          </div>
+          <div class="d-flex justify-content-end" (click)="openAuditPopup()">
+            <span class="small gradientBtn">View Audit Process</span>
+          </div>
+          <div class="stats-icon text-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" id="Layer_1" data-name="Layer 1" width="27" height="30"
+              viewBox="0 0 27 30" class="icon-col-prim icon-24">
+              <path d="m27,30l-27-.2V0h17.7l9.3,8.4v21.6Zm-25-2.2l23,.2V9.3l-8-7.3H2v25.8Z"></path>
+              <polygon points="25.3 10.2 15.9 10.2 15.9 1.9 17.9 1.9 17.9 8.2 25.3 8.2 25.3 10.2"></polygon>
+            </svg>
+          </div>
+        </div>
+
+        <div class="popup-overlay" *ngIf="showAuditPopup">
+          <div class="popup-content">
+            <div class="d-flex align-items-center justify-content-between popupHeader">
+              <div>
+                <h3 class="headlevel-three mb-0">Completed Audit List</h3>
+              </div>
+              <button type="button" class="closeicon" (click)="closeAuditPopup()">x</button>
+            </div>
+
+            <div class="popup-body">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <div class="employee-selection-container" style="width: 300px;">
+                  <div class="custom-select-trigger" (click)="toggleAuditDropdown()">
+                    <span class="trigger-text">
+                      {{ selectedAuditEmployees.length > 0 ? selectedAuditEmployees.length + ' employee(s) selected' :
+                      'Select employees...' }}
+                    </span>
+                    <span class="dropdown-arrow" [class.up]="isAuditDropdownOpen"></span>
+                  </div>
+                  <div class="dropdown-content" *ngIf="isAuditDropdownOpen">
+                    <input type="text" class="employee-search-input" placeholder="Search for an employee..."
+                      [(ngModel)]="auditEmployeeSearchText" (ngModelChange)="filterAuditEmployeesForDropdown()"
+                      [ngModelOptions]="{standalone: true}" (click)="$event.stopPropagation()" />
+                    <div class="employee-checkbox-list">
+                      <div *ngFor="let emp of filteredAuditEmployeesForDropdown" class="employee-checkbox-item">
+                        <input type="checkbox" [id]="'emp_audit_' + emp.web_user_id"
+                          [checked]="isAuditEmployeeSelected(emp)"
+                          (change)="onAuditEmployeeSelectionChange(emp, $event)" />
+                        <label [for]="'emp_audit_' + emp.web_user_id" class="employee-label">
+                          {{ emp.emp_name }}
+                        </label>
+                      </div>
+                      <div *ngIf="filteredAuditEmployeesForDropdown.length === 0" class="no-results">
+                        No employees found.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-secondary" (click)="clearAuditFilters()">
+                    Clear Filters
+                  </button>
+                  <div class="dropdown">
+                    <button class="gradientBtn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                      [disabled]="filteredAudits.length === 0">
+                      Download
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                      <li>
+                        <a class="dropdown-item" (click)="downloadAuditListAsExcel()">Download Excel</a>
+                      </li>
+                      <li>
+                        <a class="dropdown-item" (click)="downloadAuditListAsPDF()">Download PDF</a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div *ngIf="auditError && !isLoadingAudits" class="alert alert-danger">
+                {{ auditError }}
+              </div>
+
+              <div class="table-container" *ngIf="!isLoadingAudits && !auditError && allAudits.length > 0">
+                <div class="table-responsive table-scroll">
+                  <div class="common-table">
+                    <table class="table table-bordered table-striped">
+                      <thead>
+                        <tr>
+                          <th>S.No</th>
+                          <th>Employee ID</th>
+                          <th>Name</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr
+                          *ngFor="let audit of filteredAudits | paginate: { id: 'auditPagination', itemsPerPage: auditItemsPerPage, currentPage: auditCurrentPage }; let i = index">
+                          <td>{{ (auditCurrentPage - 1) * auditItemsPerPage + i + 1 }}</td>
+                          <td>{{ audit.employee.emp_id }}</td>
+                          <td>{{ audit.employee.emp_name }}</td>
+                          <td>
+                            <button type="button" class="small gradientBtn" (click)="openAuditDetails(audit)">
+                              View
+                            </button>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="pagination-wrapper mt-3">
+                  <pagination-controls id="auditPagination"
+                    (pageChange)="auditCurrentPage = $event"></pagination-controls>
+                </div>
+              </div>
+
+              <div *ngIf="!isLoadingAudits && allAudits.length > 0 && filteredAudits.length === 0">
+                <div class="warning-block">
+                  <p>No results found for your search.</p>
+                </div>
+              </div>
+
+              <div *ngIf="!isLoadingAudits && allAudits.length === 0 && !auditError">
+                <div class="warning-block">
+                  <p>No completed audit records found.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="popup-overlay" *ngIf="showAuditDetailsPopup && selectedAudit">
+          <div class="popup-content large">
+            <div class="d-flex align-items-center justify-content-between popupHeader">
+              <div>
+                <h3 class="headlevel-three mb-0">Audit Details for: {{ selectedAudit.employee.emp_name }}</h3>
+              </div>
+              <div class="d-flex align-items-center">
+                <button type="button" class="gradientBtn sm me-2" (click)="downloadAuditAsPDF()">
+                  Download PDF
+                </button>
+                <button type="button" class="closeicon" (click)="closeAuditDetailsPopup()">x</button>
+              </div>
+            </div>
+
+            <div class="popup-body audit-details-body">
+              <ul class="nav nav-tabs audit-tabs">
+                <li class="nav-item">
+                  <a class="nav-link" [class.active]="activeAuditTab === 'employee'"
+                    (click)="activeAuditTab = 'employee'">Employee Self-Appraisal</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" [class.active]="activeAuditTab === 'manager'"
+                    (click)="activeAuditTab = 'manager'">Manager's Evaluation</a>
+                </li>
+                <li class="nav-item" *ngIf="selectedAudit.management">
+                  <a class="nav-link" [class.active]="activeAuditTab === 'management'"
+                    (click)="activeAuditTab = 'management'">Management Review</a>
+                </li>
+              </ul>
+
+              <div class="tab-content">
+                <div [hidden]="activeAuditTab !== 'employee'">
+                  <div class="audit-section">
+                    <h2 class="headlevel-three-normal mt-2">Employee Self-Appraisal</h2>
+                    <div class="details-grid">
+
+
+                      <div class="detail-item"><strong>Key Tasks Completed:</strong> <span>{{
+                          selectedAudit.employee.key_tasks_completed || 'N/A' }}</span></div>
+                      <div class="detail-item"><strong>Challenges Faced:</strong> <span>{{
+                          selectedAudit.employee.challenges_faced || 'N/A' }}</span></div>
+                      <div class="detail-item"><strong>Proud Contribution:</strong> <span>{{
+                          selectedAudit.employee.proud_contribution || 'N/A' }}</span></div>
+                      <div class="detail-item"><strong>Training/Support Needed:</strong> <span>{{
+                          selectedAudit.employee.training_support_needed || 'N/A' }}</span></div>
+                      <div class="detail-item"><strong>Technical Knowledge Rating:</strong> <span>{{
+                          selectedAudit.employee.rating_technical_knowledge || 'N/A' }}/5</span></div>
+                      <div class="detail-item"><strong>Teamwork Rating:</strong> <span>{{
+                          selectedAudit.employee.rating_teamwork || 'N/A' }}/5</span></div>
+                      <div class="detail-item"><strong>Communication Rating:</strong> <span>{{
+                          selectedAudit.employee.rating_communication || 'N/A' }}/5</span></div>
+                      <div class="detail-item"><strong>Punctuality Rating:</strong> <span>{{
+                          selectedAudit.employee.rating_punctuality || 'N/A' }}/5</span></div>
+                      <div class="detail-item"><strong>Requested Training:</strong> <span>{{
+                          selectedAudit.employee.training || 'N/A' }}</span></div>
+                      <div class="detail-item"><strong>Hike Expectation:</strong> <span>{{ selectedAudit.employee.hike
+                          || 'N/A' }}</span></div>
+                      <div class="detail-item full-width"><strong>Growth Path Expectation:</strong> <span>{{
+                          selectedAudit.employee.growth_path || 'N/A' }}</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div [hidden]="activeAuditTab !== 'manager'">
+                  <div class="audit-section">
+                    <div class="details-grid">
+                      <div>
+
+                        <h2 class="headlevel-three-normal">Sale Departement</h2>
+                        <div class="detail-item"><strong>Daily Call Attendance:</strong> <span>{{
+                            selectedAudit.manager.daily_call_attendance ? 'Yes' : 'No' }}</span></div>
+                        <div class="detail-item"><strong>Leads Generated:</strong> <span>{{
+                            selectedAudit.manager.leads_generated || 'N/A' }}</span></div>
+                        <div class="detail-item"><strong>Targets Assigned:</strong> <span>{{
+                            selectedAudit.manager.targets_assigned || 'N/A' }}</span></div>
+                        <div class="detail-item"><strong>Targets Achieved:</strong> <span>{{
+                            selectedAudit.manager.targets_achieved || 'N/A' }}</span></div>
+                        <div class="detail-item"><strong>Conversion Ratio:</strong> <span>{{
+                            selectedAudit.manager.conversion_ratio || 'N/A' }}</span></div>
+                        <div class="detail-item"><strong>Revenue Contribution:</strong> <span>{{
+                            selectedAudit.manager.revenue_contribution || 'N/A' }}</span></div>
+                        <div class="detail-item"><strong>Deadline Consistency:</strong> <span>{{
+                            selectedAudit.manager.deadline_consistency ? 'Yes' : 'No' }}</span></div>
+                        <div class="detail-item"><strong>Discipline & Accountability:</strong> <span>{{
+                            selectedAudit.manager.discipline_accountability || 'N/A' }}</span></div>
+                        <div class="detail-item"><strong>Proactiveness & Ownership Rating:</strong> <span>{{
+                            selectedAudit.manager.rating_proactiveness_ownership || 'N/A' }}/5</span></div>
+                      </div>
+                      <div>
+                        <h2 class="headlevel-three-normal">Technology Department</h2>
+                        <div class="detail-item"><strong>Tasks Completed on Time:</strong> <span>{{
+                            selectedAudit.manager.tasks_completed_on_time ? 'Yes' : 'No' }}</span></div>
+                        <div class="detail-item"><strong>Code Quality / Bugs Fixed:</strong> <span>{{
+                            selectedAudit.manager.code_quality_bugs_fixed || 'N/A' }}</span></div>
+                        <div class="detail-item"><strong>Contribution to Roadmap:</strong> <span>{{
+                            selectedAudit.manager.contribution_to_roadmap || 'N/A' }}</span></div>
+                        <div class="detail-item"><strong>Innovation Ideas:</strong> <span>{{
+                            selectedAudit.manager.innovation_ideas || 'N/A' }}</span></div>
+                        <div class="detail-item"><strong>Collaboration with Teams:</strong> <span>{{
+                            selectedAudit.manager.collaboration_with_teams ? 'Yes' : 'No' }}</span></div>
+                        <div class="detail-item"><strong>Technical Competency Rating:</strong> <span>{{
+                            selectedAudit.manager.rating_technical_competency || 'N/A' }}/5</span></div>
+                      </div>
+                      <div>
+                        <h2 class="headlevel-three-normal">Manager Final Input</h2>
+                        <div class="detail-item"><strong>Probation Recommendation:</strong> <span>{{
+                            selectedAudit.manager.recommendation_probation || 'N/A' }}</span></div>
+                        <div class="detail-item"><strong>Eligible for Hike:</strong> <span>{{
+                            selectedAudit.manager.is_eligible_for_hike ? 'Yes' : 'No' }}</span></div>
+                        <div class="detail-item"><strong>Hike Suggestion:</strong> <span>{{
+                            selectedAudit.manager.hike_percentage_suggestion || '0' }}%</span></div>
+                        <div class="detail-item"><strong>Manager Approval:</strong> <span
+                            [ngClass]="selectedAudit.manager.manager_approve ? 'text-success fw-bold' : 'text-danger fw-bold'">{{
+                            selectedAudit.manager.manager_approve ? 'Approved' : 'Not Approved' }}</span></div>
+                        <div class="detail-item full-width"><strong>Employee Strengths:</strong> <span>{{
+                            selectedAudit.manager.employee_strengths || 'N/A' }}</span></div>
+                        <div class="detail-item full-width"><strong>Areas of Improvement:</strong> <span>{{
+                            selectedAudit.manager.areas_of_improvement || 'N/A' }}</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div [hidden]="activeAuditTab !== 'management'" *ngIf="selectedAudit.management">
+                  <div class="audit-section">
+                    <h2 class="headlevel-three-normal mt-2">Management Review</h2>
+                    <div class="details-grid">
+                      <div class="detail-item"><strong>Manager Evaluation Validation:</strong> <span>{{
+                          selectedAudit.management.manager_evaluation_validation || 'N/A' }}</span></div>
+                      <div class="detail-item"><strong>Cross Team Comparison:</strong> <span>{{
+                          selectedAudit.management.cross_team_comparison || 'N/A' }}</span></div>
+                      <div class="detail-item"><strong>PCA Audit Score:</strong> <span>{{
+                          selectedAudit.management.pca_audit_score || 'N/A' }}</span></div>
+                      <div class="detail-item"><strong>Hike Decision:</strong> <span>{{
+                          selectedAudit.management.hike_decision || 'N/A' }}</span></div>
+                      <div class="detail-item"><strong>Final Hike %:</strong> <span class="text-success fw-bold">{{
+                          selectedAudit.management.final_hike_percentage || '0' }}%</span></div>
+                      <div class="detail-item"><strong>Probation Decision:</strong> <span>{{
+                          selectedAudit.management.probation_decision || 'N/A' }}</span></div>
+                      <div class="detail-item full-width"><strong>Future Role/Growth Plan:</strong> <span>{{
+                          selectedAudit.management.future_role_growth_plan || 'N/A' }}</span></div>
+                      <div class="detail-item full-width"><strong>Management Review:</strong> <span>{{
+                          selectedAudit.management.management_review || 'N/A' }}</span></div>
+                      <div class="detail-item full-width"><strong>Final Remarks:</strong> <span class="fw-bold">{{
+                          selectedAudit.management.final_remarks || 'N/A' }}</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="col-md-4">
+        <div class="card stats-card">
+          <div class="stats-number">{{ stats.totalEvent }}</div>
+          <div class="stats-label">Events</div>
+          <div class="cover">
+          </div>
+          <div class="d-flex justify-content-end" (click)="openEventPopup()">
+            <span class="small gradientBtn">Add Event</span>
+          </div>
+          <div class="stats-icon text-primary">
+            <svg class="icon-col-prim icon-22" xmlns="http://www.w3.org/2000/svg" id="Layer_2" data-name="Layer 2"
+              width="28" height="28" viewBox="0 0 28 28">
+              <path d="m28,28H0V0h28v28Zm-26.6-1.4h25.1V1.4H1.4v25.2Z" />
+              <rect x=".6" y="6.3" width="26.9" height="1.4" />
+              <rect x="9.7" y="2.3" width="1.4" height="3.1" />
+              <rect x="5.5" y="2.3" width="1.4" height="3.1" />
+              <rect x="2.7" y=".7" width="1.4" height="6.3" />
+            </svg>
+          </div>
+        </div>
+        <div class="popup-overlay" *ngIf="showEventPopup">
+          <div class="popup-content">
+            <div class="d-flex align-items-center justify-content-between popupHeader">
+              <div>
+                <h3 class="headlevel-three mb-0">Add Events</h3>
+              </div>
+              <button type="button" class="closeicon" (click)="closeEventPopup()">
+                x
+              </button>
+            </div>
+
+            <div class="popup-body">
+              <div>
+                <form [formGroup]="eventForm" (ngSubmit)="onSubmit()" class="form-layout">
+                  <div>
+                    <div class="form-field mb-3">
+                      <label class="font-weight-600">Event Type</label>
+                      <select formControlName="event" class="form-control">
+                        <option value="" disabled selected>Select Type</option>
+                        <option *ngFor="let option of eventOptions" [value]="option">
+                          {{ option }}
+                        </option>
+                      </select>
+                    </div>
+
+                    <div class="form-field mb-3">
+                      <label class="font-weight-600">Title</label>
+                      <input type="text" formControlName="title" class="form-control" />
+                    </div>
+
+                    <div class="form-field mb-3">
+                      <label class="font-weight-600">Date</label>
+                      <input type="date" formControlName="date" class="form-control" [min]="today"
+                        (focus)="openDatePicker($event)" #dateInput />
+                    </div>
+
+                    <div class="form-field mb-3">
+                      <label class="font-weight-600">Description</label>
+                      <textarea formControlName="description" class="form-control"></textarea>
+                    </div>
+                  </div>
+                  <p *ngIf="successMessage" style="color: green; font-weight: bold">
+                    {{ successMessage }}
+                  </p>
+
+                  <div class="d-flex justify-content-end align-items-center gap-2 mt-3">
+                    <button type="button" class="btn btn-secondary btn-standard" (click)="resetForm()"
+                      *ngIf="isEditMode">
+                      Cancel
+                    </button>
+                    <button type="submit" class="gradientBtn">
+                      {{ isEditMode ? "Update" : "Create" }} Event
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row mt-3 hr-box">
+  <div class="col-md-4">
+    <div class="card">
+      <div class="section-header">
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="txt-14">Project</span>
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="form-group row projectBlock" *ngFor="let project of projects">
+          <div class="col-sm-3">
+            <div class="d-flex justify-content-center flex-column">
+              <p class="mb-2 txt-gry">Project Name</p>
+              <p class="txt-bold">{{ project.name }}</p>
+            </div>
+          </div>
+          <div class="col-sm-3">
+            <div class="d-flex justify-content-center flex-column">
+              <p class="mb-2 txt-gry">Domain</p>
+              <p class="txt-bold">{{ project.domain }}</p>
+            </div>
+          </div>
+          <div class="col-sm-3">
+            <div class="d-flex justify-content-center flex-column">
+              <p class="mb-2 txt-gry">Team Members</p>
+              <div class="d-flex">
+                <span *ngFor="let member of project.team_members" class="letter-badge bg-j">{{ member.name.slice(0, 1)
+                  }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-3">
+            <div class="d-flex justify-content-center flex-column">
+              <span class="mb-2 txt-gry">Deadline </span>
+              <span class="txt-bold">{{
+                project.deadline | date : "shortDate"
+                }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card">
+      <div class="section-header">
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="txt-14">Recent Employee</span>
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="form-group row projectBlock" *ngFor="let recents of recentEmployees">
+          <div class="col-sm-4">
+            <div class="d-flex justify-content-center flex-column">
+              <p class="mb-2 txt-gry">Name</p>
+              <div class="nameBlock overflex">
+                <div class="split-first">
+                  <p class="txt-bold badgefirstletter" [ngStyle]="{ 'background-color': recents.bgColor }">
+                    {{ recents.name.slice(0, 1) }}
+                  </p>
+                </div>
+                <div>
+                  <p class="txt-bold mb-1">{{ recents.name }}</p>
+                  <p class="txt-bold">Depart</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- <div class="col-md-4">
+            <div class="d-flex justify-content-center flex-column">
+              <p class="mb-2 txt-gry">Salary</p>
+              <p class="txt-bold">{{ recents.domain }}</p>
+            </div>
+          </div> -->
+          <div class="col-sm-4">
+            <div class="d-flex justify-content-center flex-column">
+              <p class="mb-2 txt-gry">Join Date</p>
+              <div>
+                <span class="txt-small">{{
+                  recents.employee_details.date_of_joining | date : "shortDate"
+                  }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card">
+      <div class="section-header">
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="txt-14">Open Position</span>
+        </div>
+      </div>
+      <div class="section-content">
+        <div class="form-group row projectBlock" *ngFor="let position of openPositions">
+          <div class="col-sm-12">
+            <div class="d-flex justify-content-center flex-column">
+              <p class="txt-bold mb-0">{{ position.job_title || position.title }}</p>
+              <p class="txt-gry mb-0" *ngIf="position.posted_at">Post at {{ position.posted_at }}</p>
+              <p class="txt-gry mb-0" *ngIf="!position.posted_at && position.no_of_openings">Openings: {{
+                position.no_of_openings }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="enquiry-modal" *ngIf="showEnquiryPopup">
+  <div class="modal-content">
+    <div class="d-flex align-items-center justify-content-between popupHeader">
+      <div>
+        <h3 class="headlevel-three mb-0">Enquiry Details</h3>
+      </div>
+      <button type="button" class="closeicon" (click)="closeEnquiryPopup()">
+        x
+      </button>
+    </div>
+    <div *ngIf="loading">Loading enquiries...</div>
+    <div *ngIf="error" class="error">{{ error }}</div>
+
+    <div class="model-body" *ngIf="!loading">
+      <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3 p-3">
+        <div class="d-flex gap-2">
+          <input type="text" class="form-control w-auto" placeholder="Search..." [(ngModel)]="enquirySearchTerm"
+            (input)="applyEnquiryFilters()" style="min-width: 250px;" />
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-secondary btn-standard" (click)="clearEnquiryFilters()">
+            Clear Filter
+          </button>
+        </div>
+      </div>
+
+      <div class="table-container" *ngIf="filteredEnquiries.length > 0">
+        <div class="table-responsive table-scroll">
+          <div class="common-table">
+            <table class="table table-bordered table-striped">
+              <thead>
+                <tr>
+                  <th>S.No</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone No</th>
+                  <th>Message</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="
+                  let enquiry of filteredEnquiries
+                    | paginate
+                      : {
+                          itemsPerPage: itemsPerPage,
+                          currentPage: currentPage
+                        };
+                  let i = index
+                ">
+                  <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}.</td>
+                  <td>{{ enquiry.full_name }}</td>
+                  <td>{{ enquiry.email }}</td>
+                  <td>{{ enquiry.contact_number }}</td>
+                  <td>{{ enquiry.message }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="pagination-wrapper mt-3">
+          <pagination-controls (pageChange)="currentPage = $event"></pagination-controls>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="!loading && filteredEnquiries.length === 0">
+      <div class="warning-block">
+        <p class="">No enquiries found.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="loading-overlay" class="loading-overlay" [class.visible]="isLoading">
+  <div class="loading-container">
+    <img src="assets/images/fuoday/logo/loginLogo13232.png" alt="Loading" class="loading-image" />
+    <div class="circular-loader"></div>
+  </div>
+</div>

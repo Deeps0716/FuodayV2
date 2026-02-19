@@ -1,0 +1,635 @@
+/* Color variables for consistency */
+$blue-gradient-start: #3b82f6; // A vibrant blue
+$blue-gradient-end: #2563eb; // A slightly darker blue
+$red-gradient-start: #ef4444; // A bright red
+$red-gradient-end: #dc2626; // A darker red
+$green-gradient-start: #22c55e; // A vivid green
+$green-gradient-end: #16a34a; // A darker green
+$gray-gradient-start: #6b7280; // A medium gray
+$gray-gradient-end: #4b5563; // A darker gray
+
+/* --- Base Form and Page Styles (Existing) --- */
+
+// body {
+//   font-family: 'Inter', sans-serif;
+//   background-color: #f3f4f6;
+//   margin: 0;
+//   padding: 0;
+// }
+
+.container {
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1rem;
+  margin-top: 150px;
+}
+
+.bg-white {
+  background-color: #ffffff;
+}
+
+.shadow-md {
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+}
+
+.rounded-lg {
+  border-radius: 0.5rem;
+}
+
+.p-6 {
+  padding: 1.5rem;
+}
+
+.modal-header {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 1.5rem;
+}
+
+.modal-header h5 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.form-section {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background-color: #f9fafb;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.form-section h5 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #4b5563;
+  margin-bottom: 1rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@media (min-width: 768px) {
+  .md\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .md\:col-span-5 {
+    grid-column: span 5 / span 5;
+  }
+
+  .md\:col-span-2 {
+    grid-column: span 2 / span 2;
+  }
+
+  .md\:grid-cols-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.col-span-1 {
+  grid-column: span 1 / span 1;
+}
+
+.col-span-2 {
+  grid-column: span 2 / span 2;
+}
+
+label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.25rem;
+}
+
+.text-red-500 {
+  color: #ef4444;
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.form-input:focus,
+.form-select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+}
+
+.text-red-500.text-sm {
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+small.block {
+  display: block;
+  color: #6b7280;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+/* --- Attractive Button Styles (New) --- */
+
+.action-btn,
+.submit-btn,
+.cancel-btn {
+  display: inline-block;
+  font-size: 0.875rem;
+  /* text-sm */
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 0.375rem;
+  /* rounded-md */
+  border: none;
+  color: #ffffff;
+  padding: 0.5rem 1rem;
+  /* py-2 px-4 */
+  width: 100%;
+  /* w-full */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.action-btn:hover,
+.submit-btn:hover,
+.cancel-btn:hover {
+  transform: translateY(-2px);
+  /* Lift effect */
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+  filter: brightness(1.1);
+  /* Subtle color brightening */
+}
+
+.action-btn:focus,
+.submit-btn:focus,
+.cancel-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.5);
+  /* Blue glow on focus */
+}
+
+.add-btn {
+  background: linear-gradient(to right, $blue-gradient-start, $blue-gradient-end);
+}
+
+.remove-btn {
+  background: linear-gradient(to right, $red-gradient-start, $red-gradient-end);
+}
+
+.submit-btn {
+  background: linear-gradient(to right, $green-gradient-start, $green-gradient-end);
+  padding: 0.5rem 1.5rem;
+  width: auto;
+}
+
+.cancel-btn {
+  background: linear-gradient(to right, $gray-gradient-start, $gray-gradient-end);
+  padding: 0.5rem 1.5rem;
+  width: auto;
+}
+
+/* Fix spacing for form array buttons */
+.form-section .action-btn {
+  width: 100%;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+  margin-top: 1.5rem;
+}
+
+// Access Permissions Section Styles
+.access-permissions-section {
+  .access-label {
+    display: block;
+    font-size: 0.875rem; // text-sm
+    font-weight: 500; // font-medium
+    color: #374151; // text-gray-700
+    margin-bottom: 0.75rem; // mb-3
+  }
+
+  .access-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .access-item {
+    display: flex;
+    align-items: center;
+
+    .access-checkbox {
+      height: 1rem; // h-4
+      width: 1rem; // w-4
+      color: #2563eb; // text-blue-600
+      border-color: #d1d5db; // border-gray-300
+      border-radius: 0.25rem; // rounded
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+
+      &:focus {
+        outline: none;
+        box-shadow: 0 0 0 2px #3b82f6; // focus:ring-blue-500
+      }
+
+      &:checked {
+        background-color: #2563eb;
+        border-color: #2563eb;
+        background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='m13.854 3.646-4.5 4.5-.5.5-.5-.5-2-2a.5.5 0 0 0-.708.708L7.5 8.707l4.146-4.147a.5.5 0 0 0-.708-.708z'/%3e%3c/svg%3e");
+      }
+
+      &:hover {
+        border-color: #3b82f6;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+
+    .access-label-text {
+      margin-left: 0.5rem; // ml-2
+      font-size: 0.875rem; // text-sm
+      color: #374151; // text-gray-700
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.2s ease-in-out;
+
+      &:hover {
+        color: #1f2937; // text-gray-900
+      }
+    }
+  }
+
+  .access-help-text {
+    display: block;
+    font-size: 0.875rem; // text-sm
+    color: #6b7280; // text-gray-500
+    margin-top: 0.5rem; // mt-2
+  }
+
+  .selected-access-display {
+    margin-top: 0.5rem; // mt-2
+
+    .selected-text {
+      font-size: 0.75rem; // text-xs
+      color: #2563eb; // text-blue-600
+      font-weight: 500;
+      padding: 0.25rem 0.5rem;
+      background-color: #eff6ff; // bg-blue-50
+      border-radius: 0.375rem; // rounded-md
+      border: 1px solid #dbeafe; // border-blue-200
+    }
+  }
+}
+
+// Alternative custom checkbox styles if you want more control
+.custom-checkbox {
+  position: relative;
+  display: inline-block;
+
+  .checkbox-input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+
+    &:checked~.checkbox-custom {
+      background-color: #2563eb;
+      border-color: #2563eb;
+
+      &::after {
+        display: block;
+      }
+    }
+
+    &:focus~.checkbox-custom {
+      box-shadow: 0 0 0 2px #3b82f6;
+    }
+  }
+
+  .checkbox-custom {
+    position: relative;
+    height: 1rem;
+    width: 1rem;
+    background-color: white;
+    border: 2px solid #d1d5db;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+      border-color: #3b82f6;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      display: none;
+      left: 2px;
+      top: -2px;
+      width: 4px;
+      height: 8px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+  }
+
+  .checkbox-label {
+    margin-left: 0.5rem;
+    font-size: 0.875rem;
+    color: #374151;
+    cursor: pointer;
+    user-select: none;
+  }
+}
+
+// Animation for checkbox transitions
+@keyframes checkboxCheck {
+  0% {
+    transform: scale(0);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.access-checkbox:checked {
+  animation: checkboxCheck 0.2s ease-in-out;
+}
+
+// Responsive adjustments
+@media (max-width: 767px) {
+  .access-permissions-section {
+    .access-grid {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .access-item {
+      padding: 0.5rem 0;
+    }
+  }
+}
+
+// Dark mode support (if needed)
+@media (prefers-color-scheme: dark) {
+  .access-permissions-section {
+
+    .access-label,
+    .access-label-text {}
+
+    .access-help-text {
+      color: #9ca3af;
+    }
+
+    .access-checkbox {
+      background-color: #374151;
+      border-color: #4b5563;
+
+      &:checked {
+        background-color: #3b82f6;
+        border-color: #3b82f6;
+      }
+    }
+
+    .selected-access-display .selected-text {
+      background-color: #1e3a8a;
+      border-color: #1e40af;
+      color: #bfdbfe;
+    }
+  }
+}
+
+// Focus styles for accessibility
+.access-checkbox:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+// Hover effects for better UX
+.access-item:hover {
+  .access-checkbox {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.1);
+  }
+
+  .access-label-text {
+    color: #1f2937;
+  }
+}
+
+
+
+/* --- Custom Filterable Dropdown Styles --- */
+.employee-selection-container {
+  position: relative;
+  width: 100%;
+  font-family: "Urbanist", sans-serif !important;
+}
+
+.custom-select-trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fff;
+  cursor: pointer;
+  height: 42px;
+  /* Match form-control-sm height */
+}
+
+.trigger-text {
+  font-size: 0.875rem;
+  /* Match form-control-sm font-size */
+  color: #6c757d;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dropdown-arrow {
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid #6c757d;
+  transition: transform 0.2s ease;
+}
+
+.dropdown-arrow.up {
+  transform: rotate(180deg);
+}
+
+.dropdown-content {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  z-index: 1000;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.employee-search-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  border-bottom: 1px solid #ccc;
+  outline: none;
+}
+
+.employee-checkbox-list {
+  padding: 5px 0;
+}
+
+.employee-checkbox-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.employee-checkbox-item:hover {
+  background-color: #f0f0f0;
+}
+
+.employee-checkbox-item input[type="checkbox"] {
+  margin-right: 10px;
+}
+
+.employee-label {
+  margin-bottom: 0;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+.no-results {
+  padding: 10px;
+  text-align: center;
+  color: #888;
+}
+
+.status-badge {
+  padding: 5px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: bold;
+  display: inline-block;
+  text-transform: uppercase;
+  transition: 0.2s;
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &.primary {
+    background: #28a745;
+    color: #fff;
+  }
+
+  &.danger {
+    background: #dc3545;
+    color: #fff;
+  }
+}
+
+.font-cap {
+  text-transform: capitalize;
+}
+
+// Media query for smaller screens
+@media (max-width: 768px) {
+  .details-grid {
+    grid-template-columns: 1fr; // Single column on small screens
+  }
+
+  .detail-item.full-width {
+    grid-column: span 1; // Reset span for single column layout
+  }
+}
+
+// End of @media (max-width: 768px)
+
+// Limit Warning Modal Styles - GLOBAL (Outside media query)
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5); // Dark semi-transparent background
+  display: flex !important; // Force flex to center
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; // Ensure it's on top of everything
+}
+
+.modal-content {
+  background-color: #ffffff;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  position: relative;
+  border: 1px solid #e5e7eb;
+}
+
+.modal-header h4 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #dc3545;
+}
+
+.modal-body p {
+  color: #4b5563;
+  margin: 1rem 0;
+  font-size: 1rem;
+}
+
+.modal-footer {
+  justify-content: center;
+  border-top: none;
+  padding-top: 0;
+  margin-top: 1.5rem;
+}

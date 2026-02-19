@@ -1,0 +1,155 @@
+// body {
+//   background-color: #f3f6f9;
+//   color: #2c3e50;
+// }
+.container{
+  margin-top: 200px;
+}
+
+.bg {
+  background: linear-gradient(to right, #7fa0dc, #eaf7f5);
+}
+
+.navbar {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+.navbar-brand p {
+  font-size: 1.5rem;
+  margin: 0;
+  color: #fff;
+}
+
+.navbar-text, .btn-danger {
+  color: #fff;
+}
+
+.card {
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
+}
+
+.card-header {
+  background: #ffffff;
+  border-bottom: 1px solid #eee;
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  font-size: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-body {
+  background: #ffffff;
+  padding: 1.5rem;
+}
+
+table {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+th {
+  background-color: #0a5197;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+td {
+  font-size: 0.9rem;
+  color: #555;
+  text-align: center;
+}
+
+.btn {
+  border-radius: 5px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background-color: #6366f1;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #4f46e5;
+}
+
+.btn-danger {
+  background-color: #ef4444;
+  border: none;
+}
+
+.btn-danger:hover {
+  background-color: #dc2626;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: -500px;
+  width: 500px;
+  height: 100%;
+  background: #fff;
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.15);
+  z-index: 1050;
+  transition: right 0.3s ease;
+  padding: 30px;
+  overflow-y: auto;
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+}
+
+.drawer.open {
+  right: 0;
+}
+
+#drawer h5 {
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+#drawer-form .form-control {
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 0.95rem;
+}
+
+#drawer-form label {
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: #374151;
+}
+
+.nav-item {
+  padding: 10px;
+  border-radius: 5px;
+  color: black;
+}
+
+.nav-item:hover {
+  background: #fff;
+  color: black;
+}
+
+  .main-content{
+    position: absolute;
+    left: 201px;
+    top: 95px;
+    width: calc(100% - 550px);
+    .submain{
+      width: 100%;
+      height: 100%;
+    }
+  }

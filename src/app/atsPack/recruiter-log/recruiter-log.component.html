@@ -1,0 +1,267 @@
+<div class="dashboard-container">
+  <div class="call-log-container">
+    <header class="header">
+      <h1 class="header-title">Call Log</h1>
+      <p class="header-subtitle">Manage your Interview Schedule...</p>
+    </header>
+
+    <div class="tabs-container">
+      <button class="nav-tab" routerLink="/recruiter-dashboard/main" routerLinkActive="active">
+        <svg class="nav-icon" width="12" height="16" viewBox="0 0 12 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M11 14.6663V6.33301M6 14.6663V1.33301M1 14.6663V9.66634" stroke="#020204" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="nav-label-wrapper"><span class="nav-label">Dashboard</span></div>
+      </button>
+
+      <button class="tab-item" [class.active]="activeTab === 'total-calls'" (click)="setActiveTab('total-calls')">
+        <svg class="tab-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M5.98356 6.37779C6.56355 7.58583 7.35425 8.718 8.3555 9.71933C9.35683 10.7207 10.4891 11.5113 11.6971 12.0913C11.801 12.1412 11.8529 12.1662 11.9187 12.1853C12.1523 12.2534 12.4392 12.2045 12.637 12.0628C12.6927 12.0229 12.7403 11.9753 12.8356 11.8801C13.1269 11.5887 13.2726 11.443 13.4191 11.3478C13.9715 10.9887 14.6837 10.9887 15.2361 11.3478C15.3826 11.443 15.5282 11.5887 15.8196 11.8801L15.9819 12.0424C16.4248 12.4853 16.6462 12.7068 16.7665 12.9446C17.0057 13.4175 17.0057 13.9761 16.7665 14.4491C16.6462 14.6868 16.4248 14.9083 15.9819 15.3512L15.8506 15.4825C15.4092 15.9239 15.1886 16.1446 14.8885 16.3131C14.5556 16.5001 14.0385 16.6346 13.6567 16.6334C13.3126 16.6324 13.0773 16.5657 12.607 16.4322C10.0792 15.7147 7.69383 14.361 5.70388 12.371C3.7139 10.381 2.36017 7.99567 1.6427 5.46787C1.50919 4.99749 1.44243 4.76231 1.44141 4.41818C1.44027 4.03633 1.57474 3.51926 1.76176 3.18633C1.9303 2.88631 2.15097 2.66563 2.59233 2.22427L2.72369 2.09292C3.16656 1.65005 3.388 1.42861 3.62581 1.30833C4.09878 1.0691 4.65733 1.0691 5.1303 1.30833C5.36811 1.42861 5.58955 1.65005 6.03242 2.09292L6.19481 2.25531C6.48615 2.54664 6.63182 2.69232 6.72706 2.83879C7.08622 3.39121 7.08622 4.10336 6.72706 4.65577C6.63182 4.80224 6.48615 4.94792 6.19481 5.23925C6.09955 5.33452 6.05192 5.38214 6.01205 5.43782C5.87038 5.63568 5.82146 5.92256 5.88956 6.15619C5.90873 6.22193 5.93367 6.27388 5.98356 6.37779Z"
+            stroke="black" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="nav-label">Total Call Made Today</span>
+      </button>
+
+      <button class="tab-item" [class.active]="activeTab === 'yesterday-calls'"
+        (click)="setActiveTab('yesterday-calls')">
+        <svg class="tab-icon" width="19" height="18" viewBox="0 0 19 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M17.9167 10.25L16.2504 8.58333L14.5833 10.25M16.5 9C16.5 13.1422 13.1422 16.5 9 16.5C4.85787 16.5 1.5 13.1422 1.5 9C1.5 4.85787 4.85787 1.5 9 1.5C11.7516 1.5 14.1571 2.98178 15.4621 5.19091M9 4.83333V9L11.5 10.6667"
+            stroke="#625F6E" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="nav-label">Yesterday Call Progress</span>
+      </button>
+
+      <button class="tab-item" [class.active]="activeTab === 'followup-calls'" (click)="setActiveTab('followup-calls')">
+        <svg class="tab-icon" width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M13.749 1.5L10.8323 4.41667M10.8323 4.41667L13.749 7.33333M10.8323 4.41667H17.499M8.52151 10.5526C7.52023 9.55125 6.72957 8.419 6.14958 7.21103C6.09969 7.10712 6.07475 7.05516 6.05558 6.98942C5.98748 6.75579 6.0364 6.46891 6.17807 6.27105C6.21794 6.21538 6.26557 6.16774 6.36083 6.07248C6.65216 5.78114 6.79784 5.63548 6.89307 5.48899C7.25224 4.93658 7.25224 4.22443 6.89307 3.67203C6.79784 3.52554 6.65216 3.37988 6.36083 3.08853L6.19844 2.92614C5.75557 2.48328 5.53413 2.26184 5.29631 2.14156C4.82335 1.90233 4.2648 1.90233 3.79183 2.14156C3.55401 2.26184 3.33257 2.48328 2.8897 2.92614L2.75835 3.05751C2.31699 3.49886 2.09631 3.71953 1.92777 4.01957C1.74075 4.35248 1.60629 4.86956 1.60743 5.25142C1.60845 5.59553 1.6752 5.83072 1.80871 6.30109C2.52619 8.82892 3.87991 11.2143 5.8699 13.2042C7.85988 15.1942 10.2452 16.5479 12.773 17.2654C13.2433 17.3989 13.4786 17.4657 13.8227 17.4667C14.2045 17.4678 14.7216 17.3333 15.0545 17.1463C15.3546 16.9778 15.5753 16.7571 16.0166 16.3158L16.1479 16.1844C16.5908 15.7415 16.8123 15.5201 16.9325 15.2823C17.1718 14.8093 17.1718 14.2507 16.9325 13.7777C16.8123 13.54 16.5908 13.3185 16.1479 12.8757L15.9856 12.7133C15.6943 12.4219 15.5486 12.2763 15.4021 12.181C14.8497 11.8218 14.1375 11.8218 13.5851 12.181C13.4386 12.2763 13.2929 12.4219 13.0016 12.7133C12.9063 12.8085 12.8588 12.8562 12.803 12.896C12.6052 13.0378 12.3183 13.0867 12.0847 13.0185C12.0189 12.9993 11.967 12.9744 11.8631 12.9245C10.6551 12.3445 9.52285 11.5538 8.52151 10.5526Z"
+            stroke="#625F6E" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="nav-label">Follow Up Call Today</span>
+      </button>
+
+      <button class="tab-item" [class.active]="activeTab === 'non-responsive-calls'"
+        (click)="setActiveTab('non-responsive-calls')">
+        <svg class="tab-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M3.56285 9.71935C2.70374 8.38527 2.06369 6.95111 1.6427 5.46786C1.50919 4.99749 1.44244 4.7623 1.44141 4.41818C1.44027 4.03632 1.57474 3.51925 1.76176 3.18633C1.9303 2.88631 2.15097 2.66562 2.59233 2.22427L2.72369 2.09292C3.16656 1.65004 3.388 1.42861 3.62581 1.30832C4.09878 1.0691 4.65733 1.0691 5.1303 1.30832C5.36811 1.42861 5.58955 1.65004 6.03242 2.09292L6.19481 2.25531C6.48615 2.54664 6.63182 2.69232 6.72706 2.83879C7.08622 3.3912 7.08622 4.10335 6.72706 4.65577C6.63182 4.80224 6.48615 4.94792 6.19481 5.23925C6.09955 5.33451 6.05192 5.38214 6.01205 5.43782C5.87038 5.63567 5.82146 5.92256 5.88956 6.15619C5.90873 6.22193 5.93367 6.27389 5.98356 6.3778C6.08425 6.58753 6.1913 6.79496 6.30469 6.99983M8.31808 9.68168L8.3555 9.71935C9.35683 10.7206 10.4891 11.5113 11.6971 12.0913C11.801 12.1412 11.8529 12.1661 11.9187 12.1853C12.1523 12.2534 12.4392 12.2045 12.637 12.0628C12.6927 12.0229 12.7403 11.9753 12.8356 11.88C13.1269 11.5887 13.2726 11.443 13.4191 11.3478C13.9715 10.9886 14.6837 10.9886 15.2361 11.3478C15.3826 11.443 15.5282 11.5887 15.8196 11.88L15.9819 12.0424C16.4248 12.4853 16.6462 12.7068 16.7665 12.9445C17.0057 13.4175 17.0057 13.9761 16.7665 14.449C16.6462 14.6868 16.4248 14.9083 15.9819 15.3512L15.8506 15.4825C15.4092 15.9238 15.1886 16.1445 14.8885 16.3131C14.5556 16.5001 14.0385 16.6346 13.6567 16.6334C13.3126 16.6324 13.0773 16.5657 12.607 16.4322C10.0792 15.7147 7.69383 14.3609 5.70388 12.3709L5.66646 12.3334M16.4997 1.5001L1.49967 16.5001"
+            stroke="#625F6E" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="nav-label">Non Responsive Calls</span>
+      </button>
+    </div>
+
+    <div class="stats-grid threeCard">
+      <div class="stats-cards" [class.active]="activeStatCard === 'total-calls'"
+        (click)="selectStatCard('total-calls')">
+        <div class="card-content">
+          <div class="icon-wrapper">
+            <svg width="22" height="21" viewBox="0 0 22 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M7.38028 7.35335C8.07627 8.803 9.0251 10.1616 10.2266 11.3632C11.4282 12.5648 12.7869 13.5136 14.2365 14.2096C14.3612 14.2694 14.4235 14.2994 14.5024 14.3224C14.7828 14.4041 15.127 14.3454 15.3644 14.1754C15.4313 14.1275 15.4884 14.0704 15.6027 13.9561C15.9523 13.6064 16.1271 13.4316 16.3029 13.3174C16.9658 12.8864 17.8204 12.8864 18.4833 13.3174C18.6591 13.4316 18.8339 13.6064 19.1835 13.9561L19.3783 14.1509C19.9098 14.6824 20.1755 14.9481 20.3198 15.2335C20.6069 15.801 20.6069 16.4713 20.3198 17.0389C20.1755 17.3242 19.9098 17.59 19.3783 18.1214L19.2207 18.279C18.6911 18.8087 18.4263 19.0735 18.0662 19.2757C17.6667 19.5001 17.0462 19.6615 16.588 19.6601C16.1751 19.6589 15.8928 19.5788 15.3284 19.4186C12.295 18.5576 9.4326 16.9332 7.04466 14.5452C4.65668 12.1572 3.03221 9.2948 2.17124 6.26144C2.01103 5.69699 1.93092 5.41477 1.9297 5.00182C1.92833 4.5436 2.08969 3.92311 2.31411 3.5236C2.51636 3.16357 2.78117 2.89876 3.3108 2.36913L3.46843 2.2115C3.99987 1.68006 4.2656 1.41433 4.55098 1.26999C5.11854 0.98292 5.7888 0.98292 6.35636 1.26999C6.64174 1.41433 6.90747 1.68006 7.43891 2.2115L7.63378 2.40637C7.98338 2.75597 8.15819 2.93078 8.27247 3.10655C8.70347 3.76945 8.70347 4.62403 8.27247 5.28692C8.15819 5.46269 7.98338 5.6375 7.63378 5.9871C7.51947 6.10142 7.46231 6.15857 7.41447 6.22538C7.24446 6.46281 7.18576 6.80707 7.26748 7.08743C7.29048 7.16632 7.32041 7.22866 7.38028 7.35335Z"
+                stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="value-row">
+            <div class="value">150</div>
+          </div>
+          <div class="label">Total Call Made Today</div>
+        </div>
+      </div>
+
+      <div class="stats-cards" [class.active]="activeStatCard === 'yesterday-progress'"
+        (click)="selectStatCard('yesterday-progress')">
+        <div class="card-content">
+          <div class="icon-wrapper">
+            <svg width="22" height="21" viewBox="0 0 22 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M20.7 12L18.7005 10L16.7 12M19 10.5C19 15.4706 14.9706 19.5 10 19.5C5.02944 19.5 1 15.4706 1 10.5C1 5.52944 5.02944 1.5 10 1.5C13.3019 1.5 16.1885 3.27814 17.7545 5.92909M10 5.5V10.5L13 12.5"
+                stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="value-row">
+            <div class="value">50</div>
+          </div>
+          <div class="label">Yesterday Call Progress</div>
+        </div>
+      </div>
+
+      <div class="stats-cards" [class.active]="activeStatCard === 'follow-up'" (click)="selectStatCard('follow-up')">
+        <div class="card-content">
+          <div class="icon-wrapper">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M16.4996 1.5L12.9996 5M12.9996 5L16.4996 8.5M12.9996 5H20.9996M10.2266 12.3631C9.02506 11.1615 8.07627 9.8028 7.38028 8.35323C7.32041 8.22854 7.29048 8.16619 7.26748 8.0873C7.18576 7.80695 7.24446 7.46269 7.41447 7.22526C7.46231 7.15845 7.51947 7.10129 7.63378 6.98698C7.98338 6.63737 8.15819 6.46257 8.27247 6.28679C8.70347 5.6239 8.70347 4.76932 8.27247 4.10643C8.15819 3.93065 7.98338 3.75585 7.63378 3.40624L7.43891 3.21137C6.90747 2.67993 6.64174 2.41421 6.35636 2.26987C5.7888 1.9828 5.11854 1.9828 4.55098 2.26987C4.2656 2.41421 3.99987 2.67993 3.46843 3.21137L3.3108 3.36901C2.78117 3.89863 2.51636 4.16344 2.31411 4.52348C2.08969 4.92298 1.92833 5.54347 1.9297 6.0017C1.93092 6.41464 2.01103 6.69687 2.17124 7.26131C3.03221 10.2947 4.65668 13.1571 7.04466 15.545C9.43264 17.933 12.295 19.5575 15.3284 20.4185C15.8928 20.5787 16.1751 20.6588 16.588 20.66C17.0462 20.6614 17.6667 20.5 18.0662 20.2756C18.4263 20.0733 18.6911 19.8085 19.2207 19.2789L19.3783 19.1213C19.9098 18.5898 20.1755 18.3241 20.3198 18.0387C20.6069 17.4712 20.6069 16.8009 20.3198 16.2333C20.1755 15.948 19.9098 15.6822 19.3783 15.1508L19.1835 14.9559C18.8339 14.6063 18.6591 14.4315 18.4833 14.3172C17.8204 13.8862 16.9658 13.8862 16.3029 14.3172C16.1271 14.4315 15.9523 14.6063 15.6027 14.9559C15.4884 15.0702 15.4313 15.1274 15.3644 15.1752C15.127 15.3453 14.7828 15.404 14.5024 15.3222C14.4235 15.2992 14.3612 15.2693 14.2365 15.2094C12.7869 14.5134 11.4282 13.5646 10.2266 12.3631Z"
+                stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="value-row">
+            <div class="value">30</div>
+          </div>
+          <div class="label">Follow Up Call Today</div>
+        </div>
+      </div>
+
+      <div class="stats-cards" [class.active]="activeStatCard === 'non-responsive'"
+        (click)="selectStatCard('non-responsive')">
+        <div class="card-content">
+          <div class="icon-wrapper">
+            <svg width="22" height="21" viewBox="0 0 22 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M4.47542 11.3632C3.44449 9.76232 2.67643 8.04133 2.17124 6.26143C2.01103 5.69699 1.93093 5.41476 1.9297 5.00182C1.92833 4.54359 2.08969 3.9231 2.31412 3.5236C2.51636 3.16357 2.78117 2.89875 3.3108 2.36913L3.46843 2.2115C3.99987 1.68005 4.2656 1.41433 4.55098 1.26999C5.11854 0.98292 5.7888 0.98292 6.35636 1.26999C6.64174 1.41433 6.90747 1.68005 7.43891 2.2115L7.63378 2.40637C7.98338 2.75597 8.15819 2.93078 8.27247 3.10655C8.70347 3.76944 8.70347 4.62402 8.27247 5.28692C8.15819 5.46269 7.98338 5.6375 7.63378 5.9871C7.51947 6.10141 7.46231 6.15857 7.41447 6.22538C7.24446 6.46281 7.18576 6.80707 7.26748 7.08743C7.29048 7.16632 7.32041 7.22867 7.38028 7.35336C7.50111 7.60503 7.62956 7.85395 7.76563 8.09979M10.1817 11.318L10.2266 11.3632C11.4282 12.5647 12.7869 13.5135 14.2365 14.2095C14.3612 14.2694 14.4235 14.2993 14.5024 14.3223C14.7828 14.4041 15.127 14.3454 15.3644 14.1753C15.4313 14.1275 15.4884 14.0703 15.6027 13.956C15.9523 13.6064 16.1271 13.4316 16.3029 13.3173C16.9658 12.8863 17.8204 12.8863 18.4833 13.3173C18.6591 13.4316 18.8339 13.6064 19.1835 13.956L19.3783 14.1509C19.9098 14.6823 20.1755 14.9481 20.3198 15.2334C20.6069 15.801 20.6069 16.4713 20.3198 17.0388C20.1755 17.3242 19.9098 17.5899 19.3783 18.1214L19.2207 18.279C18.6911 18.8086 18.4263 19.0734 18.0662 19.2757C17.6667 19.5001 17.0462 19.6615 16.588 19.6601C16.1751 19.6589 15.8928 19.5788 15.3284 19.4186C12.295 18.5576 9.4326 16.9331 7.04466 14.5451L6.99976 14.5001M19.9996 1.50012L1.99961 19.5001"
+                stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="value-row">
+            <div class="value">70</div>
+          </div>
+          <div class="label">Non Responsive Calls</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-header">
+        <div class="table-title-section">
+          <h2 class="table-title">Hiring Manager</h2>
+        </div>
+        <!-- <div class="table-actions">
+        <button class="schedule">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M10 4C10.4142 4 10.75 4.33579 10.75 4.75V15.25C10.75 15.6642 10.4142 16 10 16C9.58579 16 9.25 15.6642 9.25 15.25V4.75C9.25 4.33579 9.58579 4 10 4Z"
+              fill="white"
+            />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M4 10C4 9.58579 4.33579 9.25 4.75 9.25H15.25C15.6642 9.25 16 9.58579 16 10C16 10.4142 15.6642 10.75 15.25 10.75H4.75C4.33579 10.75 4 10.4142 4 10Z"
+              fill="white"
+            />
+          </svg>
+          <span>Schedule Interview timing</span>
+        </button>
+      </div> -->
+      </div>
+
+      <div class="table-wrapper">
+        <table class="applicants-table">
+          <thead>
+            <tr>
+              <th>
+                <div class="th-content">
+                  <span>S No</span>
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <span>Name</span>
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <span>Job ID</span>
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <span>Designation</span>
+                </div>
+              </th>
+              <th class="phone-column">
+                <div class="th-content">
+                  <span>Contact</span>
+                </div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <span>Email</span>
+                </div>
+              </th>
+              <th class="stage-column">
+                <div class="th-content">
+                  <span>Status</span>
+                </div>
+              </th>
+              <th class="date-column">
+                <div class="th-content">
+                  <span>Date</span>
+                </div>
+              </th>
+              <th class="date-column">
+                <div class="th-content">
+                  <span>Created Date</span>
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>01</td>
+              <td>
+                <div class="applicant-cell">
+                  <div class="avatar avatar-initials">S</div>
+                  <div class="applicant-info">
+                    <div class="applicant-name">Saravanan</div>
+                  </div>
+                </div>
+              </td>
+              <td>001</td>
+              <td>Program Manager</td>
+              <td class="phone-cell">8603450998</td>
+              <td>davghoan&#64;gmail.com</td>
+              <td>
+                <div class="stage-cell select-wrapper">
+                  <select class="stage-select ">
+                    <option value="applied">Applied</option>
+                    <option value="screening">Screening</option>
+                    <option value="1st interview">1st Interview</option>
+                    <option value="hiring">Hiring</option>
+                  </select>
+                </div>
+              </td>
+              <td class="date-cell">07/09/2025</td>
+              <td class="date-cell">12/09/2025</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination-wrapper">
+        <div class="pagination-controls">
+          <button class="pagination-btn" aria-label="Previous">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M10.4721 3.52827C10.7324 3.78862 10.7324 4.21073 10.4721 4.47108L6.94346 7.99967L10.4721 11.5283C10.7324 11.7886 10.7324 12.2107 10.4721 12.4711C10.2117 12.7314 9.7896 12.7314 9.52925 12.4711L5.52925 8.47108C5.2689 8.21073 5.2689 7.78862 5.52925 7.52827L9.52925 3.52827C9.7896 3.26792 10.2117 3.26792 10.4721 3.52827Z"
+                fill="#A0AEC0" />
+            </svg>
+          </button>
+
+          <div class="page-numbers">
+            <button class="page-btn active">1</button>
+          </div>
+
+          <button class="pagination-btn" aria-label="Next">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <div class="pagination-info">
+          <span class="showing-text">5 Results</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,2901 @@
+<div class="body">
+  <!-- Header -->
+  <!-- <div class="header fixed-top">
+  <div class="header-title">Attendance Overview</div>
+  <div class="header-icons">
+      <div class="notification-badge">
+          <i class="fas fa-search fa-lg text-white"></i>
+      </div>
+      <div class="notification-badge">
+          <i class="fas fa-envelope fa-lg text-white"></i>
+          <span class="badge bg-success">2</span>
+      </div>
+      <div class="notification-badge">
+          <i class="fas fa-bell fa-lg text-white"></i>
+          <span class="badge bg-warning text-dark">16</span>
+      </div>
+      <img src="Assets/image/profile_img_header.jpg" class="rounded-circle" alt="Profile" style="width: 40px; height: 40px;">
+  </div>
+</div> -->
+
+  <div class="attendanceBlock" *ngIf="attendanceData">
+    <div class="row rw-gp-20px">
+      <!-- Left Column: Weather Card -->
+      <div class="col-lg-4 col-md-12">
+        <div class="card weather-card">
+          <div class="weather-icon">
+            <i class="bi bi-sun"></i>
+          </div>
+          <div class="attend-block">
+            <div class="attend-track">
+              <div class="attend-sub">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                  fill="#000000"
+                  version="1.1"
+                  id="Layer_1"
+                  viewBox="0 0 512.002 512.002"
+                  xml:space="preserve"
+                >
+                  <g>
+                    <g>
+                      <g>
+                        <path
+                          d="M255.998,120.138c-74.914,0-135.862,60.948-135.862,135.862s60.948,135.862,135.862,135.862S391.86,330.914,391.86,256     S330.912,120.138,255.998,120.138z M255.998,376.138c-66.244,0-120.138-53.894-120.138-120.138s53.894-120.138,120.138-120.138     S376.136,189.756,376.136,256S322.242,376.138,255.998,376.138z"
+                        />
+                        <rect x="248.132" width="15.723" height="104.004" />
+
+                        <rect
+                          x="204.41"
+                          y="77.295"
+                          transform="matrix(0.1737 0.9848 -0.9848 0.1737 270.5177 -152.095)"
+                          width="42.967"
+                          height="15.723"
+                        />
+                        <rect
+                          x="147.778"
+                          y="97.896"
+                          transform="matrix(0.5 0.866 -0.866 0.5 176.2168 -93.7057)"
+                          width="42.967"
+                          height="15.723"
+                        />
+
+                        <rect
+                          x="101.628"
+                          y="136.626"
+                          transform="matrix(-0.766 -0.6428 0.6428 -0.766 124.5386 334.3051)"
+                          width="42.966"
+                          height="15.723"
+                        />
+
+                        <rect
+                          x="85.111"
+                          y="175.186"
+                          transform="matrix(0.342 -0.9397 0.9397 0.342 -123.6348 216.775)"
+                          width="15.723"
+                          height="42.968"
+                        />
+                        <rect
+                          x="61.036"
+                          y="248.134"
+                          width="42.966"
+                          height="15.723"
+                        />
+
+                        <rect
+                          x="71.491"
+                          y="307.47"
+                          transform="matrix(-0.9397 0.342 -0.342 -0.9397 288.1874 579.851)"
+                          width="42.968"
+                          height="15.723"
+                        />
+
+                        <rect
+                          x="101.599"
+                          y="359.634"
+                          transform="matrix(-0.7661 0.6428 -0.6428 -0.7661 453.5869 569.907)"
+                          width="42.969"
+                          height="15.724"
+                        />
+                        <rect
+                          x="161.387"
+                          y="384.747"
+                          transform="matrix(0.866 0.5 -0.5 0.866 225.7961 -30.199)"
+                          width="15.723"
+                          height="42.967"
+                        />
+
+                        <rect
+                          x="217.994"
+                          y="405.378"
+                          transform="matrix(-0.9848 -0.1736 0.1736 -0.9848 374.1774 886.4498)"
+                          width="15.723"
+                          height="42.966"
+                        />
+
+                        <rect
+                          x="264.622"
+                          y="418.964"
+                          transform="matrix(-0.1737 -0.9848 0.9848 -0.1737 -84.5358 782.7211)"
+                          width="42.966"
+                          height="15.723"
+                        />
+                        <rect
+                          x="321.241"
+                          y="398.39"
+                          transform="matrix(-0.5 -0.866 0.866 -0.5 162.268 906.1877)"
+                          width="42.967"
+                          height="15.723"
+                        />
+
+                        <rect
+                          x="367.381"
+                          y="359.643"
+                          transform="matrix(0.766 0.6428 -0.6428 0.766 327.2243 -163.9794)"
+                          width="42.966"
+                          height="15.723"
+                        />
+
+                        <rect
+                          x="397.539"
+                          y="307.477"
+                          transform="matrix(0.9397 0.342 -0.342 0.9397 133.1127 -124.2909)"
+                          width="42.968"
+                          height="15.723"
+                        />
+                        <rect
+                          x="407.996"
+                          y="248.134"
+                          width="42.966"
+                          height="15.723"
+                        />
+
+                        <rect
+                          x="397.536"
+                          y="188.819"
+                          transform="matrix(0.9397 -0.342 0.342 0.9397 -41.9979 155.1646)"
+                          width="42.968"
+                          height="15.723"
+                        />
+
+                        <rect
+                          x="367.429"
+                          y="136.621"
+                          transform="matrix(0.7661 -0.6428 0.6428 0.7661 -1.8874 283.7811)"
+                          width="42.969"
+                          height="15.724"
+                        />
+                        <rect
+                          x="334.886"
+                          y="84.276"
+                          transform="matrix(-0.866 -0.5 0.5 -0.866 586.6924 368.7268)"
+                          width="15.723"
+                          height="42.967"
+                        />
+                        <rect
+                          x="278.258"
+                          y="63.66"
+                          transform="matrix(0.9848 0.1736 -0.1736 0.9848 19.126 -48.3792)"
+                          width="15.723"
+                          height="42.966"
+                        />
+
+                        <rect
+                          x="134.216"
+                          y="56.443"
+                          transform="matrix(0.342 0.9397 -0.9397 0.342 182.959 -132.6761)"
+                          width="104.004"
+                          height="15.723"
+                        />
+
+                        <rect
+                          x="72.871"
+                          y="91.866"
+                          transform="matrix(0.6428 0.766 -0.766 0.6428 120.9948 -60.0334)"
+                          width="104.001"
+                          height="15.723"
+                        />
+                        <rect
+                          x="27.325"
+                          y="146.135"
+                          transform="matrix(0.866 0.5 -0.5 0.866 87.6282 -19.0312)"
+                          width="104.002"
+                          height="15.723"
+                        />
+
+                        <rect
+                          x="3.086"
+                          y="212.716"
+                          transform="matrix(0.9848 0.1737 -0.1737 0.9848 39.1517 -6.2158)"
+                          width="104.004"
+                          height="15.723"
+                        />
+
+                        <rect
+                          x="3.111"
+                          y="283.559"
+                          transform="matrix(0.9848 -0.1737 0.1737 0.9848 -49.7819 14.0032)"
+                          width="104.004"
+                          height="15.723"
+                        />
+                        <rect
+                          x="27.32"
+                          y="350.131"
+                          transform="matrix(0.866 -0.5 0.5 0.866 -168.3728 87.6254)"
+                          width="104.002"
+                          height="15.723"
+                        />
+
+                        <rect
+                          x="72.853"
+                          y="404.42"
+                          transform="matrix(0.6428 -0.766 0.766 0.6428 -271.2199 242.9003)"
+                          width="104.001"
+                          height="15.723"
+                        />
+
+                        <rect
+                          x="178.378"
+                          y="395.687"
+                          transform="matrix(-0.9397 -0.342 0.342 -0.9397 208.1387 932.0757)"
+                          width="15.723"
+                          height="104.004"
+                        />
+                        <rect
+                          x="248.132"
+                          y="407.998"
+                          width="15.723"
+                          height="104.004"
+                        />
+
+                        <rect
+                          x="273.774"
+                          y="439.845"
+                          transform="matrix(-0.342 -0.9397 0.9397 -0.342 16.4819 906.9549)"
+                          width="104.004"
+                          height="15.723"
+                        />
+
+                        <rect
+                          x="335.101"
+                          y="404.425"
+                          transform="matrix(-0.6428 -0.766 0.766 -0.6428 320.1168 973.8383)"
+                          width="104.001"
+                          height="15.723"
+                        />
+                        <rect
+                          x="380.676"
+                          y="350.147"
+                          transform="matrix(-0.866 -0.5 0.5 -0.866 628.3762 884.394)"
+                          width="104.002"
+                          height="15.723"
+                        />
+
+                        <rect
+                          x="449.052"
+                          y="239.404"
+                          transform="matrix(0.1737 -0.9848 0.9848 0.1737 90.5708 690.757)"
+                          width="15.723"
+                          height="104.004"
+                        />
+
+                        <rect
+                          x="404.887"
+                          y="212.739"
+                          transform="matrix(-0.9848 0.1737 -0.1737 -0.9848 945.1505 358.4856)"
+                          width="104.004"
+                          height="15.723"
+                        />
+                        <rect
+                          x="380.671"
+                          y="146.14"
+                          transform="matrix(-0.866 0.5 -0.5 -0.866 884.3768 71.0287)"
+                          width="104.002"
+                          height="15.723"
+                        />
+
+                        <rect
+                          x="335.129"
+                          y="91.848"
+                          transform="matrix(-0.6428 0.766 -0.766 -0.6428 712.3632 -132.7443)"
+                          width="104.001"
+                          height="15.723"
+                        />
+
+                        <rect
+                          x="317.909"
+                          y="12.304"
+                          transform="matrix(0.9397 0.342 -0.342 0.9397 41.6369 -107.5362)"
+                          width="15.723"
+                          height="104.004"
+                        />
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+              <div>
+                <div class="time primary-color">{{ currentTime }}</div>
+                <div class="weather-status primary-color">{{ greeting }}</div>
+              </div>
+            </div>
+            <div class="today-date">
+              <div class="date mt-3"><strong>Today :</strong></div>
+              <div class="current-date">{{ currentDate }}</div>
+              <button
+                class="gradientBtn custom mt-4"
+                (click)="openAttendanceModal()"
+              >
+                View Attendance
+                <span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    xmlns:xlink="http://www.w3.org/1999/xlink"
+                    fill="#000000"
+                    height="800px"
+                    width="800px"
+                    version="1.1"
+                    id="Layer_1"
+                    viewBox="0 0 330 330"
+                    xml:space="preserve"
+                  >
+                    <path
+                      id="XMLID_222_"
+                      d="M250.606,154.389l-150-149.996c-5.857-5.858-15.355-5.858-21.213,0.001  c-5.857,5.858-5.857,15.355,0.001,21.213l139.393,139.39L79.393,304.394c-5.857,5.858-5.857,15.355,0.001,21.213  C82.322,328.536,86.161,330,90,330s7.678-1.464,10.607-4.394l149.999-150.004c2.814-2.813,4.394-6.628,4.394-10.606  C255,161.018,253.42,157.202,250.606,154.389z"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <!-- Model Pop -->
+
+              <!-- Modal Template -->
+              <ng-template #attendanceModal let-modal>
+                <div class="modal-header">
+                  <h4 class="headlevel-three mb-0">Attendance Details</h4>
+                  <button
+                    type="button"
+                    class="closeicon"
+                    aria-label="Close"
+                    (click)="modal.dismiss('Cross click')"
+                  >
+                    x
+                  </button>
+                </div>
+                <div class="modal-body">
+                  <!-- Filter Option -->
+                  <!--  Unified Row for Filters and Buttons -->
+                  <div class="filterbtngrp">
+                    <!-- Month and Year Filters -->
+                    <div class="filter-downsp d-flex flex-wrap gap-2">
+                      <select
+                        [(ngModel)]="selectedMonth"
+                        (change)="applyFilter()"
+                        class="form-select w-auto"
+                      >
+                        <option value="0">All Months</option>
+                        <option *ngFor="let m of months" [value]="m.value">
+                          {{ m.name }}
+                        </option>
+                      </select>
+
+                      <select
+                        [(ngModel)]="selectedYear"
+                        (change)="applyFilter()"
+                        class="form-select w-auto"
+                      >
+                        <option value="0">All Years</option>
+                        <option *ngFor="let y of years" [value]="y">
+                          {{ y }}
+                        </option>
+                      </select>
+                    </div>
+
+                    <!--  Buttons Grouped to Right -->
+                    <div class="d-flex gap-2 filter-downsp">
+                      <button
+                        class="btn btn-outline-secondary"
+                        (click)="clearFilters()"
+                      >
+                        Clear Filters
+                      </button>
+
+                      <div class="dropdown">
+                        <button
+                          class="gradientBtn dropdown-toggle"
+                          type="button"
+                          data-bs-toggle="dropdown"
+                        >
+                          Download
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                          <li>
+                            <a
+                              class="dropdown-item"
+                              style="cursor: pointer"
+                              (click)="downloadCSV()"
+                              >Download as Excel</a
+                            >
+                          </li>
+                          <li>
+                            <a
+                              class="dropdown-item"
+                              style="cursor: pointer"
+                              (click)="downloadPDF()"
+                              >Download as PDF</a
+                            >
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Close Model Filter -->
+                  <ng-container *ngIf="attendanceViewData?.length; else noData">
+                    <div class="table-container">
+                      <div class="table-responsive">
+                        <div class="common-table scroll-container">
+                          <table class="table table-bordered table-striped">
+                            <thead>
+                              <tr>
+                                <th>S.No</th>
+                                <th>Date</th>
+                                <!-- <th>Name</th> -->
+                                <th>Log on</th>
+                                <th>Log off</th>
+                                <th>Total Hours</th>
+                                <th>Location</th>
+                                <th>On-Site/Office</th>
+                                <th>Status</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr
+                                *ngFor="
+                                  let attendance of filteredDays
+                                    | paginate
+                                      : {
+                                          itemsPerPage: itemsPerPage,
+                                          currentPage: currentPage,
+                                        };
+                                  let i = index
+                                "
+                              >
+                                <td>
+                                  {{
+                                    (currentPage - 1) * itemsPerPage + i + 1
+                                  }}.
+                                </td>
+                                <td>
+                                  {{ attendance.date | date: "dd-MM-yyyy" }}
+                                </td>
+                                <!-- <td>{{ attendance.emp_name }}</td> -->
+                                <td>{{ attendance.checkin }}</td>
+                                <td>{{ attendance.checkout }}</td>
+                                <td>{{ attendance.worked_hours }}</td>
+                                <td>
+                                  <span
+                                    class="geo-text"
+                                    [ngClass]="{
+                                      'status-remote':
+                                        attendance.geo_status === 'remote',
+                                      'status-onsite':
+                                        attendance.geo_status === 'onsite',
+                                    }"
+                                    >{{ attendance.geo_status || "-" }}</span
+                                  >
+                                </td>
+                                <td>{{ attendance.geo_office || "-" }}</td>
+                                <td>
+                                  <span
+                                    [ngClass]="{
+                                      'status-present':
+                                        attendance.status === 'Present',
+                                      'status-leave':
+                                        attendance.status === 'Leave',
+                                      'status-absent':
+                                        attendance.status === 'Absent',
+                                      'status-weekend':
+                                        attendance.status === 'wo',
+                                      'status-late':
+                                        attendance.status === 'Late',
+                                      'status-timeout':
+                                        attendance.status === 'Timeout',
+                                      'status-early':
+                                        attendance.status === 'Early',
+                                      'status-holiday':
+                                        attendance.status === 'Holiday',
+                                    }"
+                                    >{{ attendance.status }}</span
+                                  >
+                                </td>
+                                <!-- fsdf -->
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                        <!-- Pagination controls -->
+                        <div class="pagination-wrapper mt-3">
+                          <pagination-controls
+                            (pageChange)="currentPage = $event"
+                          ></pagination-controls>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <ng-template #noData>
+                    <p>No attendance data found.</p>
+                  </ng-template>
+                </div>
+              </ng-template>
+
+              <!-- Model Pop End -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Stats Cards -->
+      <div class="col-lg-8 col-md-12">
+        <!-- First Row of Cards -->
+        <div class="row leavecardBlock">
+          <!-- Total Employees -->
+          <div class="col-lg-4 col-md-6">
+            <div class="card stats-card">
+              <div class="stats-number">
+                <div class="stats-desc">
+                  {{ currentMonthDisplay }}
+                </div>
+
+                <div class="svgtop">
+                  <span class="svgSpan">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      id="Layer_1"
+                      class="icon-col-prim icon-28"
+                      data-name="Layer 1"
+                      width="32"
+                      height="32"
+                      viewBox="0 0 32 32"
+                    >
+                      <path
+                        d="m7.9,29v-.5c-.05-4.64,4.74-6.51,6.15-6.96v-1.69c-.64-.43-2.31-1.73-2.72-3.62-.45-2.12-1.15-7.17,2.18-8.38,2.58-.93,3.9-.1,4.36.31.71.03,1.31.29,1.81.77,1.3,1.26,1.35,3.63,1.35,3.73.26,4.59-1.91,6.51-2.74,7.07.04.42.1,1.21.12,1.97,6.56,1.8,5.75,6.83,5.74,6.89l-.07.42h-.42c-.09,0-9.28-.06-15.25,0h-.5Zm7.12-1.03c3.62,0,6.98.02,8.17.02.02-1.12-.41-4.2-5.4-5.42l-.38-.09v-.39c0-1.13-.15-2.55-.15-2.57l-.04-.35.31-.15c.11-.06,2.77-1.46,2.49-6.32,0-.04-.04-2.08-1.05-3.05-.36-.34-.77-.51-1.31-.49h-.25s-.15-.19-.15-.19c-.05-.07-.95-1.07-3.41-.17-2.59.94-1.94,5.37-1.54,7.23.4,1.87,2.47,3.12,2.5,3.13l.25.15v3.02s-.38.09-.38.09c-.06.01-5.4,1.37-5.75,5.59,1.89-.01,4.04-.02,6.11-.02Z"
+                      />
+                      <path
+                        d="m1.49,22.78v-.53c.05-3.29,3.51-4.93,4.61-5.36l.05-.91h0c-.7,0-1.91-.08-3-.56l.34-.94c-.27-.07-.47.1-.52.22.17-.44.23-3.67.19-6.53-.02-1.31.68-3.76,3.42-4,.28-.51.92-.92,1.66-1.02.79-.1,2.77.03,4.15,3.55l.14.35-.3.23c-3.85,3-1.62,7.77-1.52,7.97l.33.68-1.32.07c.04.29.08.64.11.96,2.33,1.43,2.77,3.46,2.78,3.55l.12.6h-.61c-.37,0-1.24.77-1.83,1.49l-.16.2h-.25s-3.71-.18-7.86-.01l-.53.02Zm4.42-1.09c1.82,0,3.22.04,3.76.06.35-.4,1.08-1.17,1.8-1.5-.25-.61-.88-1.72-2.38-2.57l-.23-.13-.02-.27c-.05-.66-.2-1.69-.2-1.69l-.08-.54.96-.05c-.54-1.57-1.44-5.5,1.78-8.27-.77-1.78-1.82-2.72-2.92-2.59-.58.07-.94.43-.96.57l-.06.42-.43.02c-2.73.05-2.78,2.7-2.78,3.01.06,4.01-.04,5.74-.18,6.51,1.27.42,2.64.3,2.65.3l.58-.05-.15,2.7-.32.11s-3.73,1.28-4.19,4.02c1.2-.04,2.35-.05,3.37-.05Z"
+                      />
+                      <path
+                        d="m30.5,22.76h-8.66l-.07-.41c-.04-.2-.85-.62-1.74-.83l-.35-.08-.16-1.5,2.14-2.93.1-3.25c.19-4.55-2.3-6.36-2.4-6.43l-.24-.17.03-.29c0-.08.22-2.09,1.72-3.19.9-.66,2.05-.85,3.42-.56,4.27.9,3.76,5.77,3.6,7.37l-.03.32c-.1,1.19-1.49,3.08-1.95,3.68.03.31.08.96.12,1.74,4.42,1.94,4.5,4.02,4.5,4.25v2.27Zm-7.92-1h6.92v-1.28s-.11-1.74-4.17-3.44l-.29-.12v-.32c-.06-1.21-.16-2.19-.16-2.2l-.02-.2.13-.16c.68-.86,1.79-2.51,1.86-3.3l.03-.34c.27-2.6.19-5.66-2.81-6.29-1.07-.22-1.95-.1-2.61.39-.87.63-1.18,1.73-1.28,2.23.73.64,2.75,2.79,2.58,7.08l-.11,3.55-2.09,2.87.04.41c.6.17,1.58.52,1.99,1.12Z"
+                      />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+              <div class="stats-label">Total Attendance</div>
+              <div class="cover">
+                <div class="status-indicator status-green"></div>
+                <span class="small">Employee/Admin</span>
+              </div>
+              <div class="stats-icon text-primary">
+                <i class="bi bi-people"></i>
+              </div>
+            </div>
+          </div>
+
+          <!--  PUNCTUAL ARRIVAL CARD -->
+          <div class="col-lg-4 col-md-6">
+            <div
+              class="card stats-card"
+              (click)="openPunctualArrivalModal()"
+              style="cursor: pointer"
+            >
+              <div class="stats-number">
+                <div class="stats-desc">
+                  {{ punctualArrivalStats.total_punctual_arrivals }}
+                </div>
+                <div class="svgtop">
+                  <span class="svgSpan">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="icon-col-prim icon-28"
+                      width="27"
+                      height="29"
+                      viewBox="0 0 27 29"
+                    >
+                      <g id="Layer_2" data-name="Layer 2">
+                        <g>
+                          <path
+                            d="M7.26,10.92A4.74,4.74,0,0,1,2.5,6.21a4.76,4.76,0,1,1,4.76,4.71Zm0-8.42A3.74,3.74,0,0,0,3.5,6.21,3.76,3.76,0,1,0,7.26,2.5Z"
+                            transform="translate(-2.5 -1.5)"
+                          />
+                          <path
+                            d="M16.79,10.87a4.69,4.69,0,0,1-4.71-4.66,4.71,4.71,0,0,1,9.42,0A4.69,4.69,0,0,1,16.79,10.87Zm0-8.32a3.69,3.69,0,0,0-3.71,3.66,3.71,3.71,0,1,0,3.71-3.66Z"
+                            transform="translate(-2.5 -1.5)"
+                          />
+                          <path
+                            d="M22.16,30.5a7.26,7.26,0,1,1,7.34-7.26A7.32,7.32,0,0,1,22.16,30.5Zm0-13.52a6.26,6.26,0,1,0,6.34,6.26A6.31,6.31,0,0,0,22.16,17Z"
+                            transform="translate(-2.5 -1.5)"
+                          />
+                          <path
+                            d="M7.28,25.69A4.7,4.7,0,0,1,5,25.12a5.3,5.3,0,0,1-2.42-3.61,1.84,1.84,0,0,1,0-.33V14.34a1.87,1.87,0,0,1,1.88-1.86h5v1h-5a.87.87,0,0,0-.88.86v6.84a.76.76,0,0,0,0,.15,4.31,4.31,0,0,0,1.93,2.92c1.16.64,2.73.58,4.68-.18l.37.93A8.94,8.94,0,0,1,7.28,25.69Z"
+                            transform="translate(-2.5 -1.5)"
+                          />
+                          <path
+                            d="M13.36,24.64c-.91-1.11-1.63-2.14-2-2.65A2.09,2.09,0,0,1,11,20.81V14.44a1.65,1.65,0,0,1,.44-1.11A2,2,0,0,1,13,12.69h7.06a2.13,2.13,0,0,1,2.14,2.12l-1,0v0a1.13,1.13,0,0,0-1.14-1.12H13a1.05,1.05,0,0,0-.79.31.62.62,0,0,0-.18.44v6.37a1.13,1.13,0,0,0,.19.62c.34.5,1,1.49,1.93,2.58Z"
+                            transform="translate(-2.5 -1.5)"
+                          />
+                          <path
+                            d="M20,23.81c-3.08,0-3.17-.09-3.3-.21l.35-.36.13-.48c.51.09,6.29,0,9.82,0v1C23.71,23.79,21.49,23.81,20,23.81Z"
+                            transform="translate(-2.5 -1.5)"
+                          />
+                        </g>
+                      </g>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+              <div class="stats-label">Punctual Arrival</div>
+              <div class="cover">
+                <div
+                  class="status-indicator"
+                  [ngClass]="{
+                    'status-green':
+                      punctualArrivalStats.punctual_arrival_percentage > 70,
+                    'status-yellow':
+                      punctualArrivalStats.punctual_arrival_percentage > 50 &&
+                      punctualArrivalStats.punctual_arrival_percentage <= 70,
+                    'status-red':
+                      punctualArrivalStats.punctual_arrival_percentage <= 50,
+                  }"
+                ></div>
+                <span class="small" [ngClass]="getPunctualTrendColorClass()">
+                  {{ punctualArrivalStats.punctual_arrival_percentage }}% of
+                  Total Days
+                </span>
+              </div>
+              <div class="stats-icon text-primary">
+                <i class="bi bi-clock-history"></i>
+              </div>
+            </div>
+          </div>
+
+          <!--  COMPLETE PUNCTUAL ARRIVAL MODAL WITH TABS -->
+          <ng-template #punctualArrivalModal let-modal>
+            <div class="modal-header">
+              <h4 class="headlevel-three mb-0">Punctual Arrival Details</h4>
+              <button
+                type="button"
+                class="closeicon"
+                aria-label="Close"
+                aria-hidden="true"
+                (click)="modal.dismiss('Cross click')"
+              >
+                x
+              </button>
+            </div>
+
+            <div class="modal-body">
+              <!--  TAB NAVIGATION -->
+              <ul class="nav nav-tabs" id="punctualArrivalTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" type="button" role="tab">
+                    <i class="bi bi-person-circle me-2"></i>My Punctual Arrivals
+                  </button>
+                </li>
+              </ul>
+
+              <!--  TAB CONTENT -->
+              <div class="tab-content" id="punctualArrivalTabContent">
+                <!-- ========== MY PUNCTUAL ARRIVALS TAB ========== -->
+                <div>
+                  <!-- My Punctual Arrival Statistics Summary -->
+                  <div class="row row-10">
+                    <div class="col-6 col-lg-3 col-sm-6">
+                      <div class="card bg-primary text-white">
+                        <div class="card-body p-0 text-center">
+                          <h5 class="card-title">
+                            {{ punctualArrivalStats.total_punctual_arrivals }}
+                          </h5>
+                          <p class="card-text">Total Punctual Days</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6 col-lg-3 col-sm-6">
+                      <div class="card bg-info text-white">
+                        <div class="card-body p-0 text-center">
+                          <h5 class="card-title">
+                            {{ punctualArrivalStats.total_working_days }}
+                          </h5>
+                          <p class="card-text">Total Working Days</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6 col-lg-3 col-sm-6">
+                      <div class="card bg-success text-white">
+                        <div class="card-body p-0 text-center">
+                          <h5 class="card-title">
+                            {{ punctualArrivalStats.punctual_streak }}
+                          </h5>
+                          <p class="card-text">Current Streak</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6 col-lg-3 col-sm-6">
+                      <div
+                        class="card text-white"
+                        [ngClass]="{
+                          'bg-success':
+                            punctualArrivalStats.punctual_arrival_percentage >
+                            70,
+                          'bg-warning':
+                            punctualArrivalStats.punctual_arrival_percentage >
+                              50 &&
+                            punctualArrivalStats.punctual_arrival_percentage <=
+                              70,
+                          'bg-secondary':
+                            punctualArrivalStats.punctual_arrival_percentage <=
+                            50,
+                        }"
+                      >
+                        <div class="card-body p-0 text-center">
+                          <h5 class="card-title">
+                            {{
+                              punctualArrivalStats.punctual_arrival_percentage
+                            }}%
+                          </h5>
+                          <p class="card-text">Punctual Percentage</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Filter and Search Controls for My Punctual Arrivals -->
+                  <div class="">
+                    <!-- <div class="">
+                      <h6 class="mb-0">
+                        <i class="bi bi-funnel me-2"></i>Filter & Search Options
+                      </h6>
+                    </div> -->
+                    <div class="card-body">
+                      <div class="row g-2 align-items-end">
+                        <!-- Search Input -->
+                        <div class="col-md">
+                          <label class="form-label">Search</label>
+                          <input
+                            type="text"
+                            class="form-control"
+                            placeholder="Search by date, time, status..."
+                            [(ngModel)]="myPunctualArrivalsSearchTerm"
+                          />
+                        </div>
+
+                        <!-- Date Range -->
+                        <div class="col-md">
+                          <label class="form-label">Start Date</label>
+                          <input
+                            type="date"
+                            class="form-control"
+                            [(ngModel)]="myPunctualArrivalsStartDate"
+                          />
+                        </div>
+
+                        <div class="col-md">
+                          <label class="form-label">End Date</label>
+                          <input
+                            type="date"
+                            class="form-control"
+                            [(ngModel)]="myPunctualArrivalsEndDate"
+                          />
+                        </div>
+
+                        <!-- Month Filter -->
+                        <div class="col-md">
+                          <label class="form-label">Month</label>
+                          <select
+                            class="form-select"
+                            [(ngModel)]="myPunctualArrivalsSelectedMonth"
+                          >
+                            <option value="0">All Months</option>
+                            <option *ngFor="let m of months" [value]="m.value">
+                              {{ m.name }}
+                            </option>
+                          </select>
+                        </div>
+
+                        <!-- Year Filter -->
+                        <div class="col-md">
+                          <label class="form-label">Year</label>
+                          <select
+                            class="form-select"
+                            [(ngModel)]="myPunctualArrivalsSelectedYear"
+                          >
+                            <option value="0">All Years</option>
+                            <option *ngFor="let y of years" [value]="y">
+                              {{ y }}
+                            </option>
+                          </select>
+                        </div>
+
+                        <!-- Clear Filters Button -->
+                        <div class="col-md">
+                          <label class="form-label">&nbsp;</label>
+                          <button
+                            class="btn btn-outline-secondary w-100"
+                            (click)="clearMyPunctualArrivalsFilters()"
+                            title="Clear all filters"
+                          >
+                            Clear Filter
+                          </button>
+                        </div>
+
+                        <!-- Download Dropdown for My Punctual Arrival -->
+                        <div class="col-md">
+                          <label class="form-label mob-down-label">&nbsp;</label>
+                          <div class="dropdown w-100">
+                            <button
+                              class="gradientBtn dropdown-toggle w-100"
+                              type="button"
+                              data-bs-toggle="dropdown"
+                            >
+                              Download
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                              <li>
+                                <a
+                                  class="dropdown-item"
+                                  style="cursor: pointer"
+                                  (click)="downloadMyPunctualArrivalsCSV()"
+                                  >Download as Excel</a
+                                >
+                              </li>
+                              <li>
+                                <a
+                                  class="dropdown-item"
+                                  style="cursor: pointer"
+                                  (click)="downloadMyPunctualArrivalsPDF()"
+                                  >Download as PDF</a
+                                >
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- My Punctual Arrival Details Table -->
+                  <div
+                    class="table-container mt-3"
+                    *ngIf="
+                      punctualArrivalStats.punctual_arrivals_details &&
+                        punctualArrivalStats.punctual_arrivals_details.length >
+                          0;
+                      else noMyPunctualData
+                    "
+                  >
+                    <div class="table-responsive">
+                      <div class="common-table scroll-container">
+                        <table class="table table-bordered table-striped">
+                          <thead>
+                            <tr>
+                              <th scope="col">S.No</th>
+                              <th scope="col">Date</th>
+                              <th scope="col">Check-in Time</th>
+                              <th scope="col">Check-out Time</th>
+                              <th scope="col">Punctuality</th>
+                              <th scope="col">Status</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr
+                              *ngFor="
+                                let punctualDay of filteredMyPunctualArrivals
+                                  | paginate
+                                    : {
+                                        itemsPerPage: 5,
+                                        currentPage:
+                                          myPunctualArrivalsCurrentPage,
+                                        id: 'myPunctualArrivalsPagination',
+                                      };
+                                let i = index
+                              "
+                            >
+                              <th scope="row">
+                                {{
+                                  (myPunctualArrivalsCurrentPage - 1) * 5 +
+                                    i +
+                                    1
+                                }}
+                              </th>
+                              <td>
+                                <strong>{{
+                                  punctualDay.date | date: "dd MMM yyyy"
+                                }}</strong>
+                                <br />
+                                <small class="text-muted">{{
+                                  punctualDay.date | date: "EEEE"
+                                }}</small>
+                              </td>
+                              <td>
+                                <span class="">{{
+                                  punctualDay.checkin_time
+                                }}</span>
+                              </td>
+                              <td>
+                                <span class=" ">{{
+                                  punctualDay.checkout_time
+                                }}</span>
+                              </td>
+                              <td>
+                                <span class="badge bg-success">
+                                  <i class="bi bi-check-circle me-1"></i>On Time
+                                </span>
+                              </td>
+                              <td>
+                                <span class="badge bg-primary">{{
+                                  punctualDay.current_status
+                                }}</span>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <!-- Pagination controls moved outside table-responsive -->
+                      <div
+                        class="pagination-wrapper mt-3"
+                        *ngIf="filteredMyPunctualArrivals.length > 7"
+                      >
+                        <pagination-controls
+                          id="myPunctualArrivalsPagination"
+                          (pageChange)="myPunctualArrivalsCurrentPage = $event"
+                        ></pagination-controls>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Results count for My Punctual Arrivals -->
+                  <div class="text-muted small">
+                    <p>
+                      Showing {{ filteredMyPunctualArrivals.length }} of
+                      {{
+                        punctualArrivalStats.punctual_arrivals_details
+                          ?.length || 0
+                      }}
+                      punctual arrivals
+                    </p>
+                  </div>
+
+                  <!-- No My Punctual Data Template -->
+                  <ng-template #noMyPunctualData>
+                    <div class="text-center py-5">
+                      <i
+                        class="bi bi-clock-history text-muted"
+                        style="font-size: 3rem"
+                      ></i>
+                      <h4 class="mt-3 text-muted">No Punctual Arrivals</h4>
+                      <p class="text-muted">
+                        No punctual arrivals found for your account. Keep
+                        arriving on time!
+                      </p>
+                    </div>
+                  </ng-template>
+
+                  <!-- My Performance Indicator -->
+                  <div
+                    class="mt-4 p-3 rounded"
+                    [ngClass]="{
+                      'bg-success bg-opacity-10 border border-success':
+                        punctualArrivalStats.punctual_arrival_percentage > 70,
+                      'bg-warning bg-opacity-10 border border-warning':
+                        punctualArrivalStats.punctual_arrival_percentage > 50 &&
+                        punctualArrivalStats.punctual_arrival_percentage <= 70,
+                      'bg-secondary bg-opacity-10 border border-secondary':
+                        punctualArrivalStats.punctual_arrival_percentage <= 50,
+                    }"
+                  >
+                    <div class="d-flex align-items-center">
+                      <i
+                        class="bi"
+                        [ngClass]="{
+                          'bi-trophy text-success':
+                            punctualArrivalStats.punctual_arrival_percentage >
+                            70,
+                          'bi-star text-warning':
+                            punctualArrivalStats.punctual_arrival_percentage >
+                              50 &&
+                            punctualArrivalStats.punctual_arrival_percentage <=
+                              70,
+                          'bi-clock text-secondary':
+                            punctualArrivalStats.punctual_arrival_percentage <=
+                            50,
+                        }"
+                        style="font-size: 1.5rem; margin-right: 10px"
+                      ></i>
+                      <div>
+                        <strong
+                          >Performance:
+                          {{ getPunctualPercentageTrend() }}</strong
+                        >
+                        <p class="mb-0 small">
+                          <span
+                            *ngIf="
+                              punctualArrivalStats.punctual_arrival_percentage >
+                              70
+                            "
+                            class="text-success"
+                          >
+                            Excellent! You're consistently punctual and
+                            reliable.
+                          </span>
+                          <span
+                            *ngIf="
+                              punctualArrivalStats.punctual_arrival_percentage >
+                                50 &&
+                              punctualArrivalStats.punctual_arrival_percentage <=
+                                70
+                            "
+                            class="text-warning"
+                          >
+                            Good job! You arrive on time most of the time. Keep
+                            it up!
+                          </span>
+                          <span
+                            *ngIf="
+                              punctualArrivalStats.punctual_arrival_percentage <=
+                              50
+                            "
+                            class=""
+                          >
+                            There's room for improvement. Try to arrive on time
+                            more consistently.
+                          </span>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                (click)="modal.dismiss('Close')"
+              >
+                <i class="bi bi-x-circle me-1"></i>Close
+              </button>
+              <button
+                type="button"
+                class="gradientBtn"
+                (click)="fetchPunctualArrivalData()"
+              >
+                <i class="bi bi-arrow-clockwise me-1"></i>Refresh Data
+              </button>
+            </div> -->
+          </ng-template>
+
+          <!--  ABSENT CARD -->
+          <div class="col-lg-4 col-md-6">
+            <div
+              class="card stats-card"
+              (click)="openAbsentModal()"
+              style="cursor: pointer"
+            >
+              <div class="stats-number">
+                <div class="stats-desc">
+                  {{ absentStats.total_absent_days }}
+                </div>
+                <div class="svgtop">
+                  <span class="svgSpan">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="icon-col-prim icon-28"
+                      width="27"
+                      height="29"
+                      viewBox="0 0 27 29"
+                    >
+                      <g id="Layer_2" data-name="Layer 2">
+                        <g>
+                          <path
+                            d="M7.26,10.92A4.74,4.74,0,0,1,2.5,6.21a4.76,4.76,0,1,1,4.76,4.71Zm0-8.42A3.74,3.74,0,0,0,3.5,6.21,3.76,3.76,0,1,0,7.26,2.5Z"
+                            transform="translate(-2.5 -1.5)"
+                          />
+                          <path
+                            d="M16.79,10.87a4.69,4.69,0,0,1-4.71-4.66,4.71,4.71,0,0,1,9.42,0A4.69,4.69,0,0,1,16.79,10.87Zm0-8.32a3.69,3.69,0,0,0-3.71,3.66,3.71,3.71,0,1,0,3.71-3.66Z"
+                            transform="translate(-2.5 -1.5)"
+                          />
+                          <path
+                            d="M22.16,30.5a7.26,7.26,0,1,1,7.34-7.26A7.32,7.32,0,0,1,22.16,30.5Zm0-13.52a6.26,6.26,0,1,0,6.34,6.26A6.31,6.31,0,0,0,22.16,17Z"
+                            transform="translate(-2.5 -1.5)"
+                          />
+                          <path
+                            d="M7.28,25.69A4.7,4.7,0,0,1,5,25.12a5.3,5.3,0,0,1-2.42-3.61,1.84,1.84,0,0,1,0-.33V14.34a1.87,1.87,0,0,1,1.88-1.86h5v1h-5a.87.87,0,0,0-.88.86v6.84a.76.76,0,0,0,0,.15,4.31,4.31,0,0,0,1.93,2.92c1.16.64,2.73.58,4.68-.18l.37.93A8.94,8.94,0,0,1,7.28,25.69Z"
+                            transform="translate(-2.5 -1.5)"
+                          />
+                          <path
+                            d="M13.36,24.64c-.91-1.11-1.63-2.14-2-2.65A2.09,2.09,0,0,1,11,20.81V14.44a1.65,1.65,0,0,1,.44-1.11A2,2,0,0,1,13,12.69h7.06a2.13,2.13,0,0,1,2.14,2.12l-1,0v0a1.13,1.13,0,0,0-1.14-1.12H13a1.05,1.05,0,0,0-.79.31.62.62,0,0,0-.18.44v6.37a1.13,1.13,0,0,0,.19.62c.34.5,1,1.49,1.93,2.58Z"
+                            transform="translate(-2.5 -1.5)"
+                          />
+                          <path
+                            d="M20,23.81c-3.08,0-3.17-.09-3.3-.21l.35-.36.13-.48c.51.09,6.29,0,9.82,0v1C23.71,23.79,21.49,23.81,20,23.81Z"
+                            transform="translate(-2.5 -1.5)"
+                          />
+                        </g>
+                      </g>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+              <div class="stats-label">Absent Days</div>
+              <div class="cover">
+                <div
+                  class="status-indicator"
+                  [ngClass]="{
+                    'status-red': absentStats.absent_percentage > 10,
+                    'status-yellow':
+                      absentStats.absent_percentage > 5 &&
+                      absentStats.absent_percentage <= 10,
+                    'status-green': absentStats.absent_percentage <= 5,
+                  }"
+                ></div>
+                <span class="small" [ngClass]="getAbsentTrendColorClass()">
+                  {{ absentStats.absent_percentage }}% of Total Days
+                </span>
+              </div>
+              <div class="stats-icon text-primary">
+                <i class="bi bi-calendar-x"></i>
+              </div>
+            </div>
+          </div>
+
+          <!--  COMPLETE ABSENT MODAL WITH TABS -->
+          <ng-template #absentModal let-modal>
+            <div class="modal-header">
+              <h4 class="headlevel-three mb-0">Absent Days Details</h4>
+              <button
+                type="button"
+                class="closeicon"
+                aria-label="Close"
+                (click)="modal.dismiss('Cross click')"
+                aria-hidden="true"
+              >
+                x
+              </button>
+            </div>
+
+            <div class="modal-body scroll-class">
+              <!--  TAB NAVIGATION -->
+              <ul class="nav nav-tabs mb-4" id="absentTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" type="button" role="tab">
+                    <i class="bi bi-person-circle me-2"></i>My Absent Days
+                  </button>
+                </li>
+              </ul>
+
+              <!--  TAB CONTENT -->
+              <div class="tab-content" id="absentTabContent">
+                <!-- ========== MY ABSENT DAYS TAB ========== -->
+                <div>
+                  <!-- My Absent Days Statistics Summary -->
+                  <div class="row row-10">
+                    <div class="col-6 col-lg-3 col-sm-6">
+                      <div class="card bg-danger text-white">
+                        <div class="card-body text-center">
+                          <h5 class="card-title">
+                            {{ absentStats.total_absent_days }}
+                          </h5>
+                          <p class="card-text">Total Absent Days</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6 col-lg-3 col-sm-6">
+                      <div class="card bg-info text-white">
+                        <div class="card-body text-center">
+                          <h5 class="card-title">
+                            {{ absentStats.total_working_days }}
+                          </h5>
+                          <p class="card-text">Total Working Days</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6 col-lg-3 col-sm-6">
+                      <div class="card bg-warning text-white">
+                        <div class="card-body text-center">
+                          <h5 class="card-title">
+                            {{ absentStats.consecutive_absent_days }}
+                          </h5>
+                          <p class="card-text">Consecutive Absent</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6 col-lg-3 col-sm-6">
+                      <div
+                        class="card text-white"
+                        [ngClass]="{
+                          'bg-danger': absentStats.absent_percentage > 10,
+                          'bg-warning':
+                            absentStats.absent_percentage > 5 &&
+                            absentStats.absent_percentage <= 10,
+                          'bg-success': absentStats.absent_percentage <= 5,
+                        }"
+                      >
+                        <div class="card-body text-center">
+                          <h5 class="card-title">
+                            {{ absentStats.absent_percentage }}%
+                          </h5>
+                          <p class="card-text">Absent Percentage</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Filter and Search Controls for My Absent Days -->
+                  <div class="">
+                    <!-- <div class="">
+                      <h6 class="mb-0">
+                        <i class="bi bi-funnel me-2"></i>Filter & Search Options
+                      </h6>
+                    </div> -->
+                    <div class="card-body">
+                      <div class="row g-3">
+                        <!-- Search Input -->
+                        <div class="col-md-2">
+                          <label class="form-label">Search</label>
+                          <input
+                            type="text"
+                            class="form-control"
+                            placeholder="Search by date, reason, status..."
+                            [(ngModel)]="myAbsentSearchTerm"
+                          />
+                        </div>
+
+                        <!-- Date Range -->
+                        <div class="col-md-2">
+                          <label class="form-label">Start Date</label>
+                          <input
+                            type="date"
+                            class="form-control"
+                            [(ngModel)]="myAbsentStartDate"
+                          />
+                        </div>
+
+                        <div class="col-md-2">
+                          <label class="form-label">End Date</label>
+                          <input
+                            type="date"
+                            class="form-control"
+                            [(ngModel)]="myAbsentEndDate"
+                          />
+                        </div>
+
+                        <!-- Month Filter -->
+                        <div class="col-md-2">
+                          <label class="form-label">Month</label>
+                          <select
+                            class="form-select"
+                            [(ngModel)]="myAbsentSelectedMonth"
+                          >
+                            <option value="0">All Months</option>
+                            <option *ngFor="let m of months" [value]="m.value">
+                              {{ m.name }}
+                            </option>
+                          </select>
+                        </div>
+
+                        <!-- Year Filter -->
+                        <div class="col-md-2">
+                          <label class="form-label">Year</label>
+                          <select
+                            class="form-select"
+                            [(ngModel)]="myAbsentSelectedYear"
+                          >
+                            <option value="0">All Years</option>
+                            <option *ngFor="let y of years" [value]="y">
+                              {{ y }}
+                            </option>
+                          </select>
+                        </div>
+
+                        <!-- Clear Filters Button -->
+                        <div class="col-md-2">
+                          <label class="form-label">&nbsp;</label>
+                          <button
+                            class="btn btn-outline-secondary w-100"
+                            (click)="clearMyAbsentFilters()"
+                            title="Clear all filters"
+                          >
+                            Clear Filter
+                          </button>
+                        </div>
+                      </div>
+
+                      <!-- Download Dropdown for My Absent Days -->
+                      <div class="row mt-3 justify-content-end">
+                        <div class="col-md-2">
+                          <div class="dropdown w-100">
+                            <button
+                              class="gradientBtn dropdown-toggle w-100"
+                              type="button"
+                              data-bs-toggle="dropdown"
+                            >
+                              Download
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                              <li>
+                                <a
+                                  class="dropdown-item"
+                                  style="cursor: pointer"
+                                  (click)="downloadMyAbsentCSV()"
+                                  >Download as Excel</a
+                                >
+                              </li>
+                              <li>
+                                <a
+                                  class="dropdown-item"
+                                  style="cursor: pointer"
+                                  (click)="downloadMyAbsentPDF()"
+                                  >Download as PDF</a
+                                >
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- My Absent Days Details Table -->
+                  <div class="table-container mt-3">
+                    <div
+                      class="table-responsive"
+                      *ngIf="
+                        absentStats.absent_records &&
+                          absentStats.absent_records.length > 0;
+                        else noMyAbsentData
+                      "
+                    >
+                      <div class="common-table scroll-container">
+                        <table
+                          class="table table-bordered table-striped table-hover"
+                        >
+                          <thead class="table-danger">
+                            <tr>
+                              <th scope="col">#</th>
+                              <th scope="col">Date</th>
+                              <th scope="col">Day</th>
+                              <th scope="col">Employee Name</th>
+                              <th scope="col">Check-in Time</th>
+                              <th scope="col">Status</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr
+                              *ngFor="
+                                let absentDay of filteredMyAbsent
+                                  | paginate
+                                    : {
+                                        itemsPerPage: 5,
+                                        currentPage: myAbsentCurrentPage,
+                                        id: 'myAbsentPagination',
+                                      };
+                                let i = index
+                              "
+                            >
+                              <th scope="row">
+                                {{ (myAbsentCurrentPage - 1) * 5 + i + 1 }}
+                              </th>
+                              <td>
+                                <strong>{{
+                                  absentDay.date | date: "dd MMM yyyy"
+                                }}</strong>
+                              </td>
+                              <td>
+                                <small class="text-muted">{{
+                                  absentDay.date | date: "EEEE"
+                                }}</small>
+                              </td>
+                              <td>
+                                <span class="badge bg-info">{{
+                                  absentDay.emp_name || "Not Specified"
+                                }}</span>
+                              </td>
+                              <td>
+                                <small class="text-muted">{{
+                                  absentDay.checkin || "Not Available"
+                                }}</small>
+                              </td>
+                              <td>
+                                <span class="badge bg-danger">
+                                  <i class="bi bi-x-circle me-1"></i
+                                  >{{ absentDay.status || "Absent" }}
+                                </span>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <!-- Pagination controls moved outside table-responsive -->
+                      <div
+                        class="pagination-wrapper mt-3"
+                        *ngIf="filteredMyAbsent.length > 7"
+                      >
+                        <pagination-controls
+                          id="myAbsentPagination"
+                          (pageChange)="myAbsentCurrentPage = $event"
+                        ></pagination-controls>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Results count for My Absent Days -->
+                  <div class="mt-2 text-muted small">
+                    <p>
+                      Showing {{ filteredMyAbsent.length }} of
+                      {{ absentStats.absent_records?.length || 0 }} absent days
+                    </p>
+                  </div>
+
+                  <!-- No My Absent Data Template -->
+                  <ng-template #noMyAbsentData>
+                    <div class="text-center py-5">
+                      <i
+                        class="bi bi-calendar-x text-muted"
+                        style="font-size: 3rem"
+                      ></i>
+                      <h4 class="mt-3 text-muted">No Absent Days</h4>
+                      <p class="text-muted">
+                        No absent days found for your account. Great attendance
+                        record!
+                      </p>
+                    </div>
+                  </ng-template>
+
+                  <!-- My Performance Indicator -->
+                  <div
+                    class="mt-4 p-3 rounded"
+                    [ngClass]="{
+                      'bg-danger bg-opacity-10 border border-danger':
+                        absentStats.absent_percentage > 10,
+                      'bg-warning bg-opacity-10 border border-warning':
+                        absentStats.absent_percentage > 5 &&
+                        absentStats.absent_percentage <= 10,
+                      'bg-success bg-opacity-10 border border-success':
+                        absentStats.absent_percentage <= 5,
+                    }"
+                  >
+                    <div class="d-flex align-items-center">
+                      <i
+                        class="bi"
+                        [ngClass]="{
+                          'bi-exclamation-triangle text-danger':
+                            absentStats.absent_percentage > 10,
+                          'bi-info-circle text-warning':
+                            absentStats.absent_percentage > 5 &&
+                            absentStats.absent_percentage <= 10,
+                          'bi-check-circle text-success':
+                            absentStats.absent_percentage <= 5,
+                        }"
+                        style="font-size: 1.5rem; margin-right: 10px"
+                      ></i>
+                      <div>
+                        <strong
+                          >Attendance Status:
+                          {{ getAbsentPercentageTrend() }}</strong
+                        >
+                        <p class="mb-0 small">
+                          <span
+                            *ngIf="absentStats.absent_percentage > 10"
+                            class="text-danger"
+                          >
+                            High absenteeism detected. Please improve your
+                            attendance.
+                          </span>
+                          <span
+                            *ngIf="
+                              absentStats.absent_percentage > 5 &&
+                              absentStats.absent_percentage <= 10
+                            "
+                            class="text-warning"
+                          >
+                            Moderate absenteeism. Try to maintain better
+                            attendance.
+                          </span>
+                          <span
+                            *ngIf="absentStats.absent_percentage <= 5"
+                            class=""
+                          >
+                            Excellent attendance! Keep up the good work.
+                          </span>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                (click)="modal.dismiss('Close')"
+              >
+                <i class="bi bi-x-circle me-1"></i>Close
+              </button>
+              <button
+                type="button"
+                class="gradientBtn"
+                (click)="fetchAbsentData()"
+              >
+                <i class="bi bi-arrow-clockwise me-1"></i>Refresh Data
+              </button>
+            </div> -->
+          </ng-template>
+
+          <!--  UPDATED LATE ARRIVAL CARD -->
+          <div class="col-lg-4 col-md-6">
+            <div
+              class="card stats-card"
+              (click)="openLateArrivalModal()"
+              style="cursor: pointer"
+            >
+              <div class="stats-number">
+                <div class="stats-desc">
+                  {{ lateArrivalStats.total_late_arrivals }}
+                </div>
+                <div class="svgtop">
+                  <span class="svgSpan">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="icon-col-prim icon-28"
+                      width="27"
+                      height="29"
+                      viewBox="0 0 27 29"
+                    >
+                      <g id="Layer_2" data-name="Layer 2">
+                        <g>
+                          <path
+                            d="M16,30.5a13.28,13.28,0,0,1-13.5-13A13.28,13.28,0,0,1,16,4.48a13.28,13.28,0,0,1,13.5,13A13.28,13.28,0,0,1,16,30.5Zm0-25a12.28,12.28,0,0,0-12.5,12A12.28,12.28,0,0,0,16,29.5a12.28,12.28,0,0,0,12.5-12A12.28,12.28,0,0,0,16,5.48Z"
+                            transform="translate(-2.5 -1.5)"
+                          />
+                          <rect x="9.28" width="8.68" height="1" />
+                          <rect
+                            x="24.81"
+                            y="7.18"
+                            width="2.86"
+                            height="1"
+                            transform="translate(-0.49 18.84) rotate(-43.89)"
+                          />
+                          <polygon
+                            points="10.4 22.65 7.27 16.49 0.5 16.49 0.5 15.49 7.88 15.49 10.43 20.51 16.6 9.18 19.73 15.42 26.5 15.49 26.5 16.49 19.11 16.42 16.56 11.34 10.4 22.65"
+                          />
+                        </g>
+                      </g>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+              <div class="stats-label">Late Arrival</div>
+              <div class="cover">
+                <div
+                  class="status-indicator"
+                  [ngClass]="{
+                    'status-red': lateArrivalStats.late_arrival_percentage > 15,
+                    'status-yellow':
+                      lateArrivalStats.late_arrival_percentage > 8 &&
+                      lateArrivalStats.late_arrival_percentage <= 15,
+                    'status-green':
+                      lateArrivalStats.late_arrival_percentage <= 8,
+                  }"
+                ></div>
+                <span class="small" [ngClass]="getTrendColorClass()">
+                  {{ lateArrivalStats.late_arrival_percentage }}% of Total Days
+                </span>
+              </div>
+              <div class="stats-icon text-primary">
+                <i class="bi bi-clock-history"></i>
+              </div>
+            </div>
+          </div>
+
+          <!--  COMPLETE LATE ARRIVAL MODAL WITH TABS -->
+          <ng-template #lateArrivalModal let-modal>
+            <div class="modal-header">
+              <h4 class="headlevel-three mb-0">Late Arrival Details</h4>
+              <button
+                type="button"
+                class="closeicon"
+                aria-label="Close"
+                (click)="modal.dismiss('Cross click')"
+              >
+                x
+              </button>
+            </div>
+
+            <div class="modal-body scroll-class">
+              <!--  TAB NAVIGATION -->
+              <ul class="nav nav-tabs mb-4" id="lateArrivalTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" type="button" role="tab">
+                    <i class="bi bi-person-circle me-2"></i>My Late Arrivals
+                  </button>
+                </li>
+              </ul>
+
+              <!--  TAB CONTENT -->
+              <div class="tab-content" id="lateArrivalTabContent">
+                <!-- ========== MY LATE ARRIVALS TAB ========== -->
+                <div>
+                  <!-- My Late Arrival Statistics Summary -->
+                  <div class="row row-10 mb-4">
+                    <div class="col-6 col-lg-3 col-sm-6">
+                      <div class="card bg-danger text-white">
+                        <div class="card-body p-0 text-center">
+                          <h5 class="card-title">
+                            {{ lateArrivalStats.total_late_arrivals }}
+                          </h5>
+                          <p class="card-text">Total Late Days</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6 col-lg-3 col-sm-6">
+                      <div class="card bg-warning text-white">
+                        <div class="card-body p-0 text-center">
+                          <h5 class="card-title">
+                            {{
+                              formatLateDuration(
+                                lateArrivalStats.total_late_minutes
+                              )
+                            }}
+                          </h5>
+                          <p class="card-text">Total Late Time</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6 col-lg-3 col-sm-6">
+                      <div class="card bg-info text-white">
+                        <div class="card-body p-0 text-center">
+                          <h5 class="card-title">
+                            {{
+                              formatLateDuration(
+                                lateArrivalStats.average_late_minutes
+                              )
+                            }}
+                          </h5>
+                          <p class="card-text">Average Late Time</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6 col-lg-3 col-sm-6">
+                      <div
+                        class="card text-white"
+                        [ngClass]="{
+                          'bg-success':
+                            lateArrivalStats.late_arrival_percentage <= 8,
+                          'bg-warning':
+                            lateArrivalStats.late_arrival_percentage > 8 &&
+                            lateArrivalStats.late_arrival_percentage <= 15,
+                          'bg-danger':
+                            lateArrivalStats.late_arrival_percentage > 15,
+                        }"
+                      >
+                        <div class="card-body p-0 text-center">
+                          <h5 class="card-title">
+                            {{ lateArrivalStats.late_arrival_percentage }}%
+                          </h5>
+                          <p class="card-text">Late Percentage</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Filter and Search Controls for My Late Arrivals -->
+                  <div class="">
+                    <!-- <div class="">
+                      <h6 class="mb-0">
+                        <i class="bi bi-funnel me-2"></i>Filter & Search Options
+                      </h6>
+                    </div> -->
+                    <div class="card-body">
+                      <div class="row g-2 align-items-end">
+                        <!-- Search Input -->
+                        <div class="col-md">
+                          <label class="form-label">Search</label>
+                          <input
+                            type="text"
+                            class="form-control"
+                            placeholder="Search by date, time, status..."
+                            [(ngModel)]="myLateArrivalsSearchTerm"
+                          />
+                        </div>
+
+                        <!-- Date Range -->
+                        <div class="col-md">
+                          <label class="form-label">Start Date</label>
+                          <input
+                            type="date"
+                            class="form-control"
+                            [(ngModel)]="myLateArrivalsStartDate"
+                          />
+                        </div>
+
+                        <div class="col-md">
+                          <label class="form-label">End Date</label>
+                          <input
+                            type="date"
+                            class="form-control"
+                            [(ngModel)]="myLateArrivalsEndDate"
+                          />
+                        </div>
+
+                        <!-- Month Filter -->
+                        <div class="col-md">
+                          <label class="form-label">Month</label>
+                          <select
+                            class="form-select"
+                            [(ngModel)]="myLateArrivalsSelectedMonth"
+                          >
+                            <option value="0">All Months</option>
+                            <option *ngFor="let m of months" [value]="m.value">
+                              {{ m.name }}
+                            </option>
+                          </select>
+                        </div>
+
+                        <!-- Year Filter -->
+                        <div class="col-md">
+                          <label class="form-label">Year</label>
+                          <select
+                            class="form-select"
+                            [(ngModel)]="myLateArrivalsSelectedYear"
+                          >
+                            <option value="0">All Years</option>
+                            <option *ngFor="let y of years" [value]="y">
+                              {{ y }}
+                            </option>
+                          </select>
+                        </div>
+
+                        <!-- Clear Filters Button -->
+                        <div class="col-md">
+                          <label class="form-label">&nbsp;</label>
+                          <button
+                            class="btn btn-outline-secondary w-100"
+                            (click)="clearMyLateArrivalsFilters()"
+                            title="Clear all filters"
+                          >
+                            Clear Filter
+                          </button>
+                        </div>
+
+                        <!-- Download Dropdown for My Late Arrival -->
+                        <div class="col-md">
+                          <label class="form-label mob-down-label">&nbsp;</label>
+                          <div class="dropdown w-100">
+                            <button
+                              class="gradientBtn dropdown-toggle w-100"
+                              type="button"
+                              data-bs-toggle="dropdown"
+                            >
+                              Download
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                              <li>
+                                <a
+                                  class="dropdown-item"
+                                  style="cursor: pointer"
+                                  (click)="downloadMyLateArrivalsCSV()"
+                                  >Download as Excel</a
+                                >
+                              </li>
+                              <li>
+                                <a
+                                  class="dropdown-item"
+                                  style="cursor: pointer"
+                                  (click)="downloadMyLateArrivalsPDF()"
+                                  >Download as PDF</a
+                                >
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- My Late Arrival Details Table -->
+                  <div
+                    class="table-container mt-3"
+                    *ngIf="
+                      lateArrivalStats.late_arrivals_details &&
+                        lateArrivalStats.late_arrivals_details.length > 0;
+                      else noMyLateData
+                    "
+                  >
+                    <div class="table-responsive">
+                      <div class="common-table scroll-container">
+                        <table
+                          class="table table-bordered table-striped table-hover"
+                        >
+                          <thead class="">
+                            <tr>
+                              <th scope="col">S.No.</th>
+                              <th scope="col">Date</th>
+                              <th scope="col">Check-in Time</th>
+                              <th scope="col">Check-out Time</th>
+                              <th scope="col">Minutes Late</th>
+                              <th scope="col">Duration Late</th>
+                              <th scope="col">Status</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr
+                              *ngFor="
+                                let lateDay of filteredMyLateArrivals
+                                  | paginate
+                                    : {
+                                        itemsPerPage: 5,
+                                        currentPage: myLateArrivalsCurrentPage,
+                                        id: 'myLateArrivalsPagination',
+                                      };
+                                let i = index
+                              "
+                            >
+                              <th scope="row">
+                                {{
+                                  (myLateArrivalsCurrentPage - 1) * 5 + i + 1
+                                }}
+                              </th>
+                              <td>
+                                <strong>{{
+                                  lateDay.date | date: "dd MMM yyyy"
+                                }}</strong>
+                                <br />
+                                <small class="text-muted">{{
+                                  lateDay.date | date: "EEEE"
+                                }}</small>
+                              </td>
+                              <td>
+                                <span class="">{{ lateDay.checkin_time }}</span>
+                              </td>
+                              <td>
+                                <span class="">{{
+                                  lateDay.checkout_time
+                                }}</span>
+                              </td>
+                              <td>
+                                <span class="text-danger fw-bold"
+                                  >{{ lateDay.minutes_late }} min</span
+                                >
+                              </td>
+                              <td>
+                                <span
+                                  class="badge"
+                                  [ngClass]="{
+                                    'bg-danger': lateDay.minutes_late > 30,
+                                    'bg-warning':
+                                      lateDay.minutes_late > 15 &&
+                                      lateDay.minutes_late <= 30,
+                                    'bg-info': lateDay.minutes_late <= 15,
+                                  }"
+                                >
+                                  {{ lateDay.hours_minutes_late }}
+                                </span>
+                              </td>
+                              <td>
+                                <span class="badge bg-secondary">{{
+                                  lateDay.current_status
+                                }}</span>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <!-- Pagination controls moved outside table-responsive -->
+                      <div
+                        class="pagination-wrapper mt-3"
+                        *ngIf="filteredMyLateArrivals.length > 5"
+                      >
+                        <pagination-controls
+                          id="myLateArrivalsPagination"
+                          (pageChange)="myLateArrivalsCurrentPage = $event"
+                        ></pagination-controls>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Results count for My Late Arrivals -->
+                  <div class="mt-2 text-muted small">
+                    <p>
+                      Showing {{ filteredMyLateArrivals.length }} of
+                      {{ lateArrivalStats.late_arrivals_details?.length || 0 }}
+                      late arrivals
+                    </p>
+                  </div>
+
+                  <!-- No My Late Data Template -->
+                  <ng-template #noMyLateData>
+                    <div class="text-center py-5">
+                      <i
+                        class="bi bi-check-circle-fill text-success"
+                        style="font-size: 3rem"
+                      ></i>
+                      <h4 class="mt-3 text-success">Excellent Punctuality!</h4>
+                      <p class="text-muted">
+                        No late arrivals found. Keep up the great work!
+                      </p>
+                    </div>
+                  </ng-template>
+
+                  <!-- My Performance Indicator -->
+                  <div
+                    class="mt-4 p-3 rounded"
+                    [ngClass]="{
+                      'bg-success bg-opacity-10 border border-success':
+                        lateArrivalStats.late_arrival_percentage <= 8,
+                      'bg-warning bg-opacity-10 border border-warning':
+                        lateArrivalStats.late_arrival_percentage > 8 &&
+                        lateArrivalStats.late_arrival_percentage <= 15,
+                      'bg-danger bg-opacity-10 border border-danger':
+                        lateArrivalStats.late_arrival_percentage > 15,
+                    }"
+                  >
+                    <div class="d-flex align-items-center">
+                      <i
+                        class="bi"
+                        [ngClass]="{
+                          'bi-emoji-smile text-success':
+                            lateArrivalStats.late_arrival_percentage <= 8,
+                          'bi-emoji-neutral text-warning':
+                            lateArrivalStats.late_arrival_percentage > 8 &&
+                            lateArrivalStats.late_arrival_percentage <= 15,
+                          'bi-emoji-frown text-danger':
+                            lateArrivalStats.late_arrival_percentage > 15,
+                        }"
+                        style="font-size: 1.5rem; margin-right: 10px"
+                      ></i>
+                      <div>
+                        <strong
+                          >Performance: {{ getLatePercentageTrend() }}</strong
+                        >
+                        <p class="mb-0 small">
+                          <span
+                            *ngIf="
+                              lateArrivalStats.late_arrival_percentage <= 8
+                            "
+                            class="text-success"
+                          >
+                            Great job! Your punctuality is excellent.
+                          </span>
+                          <span
+                            *ngIf="
+                              lateArrivalStats.late_arrival_percentage > 8 &&
+                              lateArrivalStats.late_arrival_percentage <= 15
+                            "
+                            class="text-warning"
+                          >
+                            Room for improvement. Try to arrive on time more
+                            consistently.
+                          </span>
+                          <span
+                            *ngIf="
+                              lateArrivalStats.late_arrival_percentage > 15
+                            "
+                            class=""
+                          >
+                            Attention needed. Please focus on arriving on time
+                            (before 9:00 AM).
+                          </span>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                (click)="modal.dismiss('Close')"
+              >
+                <i class="bi bi-x-circle me-1"></i>Close
+              </button>
+              <button
+                type="button"
+                class="gradientBtn"
+                (click)="fetchLateArrivalData()"
+              >
+                <i class="bi bi-arrow-clockwise me-1"></i>Refresh Data
+              </button>
+            </div> -->
+          </ng-template>
+
+          <!--  EARLY ARRIVAL CARD -->
+          <div class="col-lg-4 col-md-6">
+            <div
+              class="card stats-card"
+              (click)="openEarlyArrivalModal()"
+              style="cursor: pointer"
+            >
+              <div class="stats-number">
+                <div class="stats-desc">
+                  {{ earlyArrivalStats.total_early_arrivals }}
+                </div>
+                <div class="svgtop">
+                  <span class="svgSpan">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="icon-col-prim icon-28"
+                      width="29"
+                      height="29"
+                      viewBox="0 0 29 29"
+                    >
+                      <g id="Layer_2" data-name="Layer 2">
+                        <g>
+                          <path
+                            d="M16,26.72c-1.25,0-5.49-.3-5.68-.32a1.85,1.85,0,0,1-1.66-2.09,1.83,1.83,0,0,1,1.9-1.67l.86.05c.79.06,2.57.19,3.05.16a5,5,0,0,0,.41-.8.8.8,0,0,1,.53-.47.83.83,0,0,1,.72.11h0L18,23a.8.8,0,0,1,.31.89c-.39,1.29-1.09,2.82-2.18,2.84Zm-5.54-1.31s4.61.34,5.63.31c.29,0,.8-.75,1.2-2l-1.57-1.11c-.37.84-.61,1.05-.81,1.14s-.84.13-3.56-.07l-.79-.05c-.37,0-.77.1-.91.85s.65.89.81.92Zm5.1-2.9Z"
+                            transform="translate(-1.5 -1.5)"
+                          />
+                          <g>
+                            <path
+                              d="M22.2,11.37a3,3,0,0,1-3.1-2.95,3.1,3.1,0,0,1,6.2,0A3,3,0,0,1,22.2,11.37Zm0-4.91a2,2,0,0,0-2.1,2,2.11,2.11,0,0,0,4.2,0A2,2,0,0,0,22.2,6.46Z"
+                              transform="translate(-1.5 -1.5)"
+                            />
+                            <path
+                              d="M8,13.74A6.31,6.31,0,0,1,1.5,7.62,6.3,6.3,0,0,1,8,1.5a6.3,6.3,0,0,1,6.46,6.12A6.31,6.31,0,0,1,8,13.74ZM8,2.5A5.3,5.3,0,0,0,2.5,7.62,5.3,5.3,0,0,0,8,12.74a5.31,5.31,0,0,0,5.46-5.12A5.31,5.31,0,0,0,8,2.5Z"
+                              transform="translate(-1.5 -1.5)"
+                            />
+                            <polygon
+                              points="4.19 7.87 3.68 7.01 5.96 5.68 5.96 2.15 6.96 2.15 6.96 6.25 4.19 7.87"
+                            />
+                          </g>
+                        </g>
+                      </g>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+              <div class="stats-label">Early Arrival</div>
+              <div class="cover">
+                <div
+                  class="status-indicator"
+                  [ngClass]="{
+                    'status-green':
+                      earlyArrivalStats.early_arrival_percentage > 15,
+                    'status-yellow':
+                      earlyArrivalStats.early_arrival_percentage > 8 &&
+                      earlyArrivalStats.early_arrival_percentage <= 15,
+                    'status-red':
+                      earlyArrivalStats.early_arrival_percentage <= 8,
+                  }"
+                ></div>
+                <span class="small" [ngClass]="getEarlyTrendColorClass()">
+                  {{ earlyArrivalStats.early_arrival_percentage }}% of Total
+                  Days
+                </span>
+              </div>
+              <div class="stats-icon text-success">
+                <i class="bi bi-clock"></i>
+              </div>
+            </div>
+          </div>
+
+          <!--  COMPLETE EARLY ARRIVAL MODAL WITH TABS -->
+          <ng-template #earlyArrivalModal let-modal>
+            <div class="modal-header">
+              <h4 class="headlevel-three mb-0">Early Arrival Details</h4>
+              <button
+                type="button"
+                class="closeicon"
+                aria-label="Close"
+                (click)="modal.dismiss('Cross click')"
+                aria-hidden="true"
+              >
+                x
+              </button>
+            </div>
+
+            <div class="modal-body scroll-class">
+              <!--  TAB NAVIGATION -->
+              <ul
+                class="nav nav-tabs mb-4"
+                id="earlyArrivalTabs"
+                role="tablist"
+              >
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" type="button" role="tab">
+                    <i class="bi bi-person-circle me-2"></i>My Early Arrivals
+                  </button>
+                </li>
+              </ul>
+
+              <!--  TAB CONTENT -->
+              <div class="tab-content" id="earlyArrivalTabContent">
+                <!-- ========== MY EARLY ARRIVALS TAB ========== -->
+                <div>
+                  <!-- My Early Arrival Statistics Summary -->
+                  <div class="row row-10 mb-4">
+                    <div class="col-6 col-lg-3 col-sm-6">
+                      <div class="card bg-success text-white">
+                        <div class="card-body text-center">
+                          <h5 class="card-title">
+                            {{ earlyArrivalStats.total_early_arrivals }}
+                          </h5>
+                          <p class="card-text">Total Early Days</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6 col-lg-3 col-sm-6">
+                      <div class="card bg-info text-white">
+                        <div class="card-body text-center">
+                          <h5 class="card-title">
+                            {{
+                              formatEarlyDuration(
+                                earlyArrivalStats.total_early_minutes
+                              )
+                            }}
+                          </h5>
+                          <p class="card-text">Total Early Time</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6 col-lg-3 col-sm-6">
+                      <div class="card bg-primary text-white">
+                        <div class="card-body text-center">
+                          <h5 class="card-title">
+                            {{
+                              formatEarlyDuration(
+                                earlyArrivalStats.average_early_minutes
+                              )
+                            }}
+                          </h5>
+                          <p class="card-text">Average Early Time</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6 col-lg-3 col-sm-6">
+                      <div
+                        class="card text-white"
+                        [ngClass]="{
+                          'bg-success':
+                            earlyArrivalStats.early_arrival_percentage > 15,
+                          'bg-warning':
+                            earlyArrivalStats.early_arrival_percentage > 8 &&
+                            earlyArrivalStats.early_arrival_percentage <= 15,
+                          'bg-secondary':
+                            earlyArrivalStats.early_arrival_percentage <= 8,
+                        }"
+                      >
+                        <div class="card-body text-center">
+                          <h5 class="card-title">
+                            {{ earlyArrivalStats.early_arrival_percentage }}%
+                          </h5>
+                          <p class="card-text">Early Percentage</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Filter and Search Controls for My Early Arrivals -->
+                  <div class="">
+                    <!-- <div class="">
+                      <h6 class="mb-0">
+                        <i class="bi bi-funnel me-2"></i>Filter & Search Options
+                      </h6>
+                    </div> -->
+                    <div class="card-body">
+                      <div class="row g-2 align-items-end">
+                        <!-- Search Input -->
+                        <div class="col-md">
+                          <label class="form-label">Search</label>
+                          <input
+                            type="text"
+                            class="form-control"
+                            placeholder="Search by date, time, status..."
+                            [(ngModel)]="myEarlyArrivalsSearchTerm"
+                          />
+                        </div>
+
+                        <!-- Date Range -->
+                        <div class="col-md">
+                          <label class="form-label">Start Date</label>
+                          <input
+                            type="date"
+                            class="form-control"
+                            [(ngModel)]="myEarlyArrivalsStartDate"
+                          />
+                        </div>
+
+                        <div class="col-md">
+                          <label class="form-label">End Date</label>
+                          <input
+                            type="date"
+                            class="form-control"
+                            [(ngModel)]="myEarlyArrivalsEndDate"
+                          />
+                        </div>
+
+                        <!-- Month Filter -->
+                        <div class="col-md">
+                          <label class="form-label">Month</label>
+                          <select
+                            class="form-select"
+                            [(ngModel)]="myEarlyArrivalsSelectedMonth"
+                          >
+                            <option value="0">All Months</option>
+                            <option *ngFor="let m of months" [value]="m.value">
+                              {{ m.name }}
+                            </option>
+                          </select>
+                        </div>
+
+                        <!-- Year Filter -->
+                        <div class="col-md">
+                          <label class="form-label">Year</label>
+                          <select
+                            class="form-select"
+                            [(ngModel)]="myEarlyArrivalsSelectedYear"
+                          >
+                            <option value="0">All Years</option>
+                            <option *ngFor="let y of years" [value]="y">
+                              {{ y }}
+                            </option>
+                          </select>
+                        </div>
+
+                        <!-- Clear Filters Button -->
+                        <div class="col-md">
+                          <label class="form-label">&nbsp;</label>
+                          <button
+                            class="btn btn-outline-secondary w-100"
+                            (click)="clearMyEarlyArrivalsFilters()"
+                            title="Clear all filters"
+                          >
+                            Clear Filter
+                          </button>
+                        </div>
+
+                        <!-- Download Dropdown for My Early Arrival -->
+                        <div class="col-md">
+                          <label class="form-label mob-down-label">&nbsp;</label>
+                          <div class="dropdown w-100">
+                            <button
+                              class="gradientBtn dropdown-toggle w-100"
+                              type="button"
+                              data-bs-toggle="dropdown"
+                            >
+                              Download
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                              <li>
+                                <a
+                                  class="dropdown-item"
+                                  style="cursor: pointer"
+                                  (click)="downloadMyEarlyArrivalsCSV()"
+                                  >Download as Excel</a
+                                >
+                              </li>
+                              <li>
+                                <a
+                                  class="dropdown-item"
+                                  style="cursor: pointer"
+                                  (click)="downloadMyEarlyArrivalsPDF()"
+                                  >Download as PDF</a
+                                >
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- My Early Arrival Details Table -->
+                  <div class="table-container mt-3">
+                    <div
+                      class="table-responsive"
+                      *ngIf="
+                        earlyArrivalStats.early_arrivals_details &&
+                          earlyArrivalStats.early_arrivals_details.length > 0;
+                        else noMyEarlyData
+                      "
+                    >
+                      <div class="common-table scroll-container">
+                        <table
+                          class="table table-bordered table-striped table-hover"
+                        >
+                          <thead class="table-success">
+                            <tr>
+                              <th>S.No.</th>
+                              <th>Date</th>
+                              <th>Check-in Time</th>
+                              <th>Check-out Time</th>
+                              <th>Minutes Early</th>
+                              <th>Duration Early</th>
+                              <th>Status</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr
+                              *ngFor="
+                                let earlyDay of filteredMyEarlyArrivals
+                                  | paginate
+                                    : {
+                                        itemsPerPage: 5,
+                                        currentPage: myEarlyArrivalsCurrentPage,
+                                        id: 'myEarlyArrivalsPagination',
+                                      };
+                                let i = index
+                              "
+                            >
+                              <th scope="row">
+                                {{
+                                  (myEarlyArrivalsCurrentPage - 1) * 5 + i + 1
+                                }}
+                              </th>
+                              <td>
+                                <strong>{{
+                                  earlyDay.date | date: "dd MMM yyyy"
+                                }}</strong>
+                                <br />
+                                <small class="text-muted">{{
+                                  earlyDay.date | date: "EEEE"
+                                }}</small>
+                              </td>
+                              <td>
+                                <span class="badge bg-success text-white">{{
+                                  earlyDay.checkin_time
+                                }}</span>
+                              </td>
+                              <td>
+                                <span class="">{{
+                                  earlyDay.checkout_time
+                                }}</span>
+                              </td>
+                              <td>
+                                <span class="text-success fw-bold"
+                                  >{{ earlyDay.minutes_early }} min</span
+                                >
+                              </td>
+                              <td>
+                                <span
+                                  class="badge"
+                                  [ngClass]="{
+                                    'bg-success': earlyDay.minutes_early > 30,
+                                    'bg-info':
+                                      earlyDay.minutes_early > 15 &&
+                                      earlyDay.minutes_early <= 30,
+                                    'bg-primary': earlyDay.minutes_early <= 15,
+                                  }"
+                                >
+                                  {{ earlyDay.hours_minutes_early }}
+                                </span>
+                              </td>
+                              <td>
+                                <span class="badge bg-success">{{
+                                  earlyDay.current_status
+                                }}</span>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <!-- Pagination controls moved outside table-responsive -->
+                      <div
+                        class="pagination-wrapper mt-3"
+                        *ngIf="filteredMyEarlyArrivals.length > 7"
+                      >
+                        <pagination-controls
+                          id="myEarlyArrivalsPagination"
+                          (pageChange)="myEarlyArrivalsCurrentPage = $event"
+                        ></pagination-controls>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Results count for My Early Arrivals -->
+                  <div class="mt-2 text-muted small">
+                    <p>
+                      Showing {{ filteredMyEarlyArrivals.length }} of
+                      {{
+                        earlyArrivalStats.early_arrivals_details?.length || 0
+                      }}
+                      early arrivals
+                    </p>
+                  </div>
+
+                  <!-- No My Early Data Template -->
+                  <ng-template #noMyEarlyData>
+                    <div class="text-center py-5">
+                      <i
+                        class="bi bi-clock text-muted"
+                        style="font-size: 3rem"
+                      ></i>
+                      <h4 class="mt-3 text-muted">No Early Arrivals</h4>
+                      <p class="text-muted">
+                        No early arrivals found for your account. Arriving
+                        exactly on time is also great!
+                      </p>
+                    </div>
+                  </ng-template>
+
+                  <!-- My Performance Indicator -->
+                  <div
+                    class="mt-4 p-3 rounded"
+                    [ngClass]="{
+                      'bg-success bg-opacity-10 border border-success':
+                        earlyArrivalStats.early_arrival_percentage > 15,
+                      'bg-info bg-opacity-10 border border-info':
+                        earlyArrivalStats.early_arrival_percentage > 8 &&
+                        earlyArrivalStats.early_arrival_percentage <= 15,
+                      'bg-secondary bg-opacity-10 border border-secondary':
+                        earlyArrivalStats.early_arrival_percentage <= 8,
+                    }"
+                  >
+                    <div class="d-flex align-items-center">
+                      <i
+                        class="bi"
+                        [ngClass]="{
+                          'bi-trophy text-success':
+                            earlyArrivalStats.early_arrival_percentage > 15,
+                          'bi-star text-info':
+                            earlyArrivalStats.early_arrival_percentage > 8 &&
+                            earlyArrivalStats.early_arrival_percentage <= 15,
+                          'bi-clock text-secondary':
+                            earlyArrivalStats.early_arrival_percentage <= 8,
+                        }"
+                        style="font-size: 1.5rem; margin-right: 10px"
+                      ></i>
+                      <div>
+                        <strong
+                          >Performance: {{ getEarlyPercentageTrend() }}</strong
+                        >
+                        <p class="mb-0 small">
+                          <span
+                            *ngIf="
+                              earlyArrivalStats.early_arrival_percentage > 15
+                            "
+                            class="text-success"
+                          >
+                            Excellent! You're consistently early and
+                            well-prepared.
+                          </span>
+                          <span
+                            *ngIf="
+                              earlyArrivalStats.early_arrival_percentage > 8 &&
+                              earlyArrivalStats.early_arrival_percentage <= 15
+                            "
+                            class=""
+                          >
+                            Good job! You arrive early frequently. Keep it up!
+                          </span>
+                          <span
+                            *ngIf="
+                              earlyArrivalStats.early_arrival_percentage <= 8
+                            "
+                            class="text-secondary"
+                          >
+                            You arrive mostly on time. Consider arriving a few
+                            minutes early to be better prepared.
+                          </span>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-template>
+
+          <!-- Permission Taken -->
+          <div class="col-lg-4 col-md-6">
+            <div class="card stats-card">
+              <div class="stats-number">
+                <div class="stats-desc">
+                  {{ attendanceData.total_permission }}
+                </div>
+                <div class="svgtop">
+                  <span class="svgSpan">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      id="Layer_2"
+                      class="icon-col-prim icon-28"
+                      data-name="Layer 2"
+                      width="32"
+                      height="32"
+                      viewBox="0 0 32 32"
+                    >
+                      <path
+                        d="m10.88,15.51c-3.01,0-5.46-2.79-5.46-6.22s2.45-6.22,5.46-6.22,5.46,2.79,5.46,6.22-2.45,6.22-5.46,6.22Zm0-11.44c-2.46,0-4.46,2.34-4.46,5.22s2,5.22,4.46,5.22,4.46-2.34,4.46-5.22-2-5.22-4.46-5.22Z"
+                      />
+                      <path
+                        d="m19.9,15.65c-1.81,0-3.22-.9-3.24-.92l-.4-.26.24-.41c3.05-5.2.17-8.8.05-8.95l-.32-.39.4-.32c2.37-1.86,4.93-1.86,6.87,0,2.08,2,2.98,5.96,1.02,8.65-1.48,2.03-3.18,2.59-4.62,2.59Zm-2.28-1.53c1.04.5,3.83,1.44,6.09-1.65,1.63-2.24.84-5.67-.9-7.34-1.47-1.41-3.34-1.49-5.18-.22.74,1.18,2.42,4.68,0,9.22Z"
+                      />
+                      <path
+                        d="m20.75,29H1.5v-5.21l.1-.13c.13-.18,3.35-4.45,9.71-4.74.15,0,.31-.01.46-.01,6.12,0,8.91,5.58,8.94,5.64l.05.1v4.34Zm-18.25-1h17.25v-3.11c-.4-.75-3.02-5.19-8.4-4.97-5.3.24-8.29,3.53-8.85,4.21v3.87Z"
+                      />
+                      <path
+                        d="m30.34,29h-6.65l.17-.63c.02-.06,1.56-6-2.39-9.21l-1.28-1.04,1.64.16c.18.02,4.49.46,6.98,3.59,1.41,1.77,1.94,4.02,1.59,6.71l-.06.43Zm-5.38-1h4.49c.21-2.21-.27-4.07-1.43-5.52-1.35-1.69-3.35-2.51-4.73-2.9,2.38,2.97,1.95,6.9,1.67,8.42Z"
+                      />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+              <div class="stats-label">Permission Taken</div>
+              <div class="cover">
+                <div class="status-indicator status-green"></div>
+                <span class="small">2% Decreased Yesterday</span>
+              </div>
+              <div class="stats-icon text-primary">
+                <i class="bi bi-person-check"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chart Section -->
+    <div class="row mt-3 align-items-center">
+      <div class="col-lg-7 col-md-12">
+        <div class="charting">
+          <div>
+            <highcharts-chart
+              [Highcharts]="Highcharts"
+              [options]="chartOptions"
+              id="chart-container"
+            >
+            </highcharts-chart>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 col-md-12 mt-3">
+        <!-- Stats Grid -->
+        <div class="row rw-gp-20px">
+          <div class="col-lg-6 col-md-6">
+            <div class="stats-box">
+              <div class="stats-box-title">Average Attendance</div>
+              <div class="stats-box-trend">
+                <span class="stats-svg rt-sp-5">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="icon icon-18"
+                    id="Layer_1"
+                    data-name="Layer 1"
+                    width="30.6"
+                    height="30.5"
+                    viewBox="0 0 30.6 30.5"
+                  >
+                    <polygon
+                      points="30.6 27.3 27.6 27.3 27.6 3 3.2 3 3.2 0 30.6 0 30.6 27.3"
+                    />
+                    <rect
+                      x="-4.9"
+                      y="14"
+                      width="38.9"
+                      height="3"
+                      transform="translate(-6.7 15.2) rotate(-46)"
+                    />
+                  </svg>
+                </span>
+                <span>
+                  {{ attendanceData.average_attendance_percent }}
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 col-md-6">
+            <div class="stats-box">
+              <div class="stats-box-title">Best Month</div>
+              <div class="stats-box-value">{{ attendanceData.best_month }}</div>
+            </div>
+          </div>
+          <div class="col-lg-6 col-md-6">
+            <div class="stats-box">
+              <div class="stats-box-title">Average Check-In</div>
+              <div class="stats-box-value">
+                {{ attendanceData.average_checkin_time }}
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 col-md-6">
+            <div class="stats-box">
+              <div class="stats-box-title">Average Check-Out</div>
+              <div class="stats-box-value">
+                {{ attendanceData.average_checkout_time }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table Section -->
+    <div class="table-container mt-3">
+      <div class="table-header">
+        <div class="table-title">Attendance Report</div>
+        <div class="">
+          <button
+            class="gradientBtn"
+            (click)="openEditAttendanceForm()"
+            title="Apply Regulation for Today or New Date"
+          >
+            Regulation
+          </button>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <div class="common-table scroll-container">
+          <table class="table table-bordered table-striped">
+            <thead>
+              <tr>
+                <th>S.No</th>
+                <th>Date</th>
+                <th>Day</th>
+                <th>Log on</th>
+                <th>Log off</th>
+                <th>Break Time</th>
+                <th>Worked hours</th>
+                <th>Status</th>
+                <th>Location</th>
+                <th>On-Site/Office</th>
+                <th>Regulation Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                *ngFor="
+                  let day of attendanceData.days
+                    | paginate
+                      : {
+                          itemsPerPage: itemsPerPage,
+                          currentPage: currentPage,
+                        };
+                  let i = index
+                "
+              >
+                <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}.</td>
+                <td>{{ day.date | date: "dd-MM-yyyy" }}</td>
+                <td>{{ day.day }}</td>
+                <td>
+                  <ng-container
+                    *ngIf="
+                      day.regulation_status === 'Approved' &&
+                        day.regulation_checkin;
+                      else originalCheckinTable
+                    "
+                  >
+                    {{ day.regulation_checkin | date: "shortTime" }}
+                  </ng-container>
+                  <ng-template #originalCheckinTable>
+                    {{ day.checkin }}
+                  </ng-template>
+                </td>
+                <td>
+                  <ng-container
+                    *ngIf="
+                      day.regulation_status === 'Approved' &&
+                        day.regulation_checkout;
+                      else originalCheckoutTable
+                    "
+                  >
+                    {{ day.regulation_checkout | date: "shortTime" }}
+                  </ng-container>
+                  <ng-template #originalCheckoutTable>
+                    {{ day.checkout }}
+                  </ng-template>
+                </td>
+                <td>{{ day.break_duration || "-" }}</td>
+                <td>{{ day.worked_hours }}</td>
+                <td>
+                  <span
+                    [ngClass]="{
+                      'status-present': day.status === 'Present',
+                      'status-leave': day.status === 'Leave',
+                      'status-absent': day.status === 'Absent',
+                      'status-weekend': day.status === 'wo',
+                      'status-late': day.status === 'Late',
+                      'status-timeout': day.status === 'Timeout',
+                      'status-early': day.status === 'Early',
+                      'status-holiday': day.status === 'Holiday',
+                      'status-punctual': day.status === 'Punctual',
+                      'status-On Leave': day.status === 'On Leave',
+                    }"
+                  >
+                    {{ day.status }}
+                  </span>
+                </td>
+                <td>
+                  <span
+                    class="geo-text"
+                    [ngClass]="{
+                      'status-remote': day.geo_status === 'remote',
+                      'status-onsite': day.geo_status === 'onsite',
+                    }"
+                    >{{ day.geo_status || "-" }}</span
+                  >
+                </td>
+                <td>{{ day.geo_office || "-" }}</td>
+                <td>
+                  <span
+                    [ngClass]="{
+                      'status-pending': day.regulation_status === 'Pending',
+                      'status-approved': day.regulation_status === 'Approved',
+                      'status-rejected':
+                        day.regulation_status === 'rejected' ||
+                        !day.regulation_status,
+                    }"
+                  >
+                    {{ day.regulation_status || "--" }}
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Pagination controls -->
+        <div class="pagination-wrapper mt-3">
+          <pagination-controls
+            (pageChange)="currentPage = $event"
+          ></pagination-controls>
+        </div>
+      </div>
+    </div>
+    <div class="body">
+      <ng-template #editAttendanceModal let-modal>
+        <div class="modal-header">
+          <h4 class="headlevel-three mb-0">Edit Attendance</h4>
+          <button
+            type="button"
+            class="closeicon"
+            aria-label="Close"
+            (click)="modal.dismiss('Cross click')"
+          >
+            x
+          </button>
+        </div>
+        <div class="modal-body">
+          <form
+            [formGroup]="editAttendanceForm"
+            (ngSubmit)="saveAttendanceEdit()"
+            class="reg-class"
+          >
+            <div class="">
+              <input type="hidden" formControlName="id" />
+
+              <div class="main-reg">
+                <div class="sub">
+                  <label class="form-label">Employee ID</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="empid"
+                    readonly
+                  />
+                </div>
+
+                <div class="sub">
+                  <label class="form-label">Employee Name</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="name"
+                    readonly
+                  />
+                </div>
+              </div>
+
+              <div class="col-12">
+                <h5 class="headlevel-three-normal mb-2">
+                  Attendance Regulation
+                </h5>
+              </div>
+
+              <div class="main-reg">
+                <div class="sub">
+                  <label class="form-label">Date</label>
+                  <input
+                    type="date"
+                    class="form-control"
+                    formControlName="date"
+                  />
+                  <div
+                    *ngIf="
+                      editAttendanceForm.get('date')?.invalid &&
+                      editAttendanceForm.get('date')?.touched
+                    "
+                    class="text-danger"
+                  >
+                    Date is required.
+                  </div>
+                </div>
+
+                <div class="sub">
+                  <label class="form-label">Log On (Regulation)</label>
+                  <input
+                    type="time"
+                    class="form-control"
+                    formControlName="regulation_logon"
+                  />
+                </div>
+              </div>
+              <div class="main-reg">
+                <div class="sub">
+                  <label class="form-label">Log Off (Regulation)</label>
+                  <input
+                    type="time"
+                    class="form-control"
+                    formControlName="regulation_logoff"
+                  />
+                </div>
+
+                <div class="sub">
+                  <label class="form-label">Reason</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="reason"
+                    placeholder="Enter reason for change"
+                  />
+                  <div
+                    *ngIf="
+                      editAttendanceForm.get('reason')?.invalid &&
+                      editAttendanceForm.get('reason')?.touched
+                    "
+                    class="text-danger"
+                  >
+                    Reason is required.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                (click)="modal.dismiss('Cancel')"
+              >
+                <i class="bi bi-x-circle me-1"></i>Cancel
+              </button>
+              <button
+                type="submit"
+                class="gradientBtn"
+                [disabled]="isSaving || editAttendanceForm.invalid"
+              >
+                <i
+                  class="bi"
+                  [ngClass]="
+                    isSaving ? 'bi-hourglass-split' : 'bi-check-circle'
+                  "
+                ></i>
+                {{ isSaving ? "Submitting..." : "Submit" }}
+              </button>
+            </div>
+            <div
+              class="col-12"
+              *ngIf="
+                editAttendanceForm.errors?.['atLeastOneTimeRequired'] &&
+                (editAttendanceForm.get('regulation_logon')?.touched ||
+                  editAttendanceForm.get('regulation_logoff')?.touched)
+              "
+            >
+              <div class="text-danger">
+                Please provide either Log On or Log Off time for the regulation
+                request.
+              </div>
+            </div>
+          </form>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>
+<div id="loading-overlay" class="loading-overlay" [class.visible]="isLoading">
+  <div class="loading-container">
+    <img
+      src="assets/images/fuoday/logo/loginLogo13232.png"
+      alt="Loading"
+      class="loading-image"
+    />
+    <div class="circular-loader"></div>
+  </div>
+</div>

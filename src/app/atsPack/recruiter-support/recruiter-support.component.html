@@ -1,0 +1,644 @@
+<div class="dashboard-container">
+    <div class="supportBlock" *ngIf="ticketData && (ticketData | keyvalue).length > 0">
+        <header class="header">
+            <h1 class="title headlevel-three">Tickets</h1>
+            <div>
+                <button class="gradientBtn custom w-100 justify-content-between" (click)="showPopup = true">
+                    Ticket
+                    <span>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="#000000" height="18" width="18"
+                            viewBox="0 0 330 330">
+                            <path
+                                d="M250.606,154.389l-150-149.996c-5.857-5.858-15.355-5.858-21.213,0.001c-5.857,5.858-5.857,15.355,0.001,21.213l139.393,139.39L79.393,304.394c-5.857,5.858-5.857,15.355,0.001,21.213C82.322,328.536,86.161,330,90,330s7.678-1.464,10.607-4.394l149.999-150.004c2.814-2.813,4.394-6.628,4.394-10.606C255,161.018,253.42,157.202,250.606,154.389z" />
+                        </svg>
+                    </span>
+                </button>
+            </div>
+        </header>
+
+        <div class="modal-overlay" *ngIf="showPopup">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="headlevel-three mb-0">Create Ticket</h3>
+                    <button class="closeicon" (click)="showPopup = false">
+                        X
+                    </button>
+                </div>
+                <form [formGroup]="ticketForm" (ngSubmit)="submitTicket()">
+                    <div class="modal-body">
+                        <label>Date:</label>
+                        <input type="date" formControlName="date" [value]="ticketForm.get('date')?.value"
+                            [min]="ticketForm.get('date')?.value" [max]="ticketForm.get('date')?.value" readonly />
+
+                        <label>Priority Level:</label>
+                        <select formControlName="priority">
+                            <option value="">Select</option>
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+
+                        <label>Assignment Type:</label>
+                        <select formControlName="assignmentType">
+                            <option value="">Select Type</option>
+                            <option value="Internal">Internal</option>
+                            <!-- <option value="External">External</option> -->
+                        </select>
+
+                        <div *ngIf="ticketForm.get('assignmentType')?.value">
+                            <label>Assign To:</label>
+                            <select formControlName="assigned_to" (change)="onAssigneeChange($event)">
+                                <option value="">Select Employee</option>
+                                <option *ngFor="let emp of currentAssignees" [value]="emp.employee_name"
+                                    [attr.data-id]="emp.web_user_id" [attr.data-empid]="emp.emp_id">
+                                    {{ emp.employee_name }} ({{ emp.emp_id }})
+                                    <span *ngIf="emp.support_by"> - {{ emp.support_by }}</span>
+                                </option>
+                            </select>
+                            <!-- <label>Employee ID:</label>
+            <input type="text" [value]="ticketForm.get('assigned_to_emp_id')?.value" readonly> -->
+                        </div>
+
+                        <div *ngIf="ticketForm.get('assignmentType')?.value === 'Internal'">
+                            <label>Description for Assignee:</label>
+                            <textarea formControlName="internalDescription"
+                                placeholder="Add a specific task description for the internal team"></textarea>
+                        </div>
+
+                        <div *ngIf="ticketForm.get('assignmentType')?.value === 'External'">
+                            <label>Description for Assignee:</label>
+                            <textarea formControlName="externalDescription"
+                                placeholder="Add a specific task description for the external task"></textarea>
+                        </div>
+
+                        <label>System Type :</label>
+                        <input type="text" formControlName="system_type" class="form-control"
+                            style="text-transform: uppercase; background-color: #f0f0f0;" readonly />
+
+                        <!-- <label>Category:</label>
+        <input type="text" formControlName="category" placeholder="Bug / Task / etc.">
+ 
+        <label>Ticket:</label>
+        <textarea formControlName="ticket" placeholder="Describe the overall issue"></textarea> -->
+                    </div>
+                    <div class="leaveReq-grp-btn">
+                        <button type="button" class="cancel-btn" (click)="showPopup = false">
+                            Cancel
+                        </button>
+                        <button type="submit" class="submit-btn">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Assign Ticket Popup -->
+        <div class="modal-overlay" *ngIf="showAssignPopup">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="headlevel-three mb-0">Assign Ticket</h3>
+                    <button class="closeicon" (click)="showAssignPopup = false">
+                        X
+                    </button>
+                </div>
+                <form [formGroup]="assignForm" (ngSubmit)="submitAssignment()">
+                    <div class="modal-body">
+                        <label>Assign To:</label>
+                        <select formControlName="reassigned_to" (change)="onReassigneeChange($event)">
+                            <option value="">Select Employee</option>
+                            <option *ngFor="let emp of reassignmentAssignees" [value]="emp.employee_name">
+                                {{ emp.employee_name }}
+                            </option>
+                        </select>
+
+                        <label>Employee ID:</label>
+                        <input type="text" [value]="assignForm.get('reassigned_to_emp_id')?.value" readonly />
+
+                        <label>Reason for Assignment:</label>
+                        <select formControlName="reason_to_reassign">
+                            <option value="">Select reason for assignment</option>
+                            <option value="Network Issue">Network Issue</option>
+                            <option value="Bug">Bug</option>
+                            <option value="System Issue">System Issue</option>
+                            <option value="Hardware Problem">Hardware Problem</option>
+                            <option value="Software Issue">Software Issue</option>
+                            <option value="Security Concern">Security Concern</option>
+                            <option value="Performance Issue">Performance Issue</option>
+                            <option value="User Request">User Request</option>
+                            <option value="Maintenance">Maintenance</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                        <label>Task Description:</label>
+                        <textarea formControlName="description_to_reassign"
+                            placeholder="Describe the task details"></textarea>
+                    </div>
+                    <div class="leaveReq-grp-btn">
+                        <button type="button" class="cancel-btn" (click)="showAssignPopup = false">
+                            Cancel
+                        </button>
+                        <button type="submit" class="submit-btn">Assign</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Task Command Popup (MOVED HERE) -->
+        <div class="modal-overlay" *ngIf="showCommandPopup">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Task Command</h5>
+                    <button type="button" class="closeicon" (click)="closeCommandPopup()">
+                        X
+                    </button>
+                </div>
+                <form [formGroup]="commandForm" (ngSubmit)="submitCommand()">
+                    <div class="modal-body">
+                        <label>Task Status</label>
+                        <select formControlName="task_status">
+                            <option value="">-- Select Status --</option>
+                            <option value="pending">Pending</option>
+                            <option value="in_progress">In Progress</option>
+                            <option value="completed">Completed</option>
+                            <option value="on_hold">On Hold</option>
+                        </select>
+                        <label>Task Description</label>
+                        <textarea rows="3" formControlName="task_description"
+                            placeholder="Enter task description"></textarea>
+                    </div>
+                    <div class="leaveReq-grp-btn">
+                        <button type="button" class="cancel-btn" (click)="closeCommandPopup()">
+                            Cancel
+                        </button>
+                        <button type="submit" class="submit-btn">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Update Work Status Popup (MOVED HERE) -->
+        <div class="modal-overlay" *ngIf="showStatusUpdatePopup">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Update Work Status</h2>
+                    <button class="closeicon" (click)="closeStatusUpdatePopup()">
+                        X
+                    </button>
+                </div>
+                <form [formGroup]="statusUpdateForm" (ngSubmit)="submitWorkStatusUpdate()">
+                    <div class="modal-body">
+                        <label for="work_status">Work Status</label>
+                        <select id="work_status" formControlName="work_status">
+                            <option value="pending">Pending</option>
+                            <option value="in_progress">In Progress</option>
+                            <option value="completed">Completed</option>
+                            <option value="reassigned">Reassigned</option>
+                            <option value="on_hold">On Hold</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                        <label for="work_status_reason">Reason for Status Change</label>
+                        <textarea id="work_status_reason" formControlName="work_status_reason" rows="4"
+                            placeholder="Provide a reason for the status update..."></textarea>
+                        <div *ngIf="
+              statusUpdateForm.controls['work_status_reason'].invalid &&
+              statusUpdateForm.controls['work_status_reason'].touched
+            " class="error-message">
+                            Reason is required.
+                        </div>
+                    </div>
+                    <div class="leaveReq-grp-btn">
+                        <button type="button" class="cancel-btn" (click)="closeStatusUpdatePopup()">
+                            Cancel
+                        </button>
+                        <button type="submit" class="submit-btn">Update Status</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="view-toggle-container">
+            <button class="toggle-view-btn" [class.active]="tabView === 'assigned-to-me'"
+                (click)="tabView = 'assigned-to-me'">
+                Assigned To Me
+            </button>
+            <button class="toggle-view-btn" [class.active]="tabView === 'my-tickets'" (click)="tabView = 'my-tickets'">
+                My Tickets
+            </button>
+            <button class="toggle-view-btn" [class.active]="tabView === 'completed'" (click)="tabView = 'completed'">
+                Completed
+            </button>
+        </div>
+
+        <ng-container *ngIf="tabView !== 'completed'">
+            <section class="ticket-section" *ngFor="let group of displayGroups | keyvalue" class="ticket-group">
+                <h2 class="section-title">
+                    <span class="section-title-blue">{{ getKeyAsString(group.key) | titlecase }}
+                    </span>
+                </h2>
+                <div class="ticket-container">
+                    <div class="ticket-card" *ngFor="let ticket of group.value">
+                        <div class="ticket-header">
+                            <div class="ticket-id">{{ ticket.surrogate_key }}</div>
+                            <div class="priority high">{{ ticket.priority }} Priority</div>
+                        </div>
+
+                        <div class="ticket-assignee">
+                            <div class="from-to-section">
+                                <div class="from-info">
+                                    <div class="avatar blue">
+                                        <span>{{ ticket.emp_name.slice(0, 1) }}</span>
+                                    </div>
+                                    <div class="assignee-details">
+                                        <div class="label">From:</div>
+                                        <div class="name">{{ ticket.emp_name }}</div>
+                                    </div>
+                                </div>
+                                <div class="to-info" *ngIf="ticket.assigned_to">
+                                    <div class="avatar green">
+                                        <span>{{ ticket.assigned_to.slice(0, 1) }}</span>
+                                    </div>
+                                    <div class="assignee-details">
+                                        <div class="label">To:</div>
+                                        <div class="name">{{ ticket.assigned_to }}</div>
+                                    </div>
+                                </div>
+                                <div class="to-info unassigned" *ngIf="!ticket.assigned_to">
+                                    <div class="avatar gray">
+                                        <span>?</span>
+                                    </div>
+                                    <div class="assignee-details">
+                                        <div class="label">To:</div>
+                                        <div class="name">Unassigned</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="date-info">
+                                <div class="date">{{ ticket.date | date : "mediumDate" }}</div>
+                            </div>
+                        </div>
+                        <div class="ticket-info">
+                            <!-- <p><span class="label">Ticket:</span> <span class="value">{{ ticket.ticket }}</span></p>
+          <p><span class="label">Category:</span> <span class="value">{{ ticket.category }}</span></p> -->
+
+                            <p *ngIf="ticket.assignment_type">
+                                <span class="label">Assignment Type:</span>
+                                <span class="value">{{ ticket.assignment_type }}</span>
+                            </p>
+                            <p *ngIf="ticket.support_by">
+                                <span class="label">Supported By:</span>
+                                <span class="value">{{ ticket.support_by }}</span>
+                            </p>
+                            <p *ngIf="ticket.assignee_description">
+                                <span class="label">Assignee Task:</span>
+                                <span class="value">{{ ticket.assignee_description }}</span>
+                            </p>
+
+                            <p *ngIf="ticket.task_status">
+                                <span class="label">Task Status:</span>
+                                <span class="value status-inline-badge"
+                                    [ngClass]="ticket.task_status.toLowerCase().replace(' ', '_')">
+                                    {{ ticket.task_status | titlecase }}
+                                </span>
+                            </p>
+                            <p *ngIf="ticket.task_description">
+                                <span class="label">Task Description:</span>
+                                <span class="value">{{ ticket.task_description }}</span>
+                            </p>
+                        </div>
+
+                        <div class="reassignment-details-wrapper"
+                            *ngIf="ticket.reason_to_reassign || ticket.description_to_reassign">
+                            <div class="reassignment-header" (click)="toggleReassignment(ticket)">
+                                <h4 class="reassignment-title">Reassignment Details</h4>
+                                <span class="arrow" [class.open]="ticket.showReassignment"></span>
+                            </div>
+
+                            <div class="reassignment-details" *ngIf="ticket.showReassignment">
+                                <div class="details-grid">
+                                    <ng-container *ngIf="ticket.reason_to_reassign">
+                                        <div class="detail-label">Reason</div>
+                                        <div class="detail-value">{{ ticket.reason_to_reassign }}</div>
+                                    </ng-container>
+
+                                    <ng-container *ngIf="ticket.description_to_reassign">
+                                        <div class="detail-label">Task Description</div>
+                                        <div class="detail-value">
+                                            {{ ticket.description_to_reassign }}
+                                        </div>
+                                    </ng-container>
+
+                                    <ng-container *ngIf="
+                  ticket.work_status &&
+                  ticket.work_status.toLowerCase() !== 'completed'
+                ">
+                                        <div class="detail-label">Reassigned Status</div>
+                                        <div class="detail-value">
+                                            <span class="status-badge" [ngClass]="
+                      ticket.work_status.toLowerCase().replace(' ', '_')
+                    ">
+                                                {{ ticket.work_status | titlecase }}
+                                            </span>
+                                        </div>
+                                    </ng-container>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ticket-footer">
+                            <button class="assign-btn" [class.disabled]="isAssignButtonDisabled(ticket)"
+                                [disabled]="isAssignButtonDisabled(ticket)" (click)="
+              isAssignButtonDisabled(ticket) ? null : openAssignPopup(ticket)
+            ">
+                                {{ getAssignButtonText(ticket) }}
+                            </button>
+
+                            <!-- This now correctly opens the single popup instance -->
+                            <div class="work-status-section"
+                                *ngIf="ticket.reassigned_id && ticket.reassigned_id === webId">
+                                <label class="status-label" (click)="openStatusUpdatePopup(ticket)">
+                                    Command
+                                </label>
+                            </div>
+
+                            <!-- This now correctly opens the single popup instance -->
+                            <div class="work-status-section" *ngIf="
+              ticket.assigned_to_id &&
+              ticket.assigned_to_id == webId &&
+              !ticket.reassigned_id &&
+              ticket.task_status !== 'completed'
+            ">
+                                <label class="status-label" (click)="openCommandPopup(ticket)">
+                                    Command
+                                </label>
+                            </div>
+
+                            <!-- THE POPUP DIVS HAVE BEEN REMOVED FROM HERE -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </ng-container>
+
+        <!-- Completed Tickets Section -->
+        <section class="completed-section" *ngIf="tabView === 'completed'">
+            <div class="section-top-bar">
+                <h2 class="section-title">
+                    <span class="section-title-green">Completed Tickets</span>
+                </h2>
+
+                <div class="actions-container">
+                    <div class="input-group search-box">
+                        <span class="input-group-text">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-search" viewBox="0 0 16 16">
+                                <path
+                                    d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z" />
+                            </svg>
+                        </span>
+                        <input type="text" class="form-control" placeholder="Search..."
+                            [(ngModel)]="completedSearchTerm">
+                    </div>
+
+                    <div class="dropdown">
+                        <button class="gradientBtn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Download
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" (click)="downloadCompletedExcel()">
+                                    <i class="bi bi-file-earmark-excel me-2"></i>
+                                    Download as Excel
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" (click)="downloadCompletedPDF()">
+                                    <i class="bi bi-file-earmark-pdf me-2"></i>
+                                    Download as PDF
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <div class="table-responsive table-scroll">
+                    <div class="common-table">
+                        <table class="table table-bordered table-striped">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Date</th>
+                                    <th>From</th>
+                                    <th>To</th>
+                                    <th>Priority</th>
+                                    <th>Assignment Type</th>
+                                    <th>Assigned Task</th>
+                                    <th>Task Status</th>
+                                    <th>Task Description</th>
+                                    <th>Work Status</th>
+                                    <th>Work Reason</th>
+                                    <th>Reassigned To</th>
+                                    <th>Reassign Reason</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let ticket of filteredCompletedTickets">
+                                    <td>{{ ticket.surrogate_key }}</td>
+                                    <td>{{ ticket.date | date : "mediumDate" }}</td>
+                                    <td>{{ ticket.emp_name }}</td>
+                                    <td>{{ ticket.assigned_to || 'Unassigned' }}</td>
+                                    <td>
+                                        <span class="priority-badge" [ngClass]="ticket.priority.toLowerCase()">{{
+                                            ticket.priority }}</span>
+                                    </td>
+                                    <td>{{ ticket.assignment_type || '-' }}</td>
+                                    <td>{{ ticket.assignee_description || '-' }}</td>
+                                    <td>
+                                        <span class="status-badge" *ngIf="ticket.task_status"
+                                            [ngClass]="ticket.task_status.toLowerCase()">
+                                            {{ ticket.task_status | titlecase }}
+                                        </span>
+                                        <span *ngIf="!ticket.task_status">-</span>
+                                    </td>
+                                    <td [title]="ticket.task_description">{{ (ticket.task_description | slice:0:30) +
+                                        (ticket.task_description
+                                        && ticket.task_description.length > 30 ? '...' : '') || '-' }}</td>
+                                    <td>
+                                        <span class="status-badge" *ngIf="ticket.work_status"
+                                            [ngClass]="ticket.work_status.toLowerCase()">
+                                            {{ ticket.work_status | titlecase }}
+                                        </span>
+                                        <span *ngIf="!ticket.work_status">-</span>
+                                    </td>
+                                    <td [title]="ticket.work_status_reason">{{ (ticket.work_status_reason | slice:0:30)
+                                        +
+                                        (ticket.work_status_reason && ticket.work_status_reason.length > 30 ? '...' :
+                                        '') ||
+                                        '-' }}</td>
+                                    <td>{{ ticket.reassigned_to || '-' }}</td>
+                                    <td [title]="ticket.reason_to_reassign">{{ (ticket.reason_to_reassign | slice:0:30)
+                                        +
+                                        (ticket.reason_to_reassign && ticket.reason_to_reassign.length > 30 ? '...' :
+                                        '') ||
+                                        '-' }}</td>
+                                </tr>
+                                <tr *ngIf="filteredCompletedTickets.length === 0">
+                                    <td colspan="13" class="text-center">No completed tickets found.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="loading-overlay" class="loading-overlay" [class.visible]="isLoading">
+            <div class="loading-container">
+                <img src="assets/images/fuoday/logo/loginLogo13232.png" alt="Loading" class="loading-image" />
+                <div class="circular-loader"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- <section class="ticket-section">
+        <h2 class="section-title"><span class="section-title-yellow">In Progress</span></h2>
+        <div class="ticket-container">
+            <div class="ticket-card">
+                <div class="ticket-header">
+                    <div class="priority medium">Medium Priority</div>
+                    <div class="issue-type">Email Access Issue</div>
+                </div>
+                <div class="ticket-assignee">
+                    <div class="avatar blue">J</div>
+                    <div class="assignee-info">
+                        <div class="name">John</div>
+                        <div class="date">On July 1</div>
+                    </div>
+                </div>
+                <div class="ticket-footer">
+                    <div class="avatar dark">B</div>
+                    <div class="department">Email Domain</div>
+                </div>
+            </div>
+ 
+            <div class="ticket-card">
+                <div class="ticket-header">
+                    <div class="priority low">Low priority</div>
+                    <div class="issue-type">Printer Setup</div>
+                </div>
+                <div class="ticket-assignee">
+                    <div class="avatar blue">J</div>
+                    <div class="assignee-info">
+                        <div class="name">John</div>
+                        <div class="date">On July 1</div>
+                    </div>
+                </div>
+                <div class="ticket-footer">
+                    <div class="avatar red">S</div>
+                    <div class="department">Hardware Support</div>
+                </div>
+            </div>
+ 
+            <div class="ticket-card">
+                <div class="ticket-header">
+                    <div class="priority high">High priority</div>
+                    <div class="issue-type">Server Downtime</div>
+                </div>Task Description:
+                <div class="ticket-assignee">
+                    <div class="avatar blue">J</div>
+                    <div class="assignee-info">
+                        <div class="name">John</div>
+                        <div class="date">On July 1</div>
+                    </div>
+                </div>
+                <div class="ticket-footer">
+                    <div class="avatar purple">E</div>
+                    <div class="department">Server Management</div>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <section class="ticket-section">
+        <h2 class="section-title"><span class="section-title-green">Completed</span></h2>
+        <div class="ticket-container">
+            <div class="ticket-card">
+                <div class="ticket-header">
+                    <div class="priority medium">Medium Priority</div>
+                    <div class="issue-type">System Update</div>
+                </div>
+                <div class="ticket-assignee">
+                    <div class="avatar blue">J</div>
+                    <div class="assignee-info">
+                        <div class="name">John</div>
+                        <div class="date">On July 1</div>
+                    </div>
+                </div>
+                <div class="ticket-footer">
+                    <div class="avatar purple">V</div>
+                    <div class="department">IT Maintenance</div>
+                </div>
+            </div>
+ 
+            <div class="ticket-card">
+                <div class="ticket-header">
+                    <div class="priority low">Low priority</div>
+                    <div class="issue-type">Printer Setup</div>
+                </div>
+                <div class="ticket-assignee">
+                    <div class="avatar blue">J</div>
+                    <div class="assignee-info">
+                        <div class="name">John</div>
+                        <div class="date">On July 25</div>
+                    </div>
+                </div>
+                <div class="ticket-footer">
+                    <div class="avatar teal">H</div>
+                    <div class="department">Hardware Support</div>
+                </div>
+            </div>
+ 
+            <div class="ticket-card">
+                <div class="ticket-header">
+                    <div class="priority high">High priority</div>
+                    <div class="issue-type">Server Downtime</div>
+                </div>
+                <div class="ticket-assignee">
+                    <div class="avatar blue">J</div>
+                    <div class="assignee-info">
+                        <div class="name">John</div>
+                        <div class="date">On July 17</div>
+                    </div>
+                </div>
+                <div class="ticket-footer">
+                    <div class="avatar brown">G</div>
+                    <div class="department">Server Management</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </div>-->
+
+<!-- Data
+    <div class="support-container" *ngIf="ticketData && (ticketData | keyvalue).length > 0; else noData">
+      <div *ngFor="let group of ticketData | keyvalue" class="ticket-group">
+        <h3>{{ getKeyAsString(group.key) | titlecase }} Tickets</h3>
+ 
+        <ul>
+          <li *ngFor="let ticket of group.value" class="ticket-card">
+            <strong>{{ ticket.ticket }}</strong><br>
+            Category: {{ ticket.category || 'N/A' }}<br>
+            Priority: {{ ticket.priority }}<br>
+            Assigned To: {{ ticket.assigned_to || 'Unassigned' }}<br>
+            Date: {{ ticket.date | date:'mediumDate' }}
+          </li>
+        </ul>
+      </div>
+    </div>
+ 
+    <ng-template #noData>
+      <p>No tickets found.</p>
+    </ng-template> -->

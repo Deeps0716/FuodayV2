@@ -1,0 +1,73 @@
+<div class="container mb-5">
+  <div class="mb-4">
+    <h1 class="h3">{{ isEditMode ? 'Update Hierarchy' : 'Add Hierarchy' }}</h1>
+  </div>
+
+  <form (ngSubmit)="submitHeirarchy()" #heirarchyForm="ngForm">
+    <div class="mb-3">
+      <label for="level" class="form-label">Level</label>
+      <input type="text" class="form-control" id="level" name="level" [(ngModel)]="heirarchyData.level" required />
+    </div>
+
+    <div class="mb-3">
+      <label for="title" class="form-label">Title</label>
+      <input type="text" class="form-control" id="title" name="title" [(ngModel)]="heirarchyData.title" required />
+    </div>
+
+    <div class="mb-3">
+      <label for="experience_range" class="form-label">Experience Range</label>
+      <input type="text" class="form-control" id="experience_range" name="experience_range"
+        [(ngModel)]="heirarchyData.experience_range" required />
+    </div>
+
+    <div class="mb-3">
+      <label for="description" class="form-label">Description</label>
+      <textarea class="form-control" id="description" name="description" rows="3"
+        [(ngModel)]="heirarchyData.description"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+      {{ isEditMode ? 'Update Hierarchy' : 'Save Hierarchy' }}
+    </button>
+    <button *ngIf="isEditMode" type="button" class="btn btn-secondary ms-2" (click)="cancelEdit()">
+      Cancel
+    </button>
+  </form>
+  <hr class="my-5" />
+
+  <h2 class="h4 mb-3">Hierarchy Records</h2>
+  <div class="table-responsive">
+    <table class="table table-striped table-bordered table-hover align-middle">
+      <thead class="thead-dark">
+        <tr>
+          <th scope="col">Level</th>
+          <th scope="col">Title</th>
+          <th scope="col">Experience Range</th>
+          <th scope="col">Description</th>
+          <th scope="col" style="width: 150px">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of heirarchies">
+          <td>{{ item.level }}</td>
+          <td>{{ item.title }}</td>
+          <td>{{ item.experience_range }}</td>
+          <td>{{ item.description }}</td>
+          <td>
+            <div class="d-flex gap-2">
+              <button class="btn btn-sm btn-info me-1" (click)="startEdit(item)">
+                Edit
+              </button>
+              <button class="btn btn-sm btn-danger" (click)="deleteHeirarchy(item.id)">
+                Delete
+              </button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="heirarchies.length === 0">
+          <td colspan="5" class="text-center text-muted">No hierarchy records found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

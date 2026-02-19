@@ -1,0 +1,1817 @@
+// =============================
+// RESPONSIVE VARIABLES
+// =============================
+$xs-min: 320px;
+$xs-max: 574px;
+$sm-min: 575px;
+$sm-max: 767px;
+$md-min: 768px;
+$md-max: 991px;
+$lg-min: 992px;
+$lg-max: 1199px;
+$xl-min: 1200px;
+$xl-max: 1399px;
+
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 30px;
+
+  // Responsive
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); // 2x2 grid
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); // 2x2 grid
+    gap: 15px;
+    margin-bottom: 25px;
+  }
+
+  @media (min-width: $md-min) and (max-width: $md-max) {
+    flex-direction: row;
+    gap: 15px;
+  }
+
+  @media (min-width: $lg-min) and (max-width: $lg-max) {
+    gap: 18px;
+  }
+
+  @media (min-width: $xl-min) and (max-width: $xl-max) {
+    gap: 25px;
+  }
+}
+
+.metric-card {
+  flex: 1;
+  padding: 20px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .icon-round {
+    width: 50px;
+    height: 50px;
+    border-radius: 50px;
+    background: #fff;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  // Responsive
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    flex: 1 1 calc(50% - 10px); // For 2x2 grid if parent is flex, but parent is now grid
+    padding: 15px;
+    min-width: auto;
+    margin-bottom: 10px;
+
+    .icon-round {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 8px;
+    }
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    flex: 1 1 calc(50% - 15px);
+    padding: 18px;
+    min-width: auto;
+
+    .icon-round {
+      width: 45px;
+      height: 45px;
+    }
+  }
+
+  @media (min-width: $md-min) and (max-width: $md-max) {
+    flex: 1 1 calc(50% - 20px);
+    min-width: 140px;
+  }
+
+  @media (min-width: $lg-min) and (max-width: $lg-max) {
+    flex: 1 1 calc(25% - 20px);
+    min-width: 150px;
+  }
+
+  @media (min-width: $xl-min) and (max-width: $xl-max) {
+    min-width: 180px;
+  }
+}
+
+.metric-card h2 {
+  font-size: 28px;
+  margin: 10px 0;
+
+  // Responsive
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    font-size: 20px;
+    margin: 8px 0;
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    font-size: 24px;
+    margin: 9px 0;
+  }
+
+  @media (min-width: $md-min) and (max-width: $md-max) {
+    font-size: 26px;
+  }
+
+  @media (min-width: $xl-min) and (max-width: $xl-max) {
+    font-size: 30px;
+  }
+}
+
+.metric-card p {
+  color: #555;
+  font-size: 14px;
+
+  // Responsive
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    font-size: 12px;
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    font-size: 13px;
+  }
+
+  @media (min-width: $xl-min) and (max-width: $xl-max) {
+    font-size: 15px;
+  }
+}
+
+.metric-card .icon {
+  font-size: 30px;
+  margin-bottom: 10px;
+
+  // Responsive
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    font-size: 26px;
+  }
+
+  @media (min-width: $md-min) and (max-width: $md-max) {
+    font-size: 28px;
+  }
+
+  @media (min-width: $xl-min) and (max-width: $xl-max) {
+    font-size: 32px;
+  }
+}
+
+.pink {
+  background: #ffe5eb;
+}
+
+.blue {
+  background: #e0f4ff;
+}
+
+.purple {
+  background: #ececff;
+}
+
+.orange {
+  background: #fff4e5;
+}
+
+.header-section {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  // Responsive
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    margin-bottom: 12px;
+    gap: 8px;
+  }
+
+  @media (min-width: $md-min) and (max-width: $md-max) {
+    flex-direction: column;
+    align-items: stretch; // Changed from flex-start to ensure children take full width
+  }
+
+  @media (min-width: $lg-min) and (max-width: $lg-max) {
+    gap: 12px;
+  }
+
+  @media (min-width: $xl-min) and (max-width: $xl-max) {
+    gap: 15px;
+    margin-bottom: 18px;
+  }
+}
+
+.header-section h2 {
+  font-size: 20px;
+
+  // Responsive
+  @media (min-width: 320px) and (max-width: 574px) {
+    font-size: 16px;
+  }
+
+  @media (min-width: 575px) and (max-width: 767px) {
+    font-size: 18px;
+  }
+
+  @media (min-width: 768px) and (max-width: 991px) {
+    font-size: 19px;
+  }
+
+  @media (min-width: 1200px) and (max-width: 1399px) {
+    font-size: 22px;
+  }
+}
+
+.offer-btn {
+  background: linear-gradient(to right, #007bff, #00c6ff);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 500;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+
+  // Responsive
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    width: 100%;
+    text-align: center;
+    padding: 8px 16px;
+    font-size: 14px;
+    border-radius: 20px;
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    width: 100%;
+    text-align: center;
+    padding: 9px 18px;
+    border-radius: 22px;
+  }
+
+  @media (min-width: $md-min) and (max-width: $md-max) {
+    padding: 9px 18px;
+  }
+
+  @media (min-width: $xl-min) and (max-width: $xl-max) {
+    padding: 12px 24px;
+    font-size: 16px;
+  }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  font-size: 14px;
+
+  // Responsive
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    font-size: 12px;
+    min-width: 800px; // Ensure scrolling happens
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    font-size: 13px;
+    min-width: 800px;
+  }
+
+  @media (min-width: $xl-min) and (max-width: $xl-max) {
+    font-size: 15px;
+  }
+}
+
+thead {
+
+  // Use global styles for background and color
+  // Responsive
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    // Keep visible for scrollable table
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    // Keep visible
+  }
+}
+
+th,
+td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #f0f0f0;
+
+  // Responsive
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    padding: 8px;
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    padding: 10px;
+  }
+
+  @media (min-width: $md-min) and (max-width: $md-max) {
+    padding: 12px;
+  }
+
+  @media (min-width: $xl-min) and (max-width: $xl-max) {
+    padding: 18px;
+  }
+}
+
+.score {
+  background: #001eff;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 6px;
+  display: inline-block;
+  font-weight: bold;
+
+  // Responsive
+  @media (min-width: 320px) and (max-width: 574px) {
+    float: right;
+    padding: 3px 6px;
+    font-size: 11px;
+    border-radius: 4px;
+  }
+
+  @media (min-width: 575px) and (max-width: 767px) {
+    float: right;
+    padding: 4px 8px;
+    font-size: 12px;
+    border-radius: 5px;
+  }
+
+  @media (min-width: 768px) and (max-width: 991px) {
+    padding: 4px 8px;
+  }
+
+  @media (min-width: 1200px) and (max-width: 1399px) {
+    padding: 6px 12px;
+    font-size: 15px;
+  }
+}
+
+.status {
+  font-weight: bold;
+
+  // Responsive
+  @media (min-width: 320px) and (max-width: 574px) {
+    font-size: 12px;
+  }
+
+  @media (min-width: 575px) and (max-width: 767px) {
+    font-size: 13px;
+  }
+}
+
+.status.selected {
+  color: green;
+}
+
+.status.rejected {
+  color: red;
+}
+
+input[type="checkbox"] {
+  transform: scale(1.2);
+
+  // Responsive
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    transform: scale(1.0);
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    transform: scale(1.1);
+  }
+
+  @media (min-width: $xl-min) and (max-width: $xl-max) {
+    transform: scale(1.3);
+  }
+}
+
+/* ------------------ Responsive Breakpoints ------------------ */
+
+@media (max-width: $md-max) {
+  .metrics {
+    flex-direction: row;
+    gap: 15px;
+  }
+
+  .metric-card {
+    flex: 1 1 calc(50% - 20px);
+  }
+
+  .header-section {
+    flex-direction: column;
+    align-items: stretch; // Ensured full width
+  }
+}
+
+@media (max-width: $sm-max) {
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .metric-card {
+    flex: 1 1 100%;
+  }
+
+  .offer-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  // Table horizontal scroll handling is fixed in main table selector
+}
+
+// =============================
+// MODAL STRUCTURE
+// =============================
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  padding: 20px;
+  box-sizing: border-box;
+
+  // Responsive
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    padding: 10px;
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    padding: 15px;
+  }
+}
+
+.modal-content {
+  background: white;
+  width: 100%;
+  max-width: 600px;
+  border-radius: 10px;
+  position: relative;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+  }
+
+  // Variant for wider content
+  &.large {
+    max-width: 1000px;
+    width: 90vw;
+  }
+
+  // Variant for height constraint
+  &.max-height-550 {
+    .model-body {
+      max-height: calc(90vh - 60px); // Adjust based on header height
+    }
+  }
+
+  .modal-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #dee2e6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    flex-shrink: 0;
+    flex-direction: row;
+
+    h4 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+    }
+  }
+
+  .model-body {
+    padding: 25px;
+    overflow-y: auto;
+    flex-grow: 1;
+
+    // Custom Scrollbar
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 3px;
+    }
+  }
+
+  // Responsive
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    max-width: 95vw;
+    max-height: 85vh;
+    border-radius: 8px;
+
+    &.large {
+      max-width: 95vw;
+      width: 95vw;
+    }
+
+    .modal-header {
+      padding: 10px 15px;
+
+      h4 {
+        font-size: 16px;
+      }
+    }
+
+    .model-body {
+      padding: 15px;
+
+      &::-webkit-scrollbar {
+        width: 4px;
+      }
+    }
+
+    &.max-height-550 {
+      .model-body {
+        max-height: calc(85vh - 50px);
+      }
+    }
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    max-width: 90vw;
+    max-height: 88vh;
+
+    &.large {
+      max-width: 90vw;
+      width: 90vw;
+    }
+
+    .modal-header {
+      padding: 12px 18px;
+
+      h4 {
+        font-size: 17px;
+      }
+    }
+
+    .model-body {
+      padding: 20px;
+
+      &::-webkit-scrollbar {
+        width: 5px;
+      }
+    }
+
+    &.max-height-550 {
+      .model-body {
+        max-height: calc(88vh - 55px);
+      }
+    }
+  }
+
+  @media (min-width: $md-min) and (max-width: $md-max) {
+    max-width: 85vw;
+
+    &.large {
+      max-width: 85vw;
+      width: 85vw;
+    }
+  }
+
+  @media (min-width: $lg-min) and (max-width: $lg-max) {
+    max-width: 700px;
+
+    &.large {
+      max-width: 950px;
+      width: 90vw;
+    }
+
+    .model-body {
+      padding: 28px;
+    }
+  }
+
+  @media (min-width: $xl-min) and (max-width: $xl-max) {
+    max-width: 750px;
+
+    &.large {
+      max-width: 1100px;
+      width: 85vw;
+    }
+
+    .modal-header {
+      padding: 18px 25px;
+
+      h4 {
+        font-size: 19px;
+      }
+    }
+
+    .model-body {
+      padding: 30px;
+    }
+  }
+}
+
+.closeicon {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  color: #6b7280;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: color 0.2s;
+
+  &:hover {
+    color: #111827;
+    background-color: #f3f4f6;
+  }
+
+  // Responsive
+  @media (min-width: 320px) and (max-width: 574px) {
+    font-size: 18px;
+    padding: 2px 6px;
+  }
+
+  @media (min-width: 575px) and (max-width: 767px) {
+    font-size: 19px;
+    padding: 3px 7px;
+  }
+
+  @media (min-width: 1200px) and (max-width: 1399px) {
+    font-size: 22px;
+    padding: 6px 10px;
+  }
+}
+
+// =============================
+// CANDIDATE VIEW DETAILS
+// =============================
+
+.candidate-informationBlock {
+  .candidate-view {
+
+    // Main Title (Candidate Name)
+    h1.headlevel-three {
+      font-size: 20px;
+      font-weight: 600;
+      color: #1f2937;
+      margin: 0 0 20px 0;
+      padding-bottom: 10px;
+      position: relative;
+
+      // Responsive
+      @media (min-width: $xs-min) and (max-width: $xs-max) {
+        font-size: 16px;
+        margin: 0 0 15px 0;
+        padding-bottom: 8px;
+      }
+
+      @media (min-width: $sm-min) and (max-width: $sm-max) {
+        font-size: 18px;
+        margin: 0 0 18px 0;
+      }
+
+      @media (min-width: $md-min) and (max-width: $md-max) {
+        font-size: 19px;
+      }
+
+      @media (min-width: $xl-min) and (max-width: $xl-max) {
+        font-size: 22px;
+        margin: 0 0 25px 0;
+      }
+    }
+
+    h1.headlevel-three::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 64px;
+      height: 3px;
+      border-radius: 2px;
+
+      // Responsive
+      @media (min-width: $xs-min) and (max-width: $xs-max) {
+        width: 40px;
+        height: 2px;
+      }
+
+      @media (min-width: $sm-min) and (max-width: $sm-max) {
+        width: 50px;
+        height: 2px;
+      }
+
+      @media (min-width: $xl-min) and (max-width: $xl-max) {
+        width: 80px;
+        height: 4px;
+      }
+    }
+
+    // Grid System for Details
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      margin: 0 -15px;
+
+      .col-lg-6 {
+        flex: 0 0 50%;
+        max-width: 50%;
+        padding: 0 15px;
+        box-sizing: border-box;
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 8px 20px rgba(17, 24, 39, 0.06);
+        margin-bottom: 12px;
+        border-left: 4px solid #0ea5e9;
+
+        // Responsive: Stack on smaller screens
+        @media (max-width: 768px) {
+          flex: 0 0 100%;
+          max-width: 100%;
+          padding: 12px;
+        }
+
+        // Additional Responsive
+        @media (min-width: $xs-min) and (max-width: $xs-max) {
+          flex: 0 0 100%;
+          max-width: 100%;
+          padding: 8px;
+          margin-bottom: 8px;
+          border-radius: 8px;
+        }
+
+        @media (min-width: $sm-min) and (max-width: $sm-max) {
+          flex: 0 0 100%;
+          max-width: 100%;
+          padding: 10px;
+          margin-bottom: 10px;
+          border-radius: 10px;
+        }
+
+        @media (min-width: $lg-min) and (max-width: $lg-max) {
+          padding: 18px;
+          margin-bottom: 15px;
+        }
+
+        @media (min-width: $xl-min) and (max-width: $xl-max) {
+          padding: 20px;
+          margin-bottom: 18px;
+          border-radius: 15px;
+        }
+      }
+
+      // Responsive for row
+      @media (min-width: $xs-min) and (max-width: $xs-max) {
+        margin: 0 -8px;
+      }
+
+      @media (min-width: $sm-min) and (max-width: $sm-max) {
+        margin: 0 -10px;
+      }
+    }
+
+    // The Vertical Separator Line
+    .bor-line {
+      border-right: 0;
+
+      @media (max-width: 768px) {
+        border-right: none;
+        border-bottom: 1px solid #e0e0e0;
+        margin-bottom: 20px;
+        padding-bottom: 20px;
+      }
+
+      // Additional Responsive
+      @media (min-width: $xs-min) and (max-width: $xs-max) {
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+      }
+
+      @media (min-width: $sm-min) and (max-width: $sm-max) {
+        margin-bottom: 18px;
+        padding-bottom: 18px;
+      }
+    }
+
+    // Data Rows
+    p {
+      margin: 8px 0;
+      font-size: 15px;
+      line-height: 1.6;
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      column-gap: 12px;
+      padding: 8px 12px;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #333;
+
+      // Responsive
+      @media (min-width: $xs-min) and (max-width: $xs-max) {
+        font-size: 12px;
+        grid-template-columns: 100px 1fr;
+        column-gap: 8px;
+        padding: 6px 8px;
+        margin: 6px 0;
+        border-radius: 6px;
+      }
+
+      @media (min-width: $sm-min) and (max-width: $sm-max) {
+        font-size: 13px;
+        grid-template-columns: 120px 1fr;
+        column-gap: 10px;
+        padding: 7px 10px;
+        margin: 7px 0;
+        border-radius: 7px;
+      }
+
+      @media (min-width: $md-min) and (max-width: $md-max) {
+        font-size: 14px;
+        grid-template-columns: 140px 1fr;
+      }
+
+      @media (min-width: $xl-min) and (max-width: $xl-max) {
+        font-size: 16px;
+        grid-template-columns: 180px 1fr;
+        column-gap: 15px;
+        padding: 10px 15px;
+        margin: 10px 0;
+        border-radius: 10px;
+      }
+    }
+
+    .col-lg-6 p:nth-child(even) {
+      background: #fafafa;
+    }
+
+    .cus-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #222222;
+      display: inline-block;
+      min-width: 160px;
+
+      // Responsive
+      @media (min-width: $xs-min) and (max-width: $xs-max) {
+        font-size: 11px;
+        min-width: 100px;
+      }
+
+      @media (min-width: $sm-min) and (max-width: $sm-max) {
+        font-size: 12px;
+        min-width: 120px;
+      }
+
+      @media (min-width: $md-min) and (max-width: $md-max) {
+        min-width: 140px;
+      }
+
+      @media (min-width: $xl-min) and (max-width: $xl-max) {
+        font-size: 14px;
+        min-width: 180px;
+      }
+    }
+  }
+}
+
+// =============================
+// UTILITIES
+// =============================
+
+.d-flex {
+  display: flex;
+
+  // Responsive
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+.justify-content-between {
+  justify-content: space-between;
+
+  // Responsive
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    justify-content: center;
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    justify-content: center;
+  }
+}
+
+.align-items-center {
+  align-items: center;
+}
+
+.mb-0 {
+  margin-bottom: 0;
+}
+
+.gy-3 {
+  row-gap: 1rem;
+}
+
+// Vertical gap for grid
+
+//new code
+
+.modal-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+
+  .modal-content {
+    background: white;
+    width: 100%;
+    max-width: 600px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+
+    .modal-header {
+      padding: 15px 20px;
+      border-bottom: 1px solid #dee2e6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+
+
+      h4 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .closeicon {
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: black;
+      }
+    }
+
+    .model-body {
+      padding: 20px;
+      overflow-y: auto;
+
+      form {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 12px;
+
+        label {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          cursor: pointer;
+          padding: 8px;
+          border-radius: 5px;
+          transition: background 0.2s;
+          font-weight: 500;
+          font-size: 14px;
+          margin: 0;
+
+          &:hover {
+            background: #f5f5f5;
+          }
+
+          input[type="checkbox"] {
+            margin: 0;
+            width: 16px;
+            height: 16px;
+          }
+        }
+      }
+    }
+
+    .model-btn-body {
+      padding: 15px 20px;
+      border-top: 1px solid #dee2e6;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      background: #f8f9fa;
+      border-radius: 0 0 10px 10px;
+    }
+
+    // Responsive
+    @media (min-width: $xs-min) and (max-width: $xs-max) {
+      max-width: 95vw;
+      border-radius: 8px;
+
+      .modal-header {
+        padding: 10px 15px;
+
+        h4 {
+          font-size: 16px;
+        }
+
+        .closeicon {
+          font-size: 20px;
+        }
+      }
+
+      .model-body {
+        padding: 15px;
+
+        form {
+          grid-template-columns: 1fr;
+          gap: 8px;
+
+          label {
+            padding: 6px;
+            font-size: 13px;
+
+            input[type="checkbox"] {
+              width: 14px;
+              height: 14px;
+            }
+          }
+        }
+      }
+
+      .model-btn-body {
+        padding: 10px 15px;
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+
+    @media (min-width: $sm-min) and (max-width: $sm-max) {
+      max-width: 90vw;
+
+      .modal-header {
+        padding: 12px 18px;
+
+        h4 {
+          font-size: 17px;
+        }
+
+        .closeicon {
+          font-size: 22px;
+        }
+      }
+
+      .model-body {
+        padding: 18px;
+
+        form {
+          grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+          gap: 10px;
+
+          label {
+            padding: 7px;
+            font-size: 13px;
+
+            input[type="checkbox"] {
+              width: 15px;
+              height: 15px;
+            }
+          }
+        }
+      }
+
+      .model-btn-body {
+        padding: 12px 18px;
+      }
+    }
+
+    @media (min-width: $md-min) and (max-width: $md-max) {
+      max-width: 85vw;
+    }
+
+    @media (min-width: $lg-min) and (max-width: $lg-max) {
+      max-width: 650px;
+
+      .model-body {
+        padding: 25px;
+      }
+    }
+
+    @media (min-width: $xl-min) and (max-width: $xl-max) {
+      max-width: 700px;
+
+      .modal-header {
+        padding: 18px 25px;
+
+        h4 {
+          font-size: 19px;
+        }
+
+        .closeicon {
+          font-size: 26px;
+        }
+      }
+
+      .model-body {
+        padding: 30px;
+
+        form {
+          grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+          gap: 15px;
+
+          label {
+            padding: 10px;
+            font-size: 15px;
+
+            input[type="checkbox"] {
+              width: 18px;
+              height: 18px;
+            }
+          }
+        }
+      }
+
+      .model-btn-body {
+        padding: 18px 25px;
+        gap: 12px;
+      }
+    }
+  }
+}
+
+/* Style for the Select Columns button container */
+.column-selector-btn {
+  position: relative;
+
+  .badge-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #ff4444;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: bold;
+  }
+
+  // Responsive
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    .badge-count {
+      width: 16px;
+      height: 16px;
+      font-size: 9px;
+      top: -6px;
+      right: -6px;
+    }
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    .badge-count {
+      width: 18px;
+      height: 18px;
+      font-size: 10px;
+      top: -7px;
+      right: -7px;
+    }
+  }
+
+  @media (min-width: $xl-min) and (max-width: $xl-max) {
+    .badge-count {
+      width: 22px;
+      height: 22px;
+      font-size: 12px;
+      top: -9px;
+      right: -9px;
+    }
+  }
+}
+
+/* Ensure table header alignment matches */
+.common-table table th {
+  white-space: nowrap;
+
+  // Responsive
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    // Visible
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    // Visible
+  }
+}
+
+/* Search Bar & Actions Layout */
+.search-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding: 15px 0; // Removed side padding to reach actual screen ends
+  flex-wrap: nowrap;
+  width: 100%; // Force full width
+
+  @media(max-width: $md-max) {
+    flex-direction: row; // Keep in row
+    align-items: center;
+  }
+
+  // Additional Responsive
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    gap: 8px;
+    margin-bottom: 15px;
+    padding: 5px;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 8px;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  @media (min-width: $lg-min) and (max-width: $lg-max) {
+    gap: 18px;
+    padding: 18px;
+  }
+
+  @media (min-width: $xl-min) and (max-width: $xl-max) {
+    gap: 20px;
+    padding: 20px;
+    margin-bottom: 25px;
+  }
+}
+
+.search-field {
+  flex: 1;
+  position: relative;
+  min-width: 250px;
+
+  // Responsive
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    min-width: 150px;
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    min-width: 180px;
+  }
+
+  @media (min-width: $md-min) and (max-width: $md-max) {
+    min-width: 200px;
+  }
+
+  @media (min-width: $xl-min) and (max-width: $xl-max) {
+    min-width: 300px;
+  }
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 15px 10px 40px;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  font-size: 14px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  /* Simple SVG Search Icon Background */
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>');
+  background-repeat: no-repeat;
+  background-position: 12px center;
+
+  &:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+  }
+
+  // Responsive
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    padding: 8px 12px 8px 32px;
+    font-size: 13px;
+    background-position: 10px center;
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    padding: 9px 14px 9px 36px;
+    font-size: 13px;
+    background-position: 11px center;
+  }
+
+  @media (min-width: $md-min) and (max-width: $md-max) {
+    padding: 9px 14px 9px 38px;
+  }
+
+  @media (min-width: $xl-min) and (max-width: $xl-max) {
+    padding: 12px 18px 12px 45px;
+    font-size: 15px;
+    background-position: 15px center;
+  }
+}
+
+.search-count {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 500;
+  pointer-events: none;
+
+  // Responsive
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    right: 12px;
+    font-size: 11px;
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    right: 14px;
+    font-size: 11px;
+  }
+
+  @media (min-width: $xl-min) and (max-width: $xl-max) {
+    right: 18px;
+    font-size: 13px;
+  }
+}
+
+.actions-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; // Aligns button to the end
+  gap: 10px;
+  flex-shrink: 0; // Prevents the button group from shrinking
+
+  // Responsive
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    gap: 8px;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    gap: 8px;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+  }
+
+  @media (min-width: $md-min) and (max-width: $md-max) {
+    gap: 12px;
+    justify-content: flex-end;
+  }
+
+  @media (min-width: $xl-min) and (max-width: $xl-max) {
+    gap: 15px;
+    justify-content: flex-end;
+  }
+}
+
+.no-results-alert {
+  padding: 15px;
+  background: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeeba;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  text-align: center;
+
+  // Responsive
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    padding: 10px;
+    font-size: 13px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    padding: 12px;
+    font-size: 14px;
+    margin-bottom: 18px;
+    border-radius: 7px;
+  }
+
+  @media (min-width: $xl-min) and (max-width: $xl-max) {
+    padding: 18px;
+    font-size: 15px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+  }
+}
+
+/* Badge for Columns Button */
+.column-selector-btn {
+  position: relative;
+
+  .badge-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #ff4444;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+    font-weight: bold;
+  }
+}
+
+// =============================
+// ADDITIONAL RESPONSIVE TABLE HANDLING
+// =============================
+
+@media (min-width: $xs-min) and (max-width: $xs-max) {
+
+  // Table structure preserved for horizontal scrolling
+  tbody tr {
+    // Apply only to tbody tr to keep thead visible and colored
+    margin-bottom: 15px;
+    border-bottom: 2px solid #ddd;
+    padding: 8px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+}
+
+@media (min-width: $sm-min) and (max-width: $sm-max) {
+
+  // Table structure preserved for horizontal scrolling
+  tbody tr {
+    margin-bottom: 18px;
+    border-bottom: 2px solid #ddd;
+    padding: 10px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  }
+}
+
+// =============================
+// RESPONSIVE UTILITY ENHANCEMENTS
+// =============================
+
+@media (min-width: $md-min) and (max-width: $md-max) {
+  .gy-3 {
+    row-gap: 0.875rem;
+  }
+}
+
+@media (min-width: $lg-min) and (max-width: $lg-max) {
+  .gy-3 {
+    row-gap: 1.125rem;
+  }
+}
+
+@media (min-width: $xl-min) and (max-width: $xl-max) {
+  .gy-3 {
+    row-gap: 1.25rem;
+  }
+}
+
+// =============================
+// RESPONSIVE HOVER EFFECTS
+// =============================
+
+@media (hover: hover) {
+  .offer-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+  }
+
+  .metric-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  }
+}
+
+@media (hover: none) {
+  .offer-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .metric-card:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  }
+}
+
+// =============================
+// RESPONSIVE GRID ENHANCEMENTS
+// =============================
+
+@media (min-width: $xs-min) and (max-width: $xs-max) {
+  .candidate-informationBlock .candidate-view .row {
+    margin: 0 -5px;
+
+    .col-lg-6 {
+      padding: 0 5px;
+    }
+  }
+}
+
+@media (min-width: $sm-min) and (max-width: $sm-max) {
+  .candidate-informationBlock .candidate-view .row {
+    margin: 0 -8px;
+
+    .col-lg-6 {
+      padding: 0 8px;
+    }
+  }
+}
+
+@media (min-width: $xl-min) and (max-width: $xl-max) {
+  .candidate-informationBlock .candidate-view .row {
+    margin: 0 -20px;
+
+    .col-lg-6 {
+      padding: 0 20px;
+    }
+  }
+}
+
+// =============================
+// RESPONSIVE FORM ELEMENTS
+// =============================
+
+@media (min-width: $xs-min) and (max-width: $xs-max) {
+  .modal-popup .modal-content .model-body form {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: $sm-min) and (max-width: $sm-max) {
+  .modal-popup .modal-content .model-body form {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+}
+
+@media (min-width: $md-min) and (max-width: $md-max) {
+  .modal-popup .modal-content .model-body form {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+}
+
+@media (min-width: $lg-min) and (max-width: $lg-max) {
+  .modal-popup .modal-content .model-body form {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+
+// =============================
+// RESPONSIVE SPACING ADJUSTMENTS
+// =============================
+
+@media (min-width: $xs-min) and (max-width: $xs-max) {
+  .mb-0 {
+    margin-bottom: 0;
+  }
+
+  .gy-3 {
+    row-gap: 0.5rem;
+  }
+}
+
+@media (min-width: $sm-min) and (max-width: $sm-max) {
+  .gy-3 {
+    row-gap: 0.75rem;
+  }
+}
+
+// =============================
+// RESPONSIVE BUTTON GROUPS
+// =============================
+
+@media (min-width: $xs-min) and (max-width: $xs-max) {
+  .modal-popup .modal-content .model-btn-body {
+    flex-direction: column;
+    gap: 8px;
+
+    button {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}
+
+@media (min-width: $sm-min) and (max-width: $sm-max) {
+  .modal-popup .modal-content .model-btn-body {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    button {
+      flex: 1;
+      min-width: 120px;
+    }
+  }
+}
+
+// =============================
+// RESPONSIVE ICON SIZING
+// =============================
+
+@media (min-width: $xs-min) and (max-width: $xs-max) {
+  .metric-card .icon-round {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+@media (min-width: $sm-min) and (max-width: $sm-max) {
+  .metric-card .icon-round {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (min-width: $xl-min) and (max-width: $xl-max) {
+  .metric-card .icon-round {
+    width: 55px;
+    height: 55px;
+  }
+}
+
+// =============================
+// RESPONSIVE MODAL OVERLAY ADJUSTMENTS
+// =============================
+
+@media (min-width: $xs-min) and (max-width: $xs-max) {
+  .modal-overlay {
+    align-items: flex-start;
+    padding-top: 20px;
+  }
+
+  .modal-popup {
+    align-items: flex-start;
+    padding: 10px;
+    padding-top: 20px;
+  }
+}
+
+@media (min-width: $sm-min) and (max-width: $sm-max) {
+  .modal-overlay {
+    align-items: flex-start;
+    padding-top: 30px;
+  }
+
+  .modal-popup {
+    align-items: flex-start;
+    padding: 15px;
+    padding-top: 30px;
+  }
+}
+
+// =============================
+// RESPONSIVE TEXT TRUNCATION
+// =============================
+
+@media (min-width: $xs-min) and (max-width: $xs-max) {
+  .candidate-informationBlock .candidate-view p {
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .header-section h2 {
+    word-break: break-word;
+  }
+}
+
+// =============================
+// RESPONSIVE SCROLLBAR ADJUSTMENTS
+// =============================
+
+@media (min-width: $xs-min) and (max-width: $xs-max) {
+  .modal-content .model-body::-webkit-scrollbar {
+    width: 3px;
+  }
+
+  .modal-popup .modal-content .model-body::-webkit-scrollbar {
+    width: 3px;
+  }
+}
+
+@media (min-width: $sm-min) and (max-width: $sm-max) {
+  .modal-content .model-body::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .modal-popup .modal-content .model-body::-webkit-scrollbar {
+    width: 4px;
+  }
+}
+
+@media (min-width: $xl-min) and (max-width: $xl-max) {
+  .modal-content .model-body::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .modal-popup .modal-content .model-body::-webkit-scrollbar {
+    width: 8px;
+  }
+}
+
+// =============================
+// RESPONSIVE FINAL TOUCH-UPS
+// =============================
+
+@media (min-width: $xs-min) and (max-width: $xs-max) {
+  .status {
+    display: block;
+    margin-top: 4px;
+  }
+}
+
+@media (min-width: $sm-min) and (max-width: $sm-max) {
+  .status {
+    display: inline-block;
+  }
+}
+
+@media (min-width: $xl-min) and (max-width: $xl-max) {
+  .header-section {
+    margin-bottom: 20px;
+  }
+
+  .metrics {
+    margin-bottom: 35px;
+  }
+}
+
+.dashboard-container {
+  padding: 20px;
+  box-sizing: border-box;
+}

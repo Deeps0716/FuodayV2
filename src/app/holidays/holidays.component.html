@@ -1,0 +1,65 @@
+<div class="container mb-5">
+  <div class="mb-4">
+    <h1 class="h3">{{ isEditMode ? 'Update Holiday' : 'Add New Holiday' }}</h1>
+  </div>
+
+  <form (ngSubmit)="submitHoliday()" #holidayForm="ngForm">
+    <div class="mb-3">
+      <label for="holiday" class="form-label">Holiday</label>
+      <input type="text" class="form-control" id="holiday" name="holiday" [(ngModel)]="holidayData.holiday" required />
+    </div>
+
+    <div class="mb-3">
+      <label for="date" class="form-label">Date</label>
+      <input type="date" class="form-control" id="date" name="date" [(ngModel)]="holidayData.date" required />
+    </div>
+
+    <div class="mb-3">
+      <label for="description" class="form-label">Description</label>
+      <textarea class="form-control" id="description" name="description" rows="3"
+        [(ngModel)]="holidayData.description"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+      {{ isEditMode ? 'Update Holiday' : 'Save Holiday' }}
+    </button>
+    <button *ngIf="isEditMode" type="button" class="btn btn-secondary ms-2" (click)="cancelEdit()">
+      Cancel
+    </button>
+  </form>
+  <hr class="my-5" />
+
+  <h2 class="h4 mb-3">Holiday Records</h2>
+  <div class="table-responsive">
+    <table class="table table-striped table-bordered table-hover align-middle">
+      <thead class="thead-dark">
+        <tr>
+          <th scope="col">Holiday</th>
+          <th scope="col">Date</th>
+          <th scope="col">Description</th>
+          <th scope="col" style="width: 150px">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let holiday of holidays">
+          <td>{{ holiday.holiday }}</td>
+          <td>{{ holiday.date }}</td>
+          <td>{{ holiday.description }}</td>
+          <td>
+            <div class="d-flex gap-2">
+              <button class="btn btn-sm btn-info me-1" (click)="startEdit(holiday)">
+                Edit
+              </button>
+              <button class="btn btn-sm btn-danger" (click)="deleteHoliday(holiday.id)">
+                Delete
+              </button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="holidays.length === 0">
+          <td colspan="4" class="text-center text-muted">No holiday records found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

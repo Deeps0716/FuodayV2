@@ -1,0 +1,380 @@
+// /* Basic Reset & Structure */
+// .node-container {
+//   display: flex;
+//   flex-direction: column;
+//   align-items: center;
+//   position: relative;
+//   padding-top: 20px; /* Space for incoming connector */
+//   margin: 0 10px; /* Horizontal spacing between sibling nodes */
+// }
+
+// .node-card {
+//   border-radius: 8px;
+//   padding: 10px 15px;
+//   display: flex;
+//   flex-direction: column; /* Stack image and text vertically initially */
+//   align-items: center;
+//   text-align: center;
+//   min-width: 150px; /* Minimum width for the card */
+
+//   position: relative; /* For absolute positioning of toggler */
+//   cursor: pointer; /* Indicate it's clickable for toggle */
+//   z-index: 1; /* Ensure card is above connector lines */
+// }
+
+// .profile-pic {
+//   width: 80px;
+//   height: 80px;
+//   border-radius: 50%;
+//  /* Light blue border around pic */
+//   object-fit: cover;
+//   margin-bottom: 8px;
+// }
+
+// .member-info {
+//   display: flex;
+//   flex-direction: column;
+// }
+
+// .member-name {
+//   font-weight: bold;
+//   color: #333;
+//   font-size: 1em;
+// }
+
+// .member-designation {
+//   font-size: 0.85em;
+//   color: #555;
+// }
+
+// .toggler {
+//   position: absolute;
+//   bottom: -10px; /* Position below the card */
+//   left: 50%;
+//   transform: translateX(-50%);
+//   border-radius: 50%;
+//   width: 20px;
+//   height: 20px;
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   font-size: 14px;
+//   font-weight: bold;
+//   cursor: pointer;
+// }
+
+// .children-list {
+//   list-style-type: none;
+//   padding: 0;
+//   margin: 0;
+//   display: flex; /* Arrange children horizontally */
+//   position: relative; /* For the horizontal connecting line */
+//   justify-content: center; /* Center children if there's extra space */
+// }
+
+// .children-list > li {
+//   padding-top: 40px; /* Space for connector from horizontal line */
+//   position: relative; /* For vertical connector lines */
+//   display: flex; /* Ensure li takes up only necessary width */
+//   flex-direction: column; /* To align node-container properly */
+//   align-items: center;
+// }
+
+// /* --- Connector Lines --- */
+
+// /* Vertical line from parent card down to the horizontal children's line */
+// .node-card.has-children::after {
+//   content: '';
+//   position: absolute;
+//   bottom: -20px; /* Start from below the card (or toggler) */
+//   left: 50%;
+//   transform: translateX(-50%);
+//   width: 1px;
+//   height: 20px; /* Height of the line segment */
+//   z-index: 0;
+// }
+// /* Adjust if toggler is present */
+// .node-card.has-children .toggler + ::after { /* This selector might not work as ::after is on node-card */
+//    /* This is tricky, let's adjust the base ::after to account for toggler */
+// }
+// /* If toggler is present, node-card::after connects to it */
+// .node-card.has-children::after {
+//   bottom: -10px; /* Connects to the toggler's top */
+//   height: 10px; /* Line from card bottom to toggler top */
+// }
+// /* And the toggler needs a line down from it */
+// .node-card.has-children .toggler::after {
+//   content: '';
+//   position: absolute;
+//   top: 100%; /* Start from bottom of toggler */
+//   left: 50%;
+//   transform: translateX(-50%);
+//   width: 1px;
+//   height: 13px; /* Line from toggler down to horizontal bar level */
+
+//   z-index: -1; /* Behind the toggler itself */
+// }
+
+
+// /* Horizontal line above children */
+// .children-list::before {
+//   content: '';
+//   position: absolute;
+//   top: 20px; /* Position it vertically centered with the vertical connector start */
+//   left: 50%;
+//   right: 50%;
+//   height: 1px;
+//   z-index: 0;
+// }
+
+// /* Adjust horizontal line for multiple children */
+// .children-list > li:first-child:not(:last-child) ~ li::before, /* If there's a sibling after */
+// .children-list > li:last-child:not(:first-child) ~ li::before { /* If there's a sibling before */
+//   /* This is complex. Let's adjust children-list::before */
+// }
+
+// /* Horizontal line should span from the first child's center to the last child's center */
+// /* We'll make it span the full width of the children container and rely on centering */
+// .children-list::before {
+//   left: 10%; /* Heuristic, adjust as needed or use JS for precision */
+//   right: 10%;
+//   /* If children-list is centered, and li elements are inline-block, this can be tricky.
+//      A better way for the horizontal line is to use ::before on the first child and ::after on the last child,
+//      OR, give the UL a width and center it, then the ::before can be 100% width.
+//      For simplicity with flex, let's try this:
+//   */
+//   // left: 0;
+//   // right: 0;
+//   left: 84px;
+//   right: 84px;
+//   /* The horizontal line will be as wide as the children-list.
+//      It connects to the parent's downward line at its center (top: 20px, left: 50% of ul)
+//      And children connect to it from their top center.
+//   */
+// }
+
+// /* Vertical line from horizontal bar down to each child card */
+// .children-list > li::before {
+//   content: '';
+//   position: absolute;
+//   top: 20px; /* Start from the top of the li's padding */
+//   left: 50%;
+//   transform: translateX(-50%);
+//   width: 1px;
+//   height: 20px; /* Connects to horizontal line (which is at children-list's top: 20px) */
+//   z-index: 0;
+// }
+
+
+// /* Specific styling for the root node's container if it's the only one */
+// /* This might be done in team-chart.component.css */
+// /* Hide the incoming connector for root nodes (they have no parent in the displayed tree) */
+// :host > .node-container:first-child > .node-card::before { /* ::before was not used, this is for upward connector if any */
+//   display: none;
+// }
+// .node-container:first-child { /* If this node-container is a direct child of app-team-chart's root ul */
+//     padding-top: 0; /* No incoming line space needed for the ultimate root */
+// }
+// /* The upward connector for children nodes (from card to parent's horizontal line) */
+// /* This is handled by .children-list > li::before combined with .children-list > li padding-top */
+
+// /* Ensure the first level of children doesn't try to draw a line upwards if its parent is the absolute root */
+// /* This is tricky. Let's make the .node-container in general not have an upward line if it's a root. */
+// /* The current padding-top approach handles the space, and children-list > li::before draws the line. */
+
+// /* If a node is a root (no parent visually above it in this component instance) */
+// .node-container[data-is-root="true"] { /* We'd need to set this attribute */
+//     padding-top: 0;
+// }
+// .node-container[data-is-root="true"] > .node-card::before {
+//     display: none;
+// }
+// /* This is becoming complex. The simplest is to style the team-chart's direct children. */
+
+
+// New Design
+
+/*----------------genealogy-scroll----------*/
+
+.genealogy-scroll::-webkit-scrollbar {
+    width: 5px;
+    height: 8px;
+}
+.genealogy-scroll::-webkit-scrollbar-track {
+    border-radius: 10px;
+    background-color: #e4e4e4;
+}
+.genealogy-scroll::-webkit-scrollbar-thumb {
+    background: #212121;
+    border-radius: 10px;
+    transition: 0.5s;
+}
+.genealogy-scroll::-webkit-scrollbar-thumb:hover {
+    background: #d5b14c;
+    transition: 0.5s;
+}
+
+
+/*----------------genealogy-tree----------*/
+.genealogy-body{
+    white-space: nowrap;
+    overflow-y: hidden;
+    padding: 25px;
+    min-height: 500px;
+    padding-top: 0px;
+    text-align: center;
+}
+.genealogy-tree{
+  display: inline-block;
+}
+.genealogy-tree ul {
+    padding-top: 20px; 
+    position: relative;
+    padding-left: 0px;
+    display: flex;
+    justify-content: center;
+}
+.genealogy-tree li {
+    float: left; text-align: center;
+    list-style-type: none;
+    position: relative;
+    padding: 20px 5px 0 5px;
+}
+.genealogy-tree li::before, .genealogy-tree li::after{
+    content: '';
+    position: absolute; 
+  top: 0; 
+  right: 49.6%;
+
+    width: 50%; 
+  height: 30px;
+}
+.genealogy-tree li:last-child:before, .genealogy-tree li:last-child::after{
+    content: '';
+    position: absolute; 
+  top: 0; 
+  right: 49.75%;
+
+    width: 50%; 
+  height: 30px;
+}
+.genealogy-tree li::after{
+    right: auto; left: 50%;
+    
+}
+.genealogy-tree li:only-child::after, .genealogy-tree li:only-child::before {
+    display: none;
+}
+.genealogy-tree li:only-child{ 
+    padding-top: 0;
+}
+.genealogy-tree li:first-child::before, .genealogy-tree li:last-child::after{
+    border: 0 none;
+}
+.genealogy-tree li:last-child::before{
+
+    border-radius: 0 5px 0 0;
+    -webkit-border-radius: 0 5px 0 0;
+    -moz-border-radius: 0 5px 0 0;
+}
+.genealogy-tree li:first-child::after{
+    border-radius: 5px 0 0 0;
+    -webkit-border-radius: 5px 0 0 0;
+    -moz-border-radius: 5px 0 0 0;
+}
+.genealogy-tree ul ul::before{
+    content: '';
+    position: absolute; top: 0; left: 50%;
+
+    width: 0; height: 20px;
+}
+
+.genealogy-tree li a{
+    text-decoration: none;
+    color: #666;
+    font-size: 11px;
+    display: inline-block;
+    border-radius: 5px;
+    -webkit-border-radius: 5px;
+    -moz-border-radius: 5px;
+}
+
+.genealogy-tree li a:hover, 
+.genealogy-tree li a:hover+ul li a {
+	background: #c8e4f8;
+	color: #000;
+}
+
+.genealogy-tree li a:hover+ul li::after, 
+.genealogy-tree li a:hover+ul li::before, 
+.genealogy-tree li a:hover+ul::before, 
+.genealogy-tree li a:hover+ul ul::before{
+    border-color:  #fbba00;
+}
+
+/*--------------memeber-card-design----------*/
+
+.member-view-box{
+    padding-bottom: 10px;
+    text-align: center;
+    border-radius: 4px;
+    position: relative;
+    border: 1px;
+
+    border-style: solid;
+    width: 150px;
+    padding: 5px 10px;
+}
+.member-image{
+    padding:10px;
+    width: 120px;
+    position: relative;
+    margin: 0 auto;
+}
+.member-image img{
+   width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 8px;
+    z-index: 1;
+}
+.member-header {
+  padding: 5px 0;
+  text-align: center;
+  background: #345;
+  color: #fff;
+  font-size: 14px;
+  border-radius: 4px 4px 0 0;
+}
+.member-footer {
+  text-align: center;
+}
+.member-footer div.name {
+  color: #000;
+  font-size: 14px;
+  margin-bottom: 5px;
+
+  .leads-name{
+    font-weight: 600;
+    color: #000;
+    font-size: 18px;
+    margin-bottom: 5px;
+    white-space: normal;
+  }
+  .leads-designation{
+    font-weight: 700;
+    color: #333;
+    font-size: 14px;
+    white-space: normal;
+    margin-bottom: 0;
+  }
+}
+.member-footer div.downline {
+  color: #000;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+

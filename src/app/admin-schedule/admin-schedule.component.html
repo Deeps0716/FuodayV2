@@ -1,0 +1,517 @@
+<div class="container mb-5">
+  <div class="mb-4">
+    <h1 class="h3">Shift Schedules Management</h1>
+  </div>
+
+  <!-- Filters Section -->
+  <div class="card mb-4" *ngIf="!loadingDepartments">
+    <div class="card-header">
+      <h5 class="card-title mb-0">Filters</h5>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-4">
+          <label class="form-label">Filter Period</label>
+          <div class="btn-group w-100" role="group">
+            <input type="radio" class="btn-check" name="filterPeriod" id="week"
+              [checked]="filterPeriod === 'week'"
+              (change)="onFilterPeriodChange('week')">
+            <label class="btn btn-outline-primary" for="week">This Week</label>
+
+            <input type="radio" class="btn-check" name="filterPeriod" id="month"
+              [checked]="filterPeriod === 'month'"
+              (change)="onFilterPeriodChange('month')">
+            <label class="btn btn-outline-primary" for="month">This Month</label>
+
+            <input type="radio" class="btn-check" name="filterPeriod" id="year"
+              [checked]="filterPeriod === 'year'"
+              (change)="onFilterPeriodChange('year')">
+            <label class="btn btn-outline-primary" for="year">This Year</label>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Department Filter</label>
+          <select class="form-select" [(ngModel)]="filterDepartment" (change)="onFilterChange()">
+            <option value="">All Departments</option>
+            <option *ngFor="let dept of departments" [value]="dept.name">{{ dept.name }}</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Shift Type Filter</label>
+          <select class="form-select" [(ngModel)]="filterShiftType" (change)="onFilterChange()">
+            <option value="">All Shifts</option>
+            <option value="general">General</option>
+            <option value="morning">Morning</option>
+            <option value="afternoon">Afternoon</option>
+            <option value="night">Night</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create/Edit Schedule Form -->
+  <div class="card mb-4" *ngIf="!loadingDepartments">
+    <div class="card-header">
+      <h5 class="card-title mb-0">{{ editMode ? 'Edit Schedule' : 'Create New Schedule' }}</h5>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="scheduleForm" (ngSubmit)="onSubmit()">
+       
+        <!-- Shift Type Selection -->
+        <div class="mb-3">
+          <label class="form-label">Shift Type & Time</label>
+          <div class="row">
+            <!-- General Shift -->
+            <div class="col-md-3 mb-2">
+              <div class="card h-100"
+                [class.border-primary]="selectedShift === 'general'"
+                [class.bg-light]="selectedShift === 'general'"
+                style="cursor: pointer;"
+                (click)="onShiftTypeChange('general')">
+                <div class="card-body text-center p-3">
+                  <i class="fas fa-clock fs-4 mb-2 text-primary"></i>
+                  <h6 class="card-title mb-1">General</h6>
+                  <small class="text-muted">09:00 - 17:00</small>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Morning Shift -->
+            <div class="col-md-3 mb-2">
+              <div class="card h-100"
+                [class.border-success]="selectedShift === 'morning'"
+                [class.bg-light]="selectedShift === 'morning'"
+                style="cursor: pointer;"
+                (click)="onShiftTypeChange('morning')">
+                <div class="card-body text-center p-3">
+                  <i class="fas fa-sun fs-4 mb-2 text-success"></i>
+                  <h6 class="card-title mb-1">Morning</h6>
+                  <small class="text-muted">06:00 - 14:00</small>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Afternoon Shift -->
+            <div class="col-md-3 mb-2">
+              <div class="card h-100"
+                [class.border-warning]="selectedShift === 'afternoon'"
+                [class.bg-light]="selectedShift === 'afternoon'"
+                style="cursor: pointer;"
+                (click)="onShiftTypeChange('afternoon')">
+                <div class="card-body text-center p-3">
+                  <i class="fas fa-cloud-sun fs-4 mb-2 text-warning"></i>
+                  <h6 class="card-title mb-1">Afternoon</h6>
+                  <small class="text-muted">14:00 - 22:00</small>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Night Shift -->
+            <div class="col-md-3 mb-2">
+              <div class="card h-100"
+                [class.border-dark]="selectedShift === 'night'"
+                [class.bg-light]="selectedShift === 'night'"
+                style="cursor: pointer;"
+                (click)="onShiftTypeChange('night')">
+                <div class="card-body text-center p-3">
+                  <i class="fas fa-moon fs-4 mb-2 text-dark"></i>
+                  <h6 class="card-title mb-1">Night</h6>
+                  <small class="text-muted">22:00 - 06:00</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Saturday Include Toggle -->
+        <div class="mb-3">
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="includeSaturdays"
+                   [checked]="includeSaturdays"
+                   (change)="onSaturdayToggle($any($event.target).checked)">
+            <label class="form-check-label" for="includeSaturdays">
+              <i class="fas fa-calendar-week me-2"></i>
+              Include Saturday Scheduling
+            </label>
+          </div>
+          <small class="text-muted">Enable this to schedule employees for specific Saturdays</small>
+        </div>
+
+        <!-- Saturday Options -->
+        <div class="mb-3" *ngIf="includeSaturdays">
+          <label class="form-label">Saturday Schedule Type</label>
+          <div class="row">
+            <!-- Odd Saturday -->
+            <div class="col-md-4 mb-2">
+              <div class="card h-100"
+                [class.border-info]="selectedSaturdayType === 'odd'"
+                [class.bg-light]="selectedSaturdayType === 'odd'"
+                style="cursor: pointer;"
+                (click)="onSaturdayTypeChange('odd')">
+                <div class="card-body text-center p-3">
+                  <i class="fas fa-plus-circle fs-4 mb-2 text-info"></i>
+                  <h6 class="card-title mb-1">Odd Saturdays</h6>
+                  <small class="text-muted">1st, 3rd, 5th Saturdays</small>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Even Saturday -->
+            <div class="col-md-4 mb-2">
+              <div class="card h-100"
+                [class.border-info]="selectedSaturdayType === 'even'"
+                [class.bg-light]="selectedSaturdayType === 'even'"
+                style="cursor: pointer;"
+                (click)="onSaturdayTypeChange('even')">
+                <div class="card-body text-center p-3">
+                  <i class="fas fa-calendar-check fs-4 mb-2 text-info"></i>
+                  <h6 class="card-title mb-1">Even Saturdays</h6>
+                  <small class="text-muted">2nd, 4th Saturdays</small>
+                </div>
+              </div>
+            </div>
+            
+            <!-- All Saturdays -->
+            <div class="col-md-4 mb-2">
+              <div class="card h-100"
+                [class.border-info]="selectedSaturdayType === 'all'"
+                [class.bg-light]="selectedSaturdayType === 'all'"
+                style="cursor: pointer;"
+                (click)="onSaturdayTypeChange('all')">
+                <div class="card-body text-center p-3">
+                  <i class="fas fa-calendar fs-4 mb-2 text-info"></i>
+                  <h6 class="card-title mb-1">All Saturdays</h6>
+                  <small class="text-muted">Every Saturday in range</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Saturday Schedule Info -->
+        <div class="mb-3" *ngIf="saturdayScheduleInfo && saturdayScheduleInfo.count > 0">
+          <div class="alert alert-info">
+            <h6 class="alert-heading">
+              <i class="fas fa-info-circle me-2"></i>
+              Saturday Schedule Preview
+            </h6>
+            <p class="mb-2">
+              <strong>Type:</strong> {{ getSaturdayConfig(selectedSaturdayType).label }}<br>
+              <strong>Description:</strong> {{ getSaturdayConfig(selectedSaturdayType).description }}<br>
+              <strong>Total Saturdays:</strong> {{ saturdayScheduleInfo.count }}
+            </p>
+            <div class="mt-2" *ngIf="saturdayScheduleInfo.dates.length > 0">
+              <strong>Scheduled Dates:</strong>
+              <div class="mt-1">
+                <span *ngFor="let date of saturdayScheduleInfo.dates; let i = index" 
+                      class="badge bg-info me-1 mb-1">
+                  {{ date | date:'MMM dd, yyyy' }}
+                  <small class="ms-1">({{ i + 1 }}{{ getOrdinalSuffix(i + 1) }})</small>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Time Range -->
+        <div class="mb-3" *ngIf="selectedShift">
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" id="customTime"
+                   [(ngModel)]="useCustomTime" [ngModelOptions]="{standalone: true}">
+            <label class="form-check-label" for="customTime">
+              Use custom time range
+            </label>
+          </div>
+         
+          <div class="row" *ngIf="useCustomTime">
+            <div class="col-md-6">
+              <label class="form-label">Start Time</label>
+              <input type="time" class="form-control" formControlName="startTime">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">End Time</label>
+              <input type="time" class="form-control" formControlName="endTime">
+            </div>
+          </div>
+        </div>
+
+        <!-- Department Selection -->
+        <div class="mb-3">
+          <label for="departmentId" class="form-label">Department</label>
+          <select class="form-select" id="departmentId" formControlName="departmentId"
+                  (change)="onDepartmentChange()">
+            <option value="">Select Department</option>
+            <option *ngFor="let dept of departments" [value]="dept.id">
+              {{ dept.name }}
+            </option>
+          </select>
+          <small class="text-muted" *ngIf="departments.length === 0 && !loadingDepartments">
+            No departments available.
+          </small>
+        </div>
+
+        <!-- Employee Selection -->
+        <div class="mb-3" *ngIf="selectedDepartment">
+          <label class="form-label">Department Employees</label>
+          <div class="border rounded p-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="text-muted">Select employees for this shift:</span>
+              <div>
+                <button type="button" class="btn btn-sm btn-outline-primary me-2"
+                        (click)="selectAllEmployees()">Select All Available</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary"
+                        (click)="clearAllEmployees()">Clear All</button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-2" *ngFor="let employee of selectedDepartment.employees">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox"
+                         [id]="'employee-' + employee.id"
+                         [checked]="isEmployeeSelected(employee.id)"
+                         [disabled]="!isEmployeeAvailable(employee.id)"
+                         (change)="onEmployeeToggle(employee.id)">
+                  <label class="form-check-label" [for]="'employee-' + employee.id">
+                    <strong>{{ employee.name }}</strong>
+                    <small class="text-muted d-block">{{ employee.email }}</small>
+                    <small class="text-info d-block" *ngIf="employee.emp_id">ID: {{ employee.emp_id }}</small>
+                    <span *ngIf="!isEmployeeAvailable(employee.id) && !isEmployeeSelected(employee.id)" 
+                          class="text-danger small"> - Already Scheduled</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div *ngIf="selectedDepartment.employees.length === 0" class="text-center text-muted py-2">
+              No employees found in this department
+            </div>
+            <div *ngIf="selectedEmployees.length > 0" class="mt-2">
+              <small class="text-success">{{ selectedEmployees.length }} employee(s) selected</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Name Input -->
+        <div class="mb-3" *ngIf="selectedEmployees.length > 0">
+          <label for="teamName" class="form-label">
+            Team Name <span class="text-danger">*</span>
+          </label>
+          <input type="text" class="form-control" id="teamName" 
+                 formControlName="teamName"
+                 placeholder="Enter team name for selected employees"
+                 maxlength="100">
+          <small class="text-muted">
+            This team name will be assigned to all {{ selectedEmployees.length }} selected employee(s)
+            <span *ngIf="includeSaturdays && saturdayScheduleInfo">
+              for {{ saturdayScheduleInfo.count }} Saturday(s)
+            </span>
+          </small>
+          <div *ngIf="scheduleForm.get('teamName')?.invalid && scheduleForm.get('teamName')?.touched" 
+               class="text-danger small mt-1">
+            Team name is required when employees are selected
+          </div>
+        </div>
+
+        <!-- Date Range -->
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="startDate" class="form-label">Start Date</label>
+            <input type="date" class="form-control" id="startDate" formControlName="startDate">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label for="endDate" class="form-label">End Date</label>
+            <input type="date" class="form-control" id="endDate" formControlName="endDate">
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="d-flex justify-content-end">
+          <button type="button" class="btn btn-outline-secondary me-2" (click)="resetForm()">
+            {{ editMode ? 'Cancel Edit' : 'Reset Form' }}
+          </button>
+          <button type="submit" class="btn btn-primary"
+                  [disabled]="!scheduleForm.valid || selectedEmployees.length === 0 || loading">
+            <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+            {{ loading ? 'Saving...' : (editMode ? 'Update Schedule' : 'Create Schedule') }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loadingDepartments" class="text-center py-4">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-2 text-muted">Loading departments...</p>
+  </div>
+
+  <!-- Existing Schedules -->
+  <div class="card" *ngIf="!loadingDepartments">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="card-title mb-0">Existing Schedules</h5>
+      <span class="badge bg-primary">{{ filteredSchedules.length }} schedule groups</span>
+    </div>
+    <div class="card-body">
+      <!-- Loading Schedules -->
+      <div *ngIf="loading && schedules.length === 0" class="text-center py-4">
+        <div class="spinner-border" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="mt-2 text-muted">Loading schedules...</p>
+      </div>
+
+      <!-- No Schedules Found -->
+      <div *ngIf="!loading && filteredSchedules.length === 0" class="text-center py-4 text-muted">
+        <i class="fas fa-calendar-times fa-3x mb-3"></i>
+        <p>No schedules found for the selected filters.</p>
+      </div>
+
+      <!-- Schedules Table -->
+      <div *ngIf="filteredSchedules.length > 0" class="table-responsive">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Department</th>
+              <th>Team Name</th>
+              <th>Shift Type</th>
+              <th>Shift Time</th>
+              <th>Date Range</th>
+              <th>Employees</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let schedule of filteredSchedules">
+              <td>
+                <strong>{{ schedule.department }}</strong>
+              </td>
+              <td>
+                <span class="badge bg-info">{{ schedule.team_name }}</span>
+              </td>
+              <td>
+                <span class="badge fs-6 px-3 py-2"
+                      [class.bg-success]="schedule.shiftType === 'morning'"
+                      [class.bg-warning]="schedule.shiftType === 'afternoon'"
+                      [class.bg-dark]="schedule.shiftType === 'night'"
+                      [class.bg-primary]="schedule.shiftType === 'general'"
+                      [class.bg-info]="schedule.saturday_type">
+                  <i [class]="getShiftIcon(schedule.shiftType)" class="me-2"></i>
+                  {{ schedule.shiftType | titlecase }}
+                  <span *ngIf="schedule.saturday_type" 
+                        class="ms-1">
+                    ({{ getSaturdayConfig(schedule.saturday_type).label }})
+                  </span>
+                </span>
+              </td>
+              <td>
+                <div class="text-center">
+                  <strong>{{ schedule.shiftStart }} - {{ schedule.shiftEnd }}</strong>
+                </div>
+              </td>
+              <td>
+                <div>
+                  <strong>From:</strong> {{ schedule.startDate | date:'shortDate' }}
+                </div>
+                <div>
+                  <strong>To:</strong> {{ schedule.endDate | date:'shortDate' }}
+                </div>
+                <!-- Saturday Dates Info -->
+                <div *ngIf="schedule.saturday_dates && schedule.saturday_dates.length > 0" 
+                     class="mt-2">
+                  <small class="text-info">
+                    <strong>Saturday Dates:</strong><br>
+                    <span *ngFor="let date of schedule.saturday_dates; let i = index" 
+                          class="badge bg-light text-dark me-1 mb-1">
+                      {{ date | date:'MMM dd' }}
+                    </span>
+                    <br>
+                    <span class="text-muted">({{ schedule.saturday_dates.length }} Saturday(s))</span>
+                  </small>
+                </div>
+              </td>
+              <td>
+                <div class="employee-list">
+                  <div *ngFor="let employee of schedule.employees" class="d-flex align-items-center justify-content-between mb-2 border-bottom pb-2">
+                    <div>
+                      <strong class="d-block">{{ employee.name }}</strong>
+                      <small class="text-muted">ID: {{ employee.emp_id }}</small>
+                    </div>
+                    <div class="dropdown">
+                      <button class="btn btn-sm btn-outline-info dropdown-toggle" 
+                              type="button"
+                              data-bs-toggle="dropdown" 
+                              aria-expanded="false"
+                              [disabled]="loading"
+                              title="Move employee to different shift">
+                        <i class="fas fa-exchange-alt me-1"></i>
+                        Move
+                      </button>
+                      <ul class="dropdown-menu">
+                        <li *ngIf="'general' !== schedule.shiftType">
+                          <a class="dropdown-item" href="#"
+                             (click)="moveEmployeeToShift(employee, 'general', schedule); $event.preventDefault()">
+                            <i class="fas fa-clock me-2 text-primary"></i>
+                            General Shift
+                            <small class="text-muted d-block">09:00 - 17:00</small>
+                          </a>
+                        </li>
+                        <li *ngIf="'morning' !== schedule.shiftType">
+                          <a class="dropdown-item" href="#"
+                             (click)="moveEmployeeToShift(employee, 'morning', schedule); $event.preventDefault()">
+                            <i class="fas fa-sun me-2 text-success"></i>
+                            Morning Shift
+                            <small class="text-muted d-block">06:00 - 14:00</small>
+                          </a>
+                        </li>
+                        <li *ngIf="'afternoon' !== schedule.shiftType">
+                          <a class="dropdown-item" href="#"
+                             (click)="moveEmployeeToShift(employee, 'afternoon', schedule); $event.preventDefault()">
+                            <i class="fas fa-cloud-sun me-2 text-warning"></i>
+                            Afternoon Shift
+                            <small class="text-muted d-block">14:00 - 22:00</small>
+                          </a>
+                        </li>
+                        <li *ngIf="'night' !== schedule.shiftType">
+                          <a class="dropdown-item" href="#"
+                             (click)="moveEmployeeToShift(employee, 'night', schedule); $event.preventDefault()">
+                            <i class="fas fa-moon me-2 text-dark"></i>
+                            Night Shift
+                            <small class="text-muted d-block">22:00 - 06:00</small>
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div *ngIf="schedule.employees.length === 0" class="text-muted small">
+                  No employees assigned
+                </div>
+              </td>
+              <td>
+                <div class="btn-group-vertical btn-group-sm d-grid gap-1">
+                  <button class="btn btn-outline-primary btn-sm" 
+                          (click)="editSchedule(schedule)"
+                          [disabled]="loading"
+                          title="Edit Schedule">
+                    <i class="fas fa-edit me-1"></i>
+                    Edit
+                  </button>
+                  <button class="btn btn-outline-danger btn-sm" 
+                          (click)="deleteSchedule(schedule)"
+                          [disabled]="loading"
+                          title="Delete Schedule">
+                    <i class="fas fa-trash-alt me-1"></i>
+                    Delete
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,964 @@
+@use './../../styles.scss' as *;
+
+// @use './../team/team.component.scss' as *;
+
+.header {
+  background: #0F84F5;
+  padding: 15px 20px;
+  color: white;
+  border-radius: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-title {
+  background-color: white;
+  color: #333;
+  padding: 8px 15px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.header-icons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.notification-badge {
+  position: relative;
+}
+
+.badge {
+  border-radius: 50%;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+
+  &.status-success {
+    font-weight: 500;
+    padding: 5px 10px;
+    background: #10b981;
+    border-radius: 5px;
+    color: #fff;
+  }
+
+  &.status-danger {
+    padding: 5px 10px;
+    background: #dc3545;
+    font-weight: 500;
+    border-radius: 5px;
+    color: #fff;
+  }
+}
+
+.scroll-height-500 {
+  max-height: 500px;
+}
+
+.profile-header {
+  background: url("../../assets/images/fuoday/bg/welbg.png") center/cover; // Background is set dynamically in HTML
+  background-position: center top;
+  padding: 20px;
+  border-radius: 20px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #333;
+}
+
+.profile-img-container {
+  // width: 120px;
+  // height: 120px;
+  // border-radius: 50%;
+  // overflow: hidden;
+}
+
+.profile-img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 20px;
+}
+
+.profile-info {
+  text-align: center;
+}
+
+// --- Generic and Stats Card Styles ---
+
+.card {
+  border-radius: 10px;
+  border: none;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.stats-card {
+  text-align: center;
+  padding: 20px;
+  position: relative;
+  border: 1px solid #80808059;
+}
+
+.cover {
+  display: flex;
+  align-items: center;
+}
+
+.stats-number {
+  font-size: 32px;
+  font-weight: 700;
+  text-align: left;
+  margin-bottom: 5px;
+}
+
+.stats-label {
+  font-size: 14px;
+  text-align: left;
+  color: var(--text-light);
+}
+
+.stats-icon {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 20px;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: flex;
+  margin-right: 5px;
+}
+
+.small {
+  text-align: left;
+}
+
+.status-green {
+  background-color: #10b981;
+}
+
+// --- Employee Details Popup (Modal) Styles ---
+
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup-content {
+  background: white;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 900px; // Determines the width of the popup
+
+  .popupHeader {
+    padding: 10px 15px;
+    border-bottom: 1px solid #dee2e6;
+  }
+
+  .popup-body {
+    padding: 16px;
+    overflow: auto;
+
+    &.main-body {
+      padding: 0;
+
+      .custom-tab {
+        padding: 16px;
+        padding-bottom: 0;
+        position: sticky;
+        top: 0;
+        background: #fff;
+
+        .nav-link {
+          color: #000;
+          font-weight: 600;
+
+          &.active {
+            color: #fff;
+            font-weight: 600;
+          }
+        }
+
+      }
+
+      .text-end {
+        padding: 20px;
+        padding-top: 0;
+      }
+    }
+
+    .table-scroll {
+      max-height: 65vh; // Sets the scrollable height for the table area
+      overflow: auto;
+      padding-bottom: 15px; // Ensure space for horizontal scrollbar
+    }
+
+    .project-assign {
+      padding: 16px;
+
+      .project-sub {
+        margin-bottom: 15px;
+      }
+
+      .projectschle {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 15px;
+      }
+
+    }
+
+    .projectBlock {
+      max-height: 500px;
+      padding: 16px;
+    }
+  }
+
+  .status-late {
+    padding: 0 10px;
+    background: #f59e0b;
+    font-weight: 500;
+    border-radius: 5px;
+    color: #fff;
+  }
+
+  .status-leave {
+    padding: 0 10px;
+    background: #ef4444;
+    font-weight: 500;
+    border-radius: 5px;
+    color: #fff;
+  }
+
+  .status-present {
+    font-weight: 500;
+    padding: 0 10px;
+    background: #10b981;
+    border-radius: 5px;
+    color: #fff;
+  }
+
+  .status-weekoff {
+    font-weight: 500;
+    padding: 0 10px;
+    background: #10b981;
+    border-radius: 5px;
+    color: #fff;
+  }
+
+  .status-early {
+    font-weight: 500;
+    padding: 0 10px;
+    background: #10b981;
+    border-radius: 5px;
+    color: #fff;
+  }
+
+  .status-absent {
+    font-weight: 500;
+    padding: 0 10px;
+    background: #ef4444;
+    border-radius: 5px;
+    color: #fff;
+  }
+}
+
+
+/* --- NEW STYLES FOR WEEKLY LATE ARRIVAL MODAL --- */
+
+.weekly-late-container {
+  .employee-weekly-card {
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+
+  .employee-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+
+    .employee-name {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #343a40;
+      margin: 0;
+    }
+
+    .employee-department {
+      font-size: 0.9rem;
+      color: #6c757d;
+    }
+
+    .employee-stats {
+      display: flex;
+      gap: 20px;
+      font-size: 0.9rem;
+
+      .stat-label {
+        color: #6c757d;
+      }
+
+      .stat-value {
+        font-weight: 600;
+      }
+    }
+  }
+
+  .week-card {
+    border-top: 1px solid #f1f3f5;
+
+    &:first-child {
+      border-top: none;
+    }
+  }
+
+  .week-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: #f8f9fa;
+    }
+
+    .week-period {
+      font-weight: 600;
+      color: #495057;
+      margin: 0;
+    }
+
+    .week-stats {
+      font-size: 0.85rem;
+      color: #6c757d;
+    }
+
+    .week-toggle {
+      color: #6c757d;
+    }
+  }
+
+  .daily-breakdown {
+    background-color: #fdfdff;
+    padding: 16px;
+    border-top: 1px dashed #dee2e6;
+
+    .days-row {
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .day-card {
+      flex: 1;
+      border-radius: 8px;
+      border: 1px solid #dee2e6;
+      text-align: center;
+      padding: 8px;
+      transition: all 0.2s ease;
+
+      &.is-late {
+        background-color: #fffbeB;
+        border-color: #fde68a;
+      }
+
+      &.is-on-time {
+        background-color: #f0fdf4;
+        border-color: #bbf7d0;
+      }
+
+      &.no-attendance {
+        background-color: #f8f9fa;
+        opacity: 0.7;
+      }
+    }
+
+    .day-header {
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid #e9ecef;
+
+      .day-name {
+        font-weight: 600;
+        font-size: 0.8rem;
+        color: #495057;
+      }
+
+      .day-date {
+        font-size: 0.75rem;
+        color: #6c757d;
+        display: block;
+      }
+    }
+
+    .day-content {
+      .attendance-status {
+        font-size: 1.2rem;
+        margin-bottom: 4px;
+      }
+
+      .checkin-time {
+        font-weight: 500;
+        font-size: 0.85rem;
+        color: #212529;
+      }
+
+      .late-info .late-duration {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #d97706;
+      }
+
+      .on-time-info .on-time-label {
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: #166534;
+      }
+
+      &.no-data {
+        padding: 16px 0;
+
+        .fas {
+          font-size: 1.5rem;
+        }
+      }
+    }
+  }
+
+
+  // --- Popup Overlay & Content ---
+  .popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1050; // Ensure it's on top
+  }
+
+  .popup-content {
+    background: white;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 1200px;
+    height: 90vh; // Set a max height for the popup
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    display: flex; // 1. Use Flexbox for the main layout
+    flex-direction: column; // 2. Stack children vertically
+    overflow: hidden; // Prevent the main container from scrolling
+  }
+
+
+  // --- Popup Header ---
+  .popupHeader {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #dee2e6;
+    flex-shrink: 0; // Prevent header from shrinking
+
+    .headlevel-three {
+      font-weight: 600;
+    }
+
+    .closeicon {
+      border: none;
+      background: transparent;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #6c757d;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0.5rem;
+
+      &:hover {
+        color: #000;
+      }
+    }
+  }
+
+
+  // --- Popup Body ---
+  .popup-body {
+    padding: 1.5rem;
+    flex-grow: 1; // 3. Allow body to take all available space
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; // 4. VERY IMPORTANT: Prevent this section from scrolling
+  }
+
+
+  // --- Table Container & Scroll Fix ---
+  .table-container {
+    flex-grow: 1; // 5. Make the table's wrapper grow
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; // Hide any overflow from this container itself
+  }
+
+  .table-scroll {
+    flex-grow: 1;
+    overflow-y: auto; // 6. The ONLY element that should scroll vertically
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+  }
+
+  // Table specific styles
+  .table {
+    margin-bottom: 0; // Remove default margin inside the scroll container
+
+    thead th {
+      position: sticky; // Make header sticky
+      top: 0;
+      z-index: 1;
+    }
+
+    // No data row style
+    td.text-center.text-muted {
+      padding: 2rem;
+      font-style: italic;
+    }
+  }
+
+
+  // --- Pagination ---
+  .pagination-wrapper {
+    padding-top: 1rem;
+    border-top: 1px solid #dee2e6;
+    flex-shrink: 0; // Prevent footer from shrinking
+    display: flex;
+    justify-content: center;
+  }
+
+  // Simple styling for ngx-pagination
+  :host ::ng-deep .ngx-pagination {
+    padding: 0;
+    margin: 0;
+
+    .current {
+      background: #0d6efd; // Bootstrap primary blue
+      border-radius: 4px;
+    }
+
+    a,
+    button {
+      border-radius: 4px;
+
+      &:hover {
+        background: #e9ecef;
+      }
+    }
+  }
+}
+
+/* --- FEED STYLE TABS --- */
+.vertical-tabs {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
+
+  .tab-item {
+    font-size: 16px;
+    font-weight: 600;
+    color: #666;
+    cursor: pointer;
+    padding: 8px 16px;
+    transition: all 0.3s ease;
+    border-radius: 5px;
+
+    &:hover {
+      background-color: #f0f0f0;
+      color: #333;
+    }
+
+    &.active {
+      color: #0d6efd;
+      background-color: #e7f1ff;
+      box-shadow: 0 2px 4px rgba(13, 110, 253, 0.1);
+    }
+  }
+}
+
+.sub-tabs {
+  display: flex;
+  gap: 15px;
+  padding: 0 5px;
+  margin-bottom: 10px;
+
+  .sub-tab-item {
+    font-size: 14px;
+    font-weight: 500;
+    color: #888;
+    cursor: pointer;
+    padding: 5px 12px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+
+    &:hover {
+      color: #555;
+    }
+
+    &.active {
+      color: #0d6efd;
+      border-bottom-color: #0d6efd;
+    }
+  }
+}
+
+/* --- Custom Filterable Dropdown Styles --- */
+.employee-selection-container {
+  position: relative;
+  width: 100%;
+  font-family: Arial, sans-serif;
+}
+
+.custom-select-trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fff;
+  cursor: pointer;
+  height: 42px;
+  /* Match form-control-sm height */
+}
+
+.trigger-text {
+  font-size: 0.875rem;
+  /* Match form-control-sm font-size */
+  color: #6c757d;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dropdown-arrow {
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid #6c757d;
+  transition: transform 0.2s ease;
+}
+
+.dropdown-arrow.up {
+  transform: rotate(180deg);
+}
+
+.dropdown-content {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  z-index: 1000;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.employee-search-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  border-bottom: 1px solid #ccc;
+  outline: none;
+}
+
+.employee-checkbox-list {
+  padding: 5px 0;
+}
+
+.employee-checkbox-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.employee-checkbox-item:hover {
+  background-color: #f0f0f0;
+}
+
+.employee-checkbox-item input[type="checkbox"] {
+  margin-right: 10px;
+}
+
+.employee-label {
+  margin-bottom: 0;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+.no-results {
+  padding: 10px;
+  text-align: center;
+  color: #888;
+}
+
+
+
+.teamTreeBlock {}
+
+// Report
+.direct-reports {}
+
+.report-card {
+  border: 1px solid #00000050;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 15px;
+  background: linear-gradient(to right, #f9f9f9, #fefefe);
+  position: relative;
+}
+
+.report-initial {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: #6c757d;
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 30px;
+  font-weight: bold;
+}
+
+.report-card .name {
+  font-weight: 600;
+}
+
+.report-card .label {
+  font-weight: 600;
+}
+
+// Project
+.projectBlock {
+
+  .projectHead {
+    // h1{
+    //   font-size: 20px;
+    //   margin-bottom: 20px;
+    //   color: #0d6efd;
+    // }
+  }
+
+  .project-card {
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid gray;
+    background: linear-gradient(279deg,
+        rgb(241, 243, 247) 0%,
+        rgb(252, 253, 254) 100%);
+
+
+
+    .card-pro-body {
+      .group-cont {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .smallhead {
+        margin-bottom: 0;
+        font-weight: 500;
+      }
+
+      .mainhead {
+        margin-bottom: 0;
+        font-weight: 500;
+      }
+
+      .small-main {
+        font-size: 14px;
+      }
+    }
+
+    .project-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      h2 {
+        font-size: 20px;
+
+
+      }
+
+      .projectmemGrp {
+        display: flex;
+        margin-bottom: 10px;
+
+        .projectmem {}
+
+        .card-small {
+          border: 1px solid;
+          border-radius: 5px;
+          width: 25px;
+          height: 25px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          &.lit-blue {
+            background: #d2f0ff;
+          }
+
+          &.lit-orange {
+            background: #fabcb5;
+          }
+
+          &.lit-voilent {
+            background: #e5c7e0;
+          }
+
+          &.lit-yel {
+            background: #ffe075;
+          }
+        }
+      }
+
+      .desc-last {
+        p {
+          // color:#1a4aef;
+          text-align: center;
+          margin-bottom: 0;
+        }
+      }
+
+      .app-grp {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        p {
+          margin-bottom: 0;
+        }
+      }
+    }
+
+    .timegrp {
+      display: flex;
+      background: #d1d7e8;
+      padding: 0 10px;
+      border-radius: 50px;
+      align-items: center;
+      margin-bottom: 5px;
+
+      span {
+        margin-right: 5px;
+        display: flex;
+      }
+
+      p {
+        margin-bottom: 0px;
+      }
+
+
+    }
+  }
+}
+
+
+// Status update
+.headlevel-three {
+  text-transform: capitalize;
+}
+
+.leave-request {
+  display: flex;
+  gap: 5px;
+}
+
+
+// Priority Status Classes
+.status-high {
+  font-weight: 500;
+  padding: 0 10px;
+  background: #ef4444;
+  border-radius: 5px;
+  color: #fff;
+}
+
+.status-medium {
+  font-weight: 500;
+  padding: 0 10px;
+  background: #10b981;
+  border-radius: 5px;
+  color: #fff;
+}
+
+.status-low {
+  font-weight: 500;
+  padding: 0 10px;
+  background: #f59e0b;
+  border-radius: 5px;
+  color: #fff;
+}
+
+// Task Status Classes
+.status-completed {
+  font-weight: 500;
+  padding: 0 10px;
+  background: #10b981;
+  border-radius: 5px;
+  color: #fff;
+}
+
+.status-pending {
+  font-weight: 500;
+  padding: 0 10px;
+  background: #ef4444;
+  border-radius: 5px;
+  color: #fff;
+}
+
+.status-inprogress {
+  font-weight: 500;
+  padding: 0 10px;
+  background: #f59e0b;
+  border-radius: 5px;
+  color: #fff;
+}

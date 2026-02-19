@@ -1,0 +1,72 @@
+<div class="mb-5">
+  <div class="container mt-5">
+    <h2>{{ isEditMode ? 'Update Client' : 'Create Client' }}</h2>
+
+    <form [formGroup]="clientForm" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label class="form-label">Client Name *</label>
+        <input type="text" class="form-control" formControlName="name" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea class="form-control" formControlName="description"></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Logo (Image)</label>
+        <input type="file" (change)="onFileChange($event)" accept="image/*" class="form-control" />
+      </div>
+
+      <div class="alert mt-3" *ngIf="responseMessage"
+        [ngClass]="{'alert-success': !responseMessage.includes('Error'), 'alert-danger': responseMessage.includes('Error')}">
+        {{ responseMessage }}
+      </div>
+
+      <button class="btn btn-primary" type="submit" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Submitting...' : (isEditMode ? 'Update Client' : 'Save Client') }}
+      </button>
+      <button *ngIf="isEditMode" type="button" class="btn btn-secondary ms-2" (click)="cancelEdit()">
+        Cancel
+      </button>
+    </form>
+
+    <hr class="my-5" />
+
+    <h2 class="h4 mb-3">Client Records</h2>
+    <div class="table-responsive">
+      <table class="table table-striped table-bordered table-hover align-middle">
+        <thead class="thead-dark">
+          <tr>
+            <th scope="col">Logo</th>
+            <th scope="col">Name</th>
+            <th scope="col">Description</th>
+            <th scope="col" style="width: 150px">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let client of clients">
+            <td>
+              <img [src]="client.logo" alt="Client Logo" style="max-width: 80px; max-height: 80px" />
+            </td>
+            <td>{{ client.name }}</td>
+            <td>{{ client.description }}</td>
+            <td>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-info me-1" (click)="startEdit(client)">
+                  Edit
+                </button>
+                <button class="btn btn-sm btn-danger" (click)="deleteClient(client.id)">
+                  Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr *ngIf="clients.length === 0">
+            <td colspan="4" class="text-center text-muted">No client records found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,555 @@
+<div class="leave-block">
+  <div class="leave-blockSub">
+    <div
+      class="d-flex justify-content-between align-items-center mb-4 leave-sub"
+    >
+      <h5 class="fw-semibold headlevel-title headlevel-two">Leave Balance</h5>
+      <button class="gradientBtn custom" (click)="openLeavePopup()">
+        Leave Request
+        <span>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="#000000"
+            height="18"
+            width="18"
+            viewBox="0 0 330 330"
+          >
+            <path
+              d="M250.606,154.389l-150-149.996c-5.857-5.858-15.355-5.858-21.213,0.001c-5.857,5.858-5.857,15.355,0.001,21.213l139.393,139.39L79.393,304.394c-5.857,5.858-5.857,15.355,0.001,21.213C82.322,328.536,86.161,330,90,330s7.678-1.464,10.607-4.394l149.999-150.004c2.814-2.813,4.394-6.628,4.394-10.606C255,161.018,253.42,157.202,250.606,154.389z"
+            />
+          </svg>
+        </span>
+      </button>
+
+      <div
+        class="modal-overlay"
+        *ngIf="isLeavePopupOpen"
+        (click)="closeLeavePopup()"
+      >
+        <div class="modal-content" (click)="$event.stopPropagation()">
+          <div class="modal-header">
+            <h2 class="headlevel-three mb-0">Request For Leave</h2>
+            <button class="closeicon" (click)="closeLeavePopup()">X</button>
+          </div>
+
+          <form
+            (ngSubmit)="submitLeaveRequest()"
+            #leaveForm="ngForm"
+            class="modal-body"
+          >
+            <div class="same-line">
+              <label>Employee ID</label>
+              <input type="text" [value]="leaveRequest.emp_id" disabled />
+            </div>
+
+            <div class="same-line">
+              <label>Department</label>
+              <input
+                type="text"
+                name="department"
+                [value]="leaveRequest.department"
+                disabled
+              />
+            </div>
+
+            <div class="same-line">
+              <label>Type</label>
+              <select
+                name="type"
+                [(ngModel)]="leaveRequest.type"
+                required
+                class="styled-input"
+              >
+                <option value="" disabled selected>Select leave type</option>
+                <option value="Casual Leave">Casual Leave</option>
+                <option value="Sick Leave">Sick Leave</option>
+                <option value="Paternity Leave">Paternity Leave</option>
+                <option value="Unpaid Leave">Unpaid Leave</option>
+                <option value="Permission">Permission</option>
+              </select>
+            </div>
+
+            <div class="same-line" *ngIf="leaveRequest.type === 'Permission'">
+              <label>Permission Timing</label>
+              <div class="d-flex flex-column gap-2 w-100">
+                <!-- Start Time -->
+                <div class="d-flex align-items-center gap-2">
+                  <span class="small fw-bold" style="min-width: 40px"
+                    >From:</span
+                  >
+                  <select
+                    [(ngModel)]="permStartHour"
+                    name="permStartHour"
+                    class="form-select"
+                    style="width: 70px"
+                  >
+                    <option *ngFor="let h of hours" [value]="h">{{ h }}</option>
+                  </select>
+                  <span>:</span>
+                  <select
+                    [(ngModel)]="permStartMin"
+                    name="permStartMin"
+                    class="form-select"
+                    style="width: 70px"
+                  >
+                    <option *ngFor="let m of minutes" [value]="m">
+                      {{ m }}
+                    </option>
+                  </select>
+                  <select
+                    [(ngModel)]="permStartPeriod"
+                    name="permStartPeriod"
+                    class="form-select"
+                    style="width: 70px"
+                  >
+                    <option value="AM">AM</option>
+                    <option value="PM">PM</option>
+                  </select>
+                </div>
+                <!-- End Time -->
+                <div class="d-flex align-items-center gap-2">
+                  <span class="small fw-bold" style="min-width: 40px">To:</span>
+                  <select
+                    [(ngModel)]="permEndHour"
+                    name="permEndHour"
+                    class="form-select"
+                    style="width: 70px"
+                  >
+                    <option *ngFor="let h of hours" [value]="h">{{ h }}</option>
+                  </select>
+                  <span>:</span>
+                  <select
+                    [(ngModel)]="permEndMin"
+                    name="permEndMin"
+                    class="form-select"
+                    style="width: 70px"
+                  >
+                    <option *ngFor="let m of minutes" [value]="m">
+                      {{ m }}
+                    </option>
+                  </select>
+                  <select
+                    [(ngModel)]="permEndPeriod"
+                    name="permEndPeriod"
+                    class="form-select"
+                    style="width: 70px"
+                  >
+                    <option value="AM">AM</option>
+                    <option value="PM">PM</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="same-line">
+              <label>Start Date</label>
+              <input
+                type="date"
+                name="startDate"
+                [(ngModel)]="leaveRequest.startDate"
+                [min]="today"
+                required
+              />
+            </div>
+
+            <div class="same-line">
+              <label>End Date</label>
+              <input
+                type="date"
+                name="endDate"
+                [(ngModel)]="leaveRequest.endDate"
+                [min]="leaveRequest.startDate || today"
+                required
+              />
+            </div>
+
+            <div class="same-line">
+              <label>Reason</label>
+              <textarea
+                name="reason"
+                [(ngModel)]="leaveRequest.reason"
+                required
+              ></textarea>
+            </div>
+
+            <div class="leaveReq-grp-btn">
+              <button
+                type="button"
+                class="cancel-btn"
+                (click)="closeLeavePopup()"
+              >
+                Cancel
+              </button>
+              <button class="gradientBtn done" type="submit">Send</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-lg-8">
+        <div class="row">
+          <div class="col-lg-6 col-md-6" *ngFor="let leave of leaveSummary">
+            <div class="card">
+              <h5 class="card-title">{{ leave.type }}</h5>
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="d-flex align-items-center">
+                    <span class="leave-indicator bg-primary"></span>
+                    <small>Used : {{ leave.taken }}</small>
+                  </div>
+                  <div class="d-flex align-items-center">
+                    <span class="leave-indicator bg-success"></span>
+                    <small>Remaining : {{ leave.remaining }}</small>
+                  </div>
+                  <div class="d-flex align-items-center">
+                    <span class="leave-indicator bg-black"></span>
+                    <small>Total : {{ leave.allowed }}</small>
+                  </div>
+                </div>
+                <div class="leave-circle">
+                  <svg width="80" height="80" viewBox="0 0 80 80">
+                    <circle
+                      cx="40"
+                      cy="40"
+                      r="34"
+                      fill="none"
+                      stroke="#e6e6e6"
+                      stroke-width="8"
+                    ></circle>
+                    <circle
+                      class="leave-color"
+                      cx="40"
+                      cy="40"
+                      r="34"
+                      fill="none"
+                      stroke="#4263EB"
+                      stroke-width="8"
+                      stroke-dasharray="213.52"
+                      stroke-dashoffset="152.51"
+                      transform="rotate(-90 40 40)"
+                    ></circle>
+                  </svg>
+                  <div class="leave-circle-value">
+                    {{ leave.taken }}/{{ leave.remaining }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 holidayblock">
+        <div class="card" style="height: 100%">
+          <div
+            class="d-flex justify-content-between align-items-center mb-2 upcome"
+          >
+            <p class="mb-0 box-sm-title">Upcoming Holidays</p>
+          </div>
+          <div class="holidaytake">
+            <div
+              class="border-bottom pb-2 m-2"
+              *ngFor="let holiday of holidays"
+            >
+              <h6 class="mb-1">
+                <span class="holiday-text" [title]="holiday.holiday">
+                  {{ holiday.holiday }}
+                </span>
+                <span class="holibadge" *ngIf="holiday.description">
+                  {{ holiday.description }}
+                </span>
+              </h6>
+              <small class="text-muted">{{
+                holiday.date | date: "dd-MM-yyyy"
+              }}</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row mt-3 align-items-center">
+      <div class="col-lg-7 col-md-12">
+        <div class="chart-container">
+          <div class="chart-header">
+            <div class="chart-title">Month Leave</div>
+          </div>
+
+          <div>
+            <div
+              id="monthlyLeaveChartContainer"
+              style="width: 100%; height: 400px"
+            ></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 col-md-12">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="">
+              <div class="">
+                <div
+                  id="leaveChartContainer"
+                  style="width: 100%; height: 400px"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-header mt-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <div class="table-title">Leave Report</div>
+        <button
+          class="gradientBtn custom"
+          (click)="openRegulationEditModalWithSelection()"
+        >
+          Leave Regulation
+        </button>
+      </div>
+      <div class="table-container mt-3">
+        <div class="table-responsive">
+          <div class="common-table scroll-container">
+            <table class="table table-bordered table-striped">
+              <thead>
+                <tr>
+                  <th>Select</th>
+                  <th>S.No</th>
+                  <th>Date</th>
+                  <th>Type</th>
+                  <th>Start</th>
+                  <th>End</th>
+                  <th>Reason</th>
+                  <!-- <th>Manager Status</th> -->
+                  <!-- <th>HR Status</th> -->
+                  <th>Status</th>
+                  <th>Permission Timing</th>
+                  <!-- <th>Manager Regulation Status</th> -->
+                  <!-- <th>HR Regulation Status</th> -->
+                  <th>Regulation Status</th>
+                  <th>Regulation Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  *ngFor="
+                    let report of leaveReport
+                      | paginate
+                        : {
+                            itemsPerPage: itemsPerPage,
+                            currentPage: currentPage,
+                          };
+                    let i = index
+                  "
+                >
+                  <td>
+                    <input
+                      type="checkbox"
+                      [checked]="selectedLeave === report"
+                      [disabled]="!isRegulatable(report)"
+                      (change)="toggleSelection(report)"
+                    />
+                  </td>
+                  <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}.</td>
+                  <td>{{ report.date | date: "dd-MM-yyyy" }}</td>
+                  <td>{{ report.type }}</td>
+                  <td>{{ report.from | date: "dd-MM-yyyy" }}</td>
+                  <td>{{ report.to | date: "dd-MM-yyyy" }}</td>
+                  <td>
+                    <ng-container
+                      *ngIf="
+                        report.type === 'Permission' && report.permission_timing
+                      "
+                    >
+                      <span *ngIf="report.reason"> - {{ report.reason }}</span>
+                    </ng-container>
+                    <ng-container
+                      *ngIf="
+                        !(
+                          report.type === 'Permission' &&
+                          report.permission_timing
+                        )
+                      "
+                    >
+                      {{ report.reason }}
+                    </ng-container>
+                  </td>
+                  <!-- <td>{{ report.manager_status }}</td> -->
+                  <!-- <td>{{ report.hr_status }}</td> -->
+                  <td class="">
+                    <span
+                      [ngClass]="{
+                        'status-pending': report.status === 'Pending',
+                        'status-approved': report.status === 'Approved',
+                        'status-rejected': report.status === 'Rejected',
+                      }"
+                      >{{ report.status }}</span
+                    >
+                  </td>
+                  <td>{{ report.permission_timing || "-" }}</td>
+                  <!-- <td class="">
+                  <span
+                    [ngClass]="{
+                      'status-pending': report.manager_regulation_status === 'Pending' && report.regulation_status,
+                      'status-approved': report.manager_regulation_status === 'Approved',
+                      'status-rejected': report.manager_regulation_status === 'Rejected'
+                    }"
+                  >
+                    {{
+                      report.regulation_status
+                        ? (report.manager_regulation_status || 'Pending')
+                        : '-'
+                    }}
+                  </span>
+                </td> -->
+                  <!-- <td class="">
+                  <span
+                    [ngClass]="{
+                      'status-pending': report.hr_regulation_status === 'Pending' && report.regulation_status,
+                      'status-approved': report.hr_regulation_status === 'Approved',
+                      'status-rejected': report.hr_regulation_status === 'Rejected'
+                    }"
+                  >
+                    {{
+                      report.regulation_status
+                        ? (report.hr_regulation_status || 'Pending')
+                        : '-'
+                    }}
+                  </span>
+                </td> -->
+                  <td>
+                    <span
+                      [ngClass]="{
+                        'status-pending':
+                          report.regulation_status === 'Pending',
+                        'status-approved':
+                          report.regulation_status === 'Approved',
+                        'status-rejected':
+                          report.regulation_status === 'Rejected',
+                      }"
+                      >{{ report.regulation_status || "-" }}</span
+                    >
+                  </td>
+                  <td>{{ report.regulation_date || "-" }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- Pagination controls -->
+          <div class="pagination-wrapper mt-3">
+            <pagination-controls
+              (pageChange)="currentPage = $event"
+            ></pagination-controls>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="modal-overlay"
+      *ngIf="isRegulationEditModalOpen"
+      (click)="closeRegulationEditModal()"
+    >
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h2 class="headlevel-three mb-0">Leave Regulation</h2>
+          <button class="closeicon" (click)="closeRegulationEditModal()">
+            ×
+          </button>
+        </div>
+
+        <form
+          (ngSubmit)="submitRegulationEdit()"
+          #regulationForm="ngForm"
+          class="modal-body"
+        >
+          <div class="same-line">
+            <label>Employee Name</label>
+            <input
+              type="text"
+              [(ngModel)]="regulationEditForm.employeeName"
+              name="employeeName"
+              disabled
+            />
+          </div>
+
+          <div class="same-line">
+            <label>Employee ID</label>
+            <input
+              type="text"
+              [(ngModel)]="regulationEditForm.emp_id"
+              name="emp_id"
+              disabled
+            />
+          </div>
+
+          <div class="same-line">
+            <label>From</label>
+            <input
+              type="date"
+              [(ngModel)]="regulationEditForm.from"
+              name="from"
+              required
+            />
+          </div>
+
+          <div class="same-line">
+            <label>To</label>
+            <input
+              type="date"
+              [(ngModel)]="regulationEditForm.to"
+              name="to"
+              required
+            />
+          </div>
+
+          <div class="same-line">
+            <label>Regulation Reason</label>
+            <textarea
+              [(ngModel)]="regulationEditForm.regulationReason"
+              name="regulationReason"
+              required
+            ></textarea>
+          </div>
+
+          <div class="same-line">
+            <label>Regulation Comment</label>
+            <textarea
+              [(ngModel)]="regulationEditForm.regulationComment"
+              name="regulationComment"
+            ></textarea>
+          </div>
+
+          <!-- <div class="same-line">
+        <label>Regulation Date</label>
+        <input type="date" [(ngModel)]="regulationEditForm.regulationDate" name="regulationDate" required />
+      </div> -->
+
+          <div class="leaveReq-grp-btn">
+            <button
+              type="button"
+              class="cancel-btn"
+              (click)="closeRegulationEditModal()"
+            >
+              Cancel
+            </button>
+            <button class="gradientBtn done" type="submit">Submit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="loading-overlay" class="loading-overlay" [class.visible]="isLoading">
+  <div class="loading-container">
+    <img
+      src="assets/images/fuoday/logo/loginLogo13232.png"
+      alt="Loading"
+      class="loading-image"
+    />
+    <div class="circular-loader"></div>
+  </div>
+</div>

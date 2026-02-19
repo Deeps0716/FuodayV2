@@ -1,0 +1,45 @@
+<div class="admin-layout-container" [class.sidebar-visible]="isCompanyInfoActive()">
+
+  <div class="top-nav">
+    <div class="logo"><img [src]="logo" alt="Logo" /></div>
+    <div class="top-links">
+      <a class="top-btn" routerLink="/admin/dashboard" routerLinkActive="active">Dashboard</a>
+      <a class="top-btn" routerLink="/admin/company-info" routerLinkActive="active">Company Information</a>
+      <a class="top-btn" routerLink="/admin/employee-details" routerLinkActive="active">Employee Details</a>
+      <a class="top-btn" routerLink="/admin/add-employee" routerLinkActive="active">Add Employee</a>
+      <a class="top-btn" routerLink="/admin/active-sessions" routerLinkActive="active">Active Sessions</a>
+    </div>
+    <div class="top-right">
+      <button class="btn btn-danger" (click)="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="side-nav" *ngIf="isCompanyInfoActive()">
+    <a class="nav-item" routerLink="/admin/company-info/achievements" routerLinkActive="active">Achievements</a>
+    <a class="nav-item" routerLink="/admin/company-info/clients" routerLinkActive="active">Clients</a>
+    <a class="nav-item" routerLink="/admin/company-info/about" routerLinkActive="active">About</a>
+    <a class="nav-item" routerLink="/admin/company-info/policy" routerLinkActive="active">Policy</a>
+    <a class="nav-item" routerLink="/admin/company-info/events" routerLinkActive="active">Event</a>
+    <a class="nav-item" routerLink="/admin/company-info/ourteam" routerLinkActive="active">Our Team</a>
+    <a class="nav-item" routerLink="/admin/company-info/feedback" routerLinkActive="active">Feedback</a>
+    <a class="nav-item" routerLink="/admin/company-info/hierarchy" routerLinkActive="active">Hierarchy</a>
+    <a class="nav-item" routerLink="/admin/company-info/holidays" routerLinkActive="active">Holiday</a>
+    <a class="nav-item" routerLink="/admin/company-info/industries" routerLinkActive="active">Industries</a>
+    <a class="nav-item" routerLink="/admin/company-info/projects" routerLinkActive="active">Project</a>
+    <a class="nav-item" routerLink="/admin/company-info/services" routerLinkActive="active">Services</a>
+    <a class="nav-item" routerLink="/admin/company-info/leave" routerLinkActive="active">Leave</a>
+    <a class="nav-item" routerLink="/admin/company-info/schedule" routerLinkActive="active">Schedule</a>
+    <a class="nav-item" routerLink="/admin/company-info/assets" routerLinkActive="active">Assets</a>
+    <a class="nav-item" routerLink="/admin/company-info/grace" routerLinkActive="active">Grace Policy</a>
+    <a class="nav-item" routerLink="/admin/company-info/department" routerLinkActive="active">Department</a>
+    <a class="nav-item" routerLink="/admin/company-info/geofencing" routerLinkActive="active">Geo Fencing</a>
+  </div>
+
+  <!-- <div class="main-content">
+    <div class="submain">
+      <div>
+        <router-outlet #outlet="outlet"></router-outlet>
+      </div>
+    </div>
+  </div> -->
+</div>

@@ -1,0 +1,783 @@
+<div class="body" *ngIf="performanceData && !loading">
+  <div class="task-addBlock">
+    <div class="task-add d-flex justify-content-end mb-2">
+      <button type="button" class="gradientBtn" (click)="openTaskPopup()">
+        Task Assign
+      </button>
+    </div>
+    <div class="modal-overlay" *ngIf="showTaskPopup">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h3 class="headlevel-three mb-0">{{ isEditMode ? 'Update Task' : 'Assign New Task' }}</h3>
+          </div>
+          <button class="closeicon" type="button" (click)="closeTaskPopup()">
+            x
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <form [formGroup]="taskForm" (ngSubmit)="submitTask()">
+            <div>
+              <label>Assigned By</label>
+              <input formControlName="assigned_by" type="text" class="thisinputDisable" readonly
+                [style.pointer-events]="'none'" />
+            </div>
+
+            <div>
+              <label>Assign Date</label>
+              <input formControlName="date" type="date" [readonly]="editModeType === 'assignee'"
+                [class.thisinputDisable]="editModeType === 'assignee'"
+                [style.pointer-events]="editModeType === 'assignee' ? 'none' : 'auto'" />
+            </div>
+
+            <div>
+              <label>Assigned To (Select Multiple)</label>
+              <!-- <small class="department-info" *ngIf="userDepartment">
+                Showing employees from: <strong>{{ userDepartment }}</strong> department
+              </small> -->
+
+              <div class="employee-selection-container"
+                [style.pointer-events]="editModeType === 'assignee' ? 'none' : 'auto'">
+                <div class="custom-select-trigger"
+                  (click)="editModeType === 'assigner' ? toggleEmployeeDropdown() : null"
+                  [class.thisinputDisable]="editModeType === 'assignee'">
+                  <span class="trigger-text">
+                    {{ selectedEmployees.length > 0 ? selectedEmployees.length + ' employee(s) selected' : 'Select
+                    employees...' }}
+                  </span>
+                  <span class="dropdown-arrow" [class.up]="isEmployeeDropdownOpen"
+                    *ngIf="editModeType === 'assigner'"></span>
+                </div>
+
+                <div class="dropdown-content" *ngIf="isEmployeeDropdownOpen">
+                  <input type="text" class="employee-search-input" placeholder="Search for an employee..."
+                    [(ngModel)]="employeeSearchText" (ngModelChange)="filterEmployees()"
+                    [ngModelOptions]="{standalone: true}" (click)="$event.stopPropagation()" />
+                  <div class="employee-checkbox-list">
+                    <div *ngFor="let emp of filteredEmployees" class="employee-checkbox-item">
+                      <input type="checkbox" [id]="'emp_' + emp.web_user_id" [checked]="isEmployeeSelected(emp)"
+                        (change)="onEmployeeSelectionChange(emp, $event)" />
+                      <label [for]="'emp_' + emp.web_user_id" class="employee-label">
+                        {{ emp.emp_name }} ({{ emp.emp_id }})
+                      </label>
+                    </div>
+                    <div *ngIf="filteredEmployees.length === 0" class="no-results">
+                      No employees found.
+                    </div>
+                  </div>
+                </div>
+
+                <div *ngIf="selectedEmployees.length > 0" class="selected-employees">
+                  <div class="selected-employee-tags">
+                    <span *ngFor="let emp of selectedEmployees" class="employee-tag">
+                      {{ emp.emp_name }}
+                      <button type="button" class="remove-employee" (click)="removeSelectedEmployee(emp)"
+                        *ngIf="editModeType === 'assigner'">
+                        ×
+                      </button>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <input formControlName="assigned_to" type="hidden" />
+              <input formControlName="assigned_to_id" type="hidden" />
+            </div>
+            <div>
+              <label>Project Name</label>
+              <select formControlName="project_id" (change)="onProjectChange($event)"
+                [class.thisinputDisable]="editModeType === 'assignee'"
+                [attr.disabled]="editModeType === 'assignee' ? true : null"
+                [style.pointer-events]="editModeType === 'assignee' ? 'none' : 'auto'">
+                <option value="" disabled selected>Select Project</option>
+                <option *ngFor="let proj of availableProjects" [value]="proj.id">
+                  {{ proj.name }}
+                </option>
+              </select>
+              <input formControlName="project" type="hidden" />
+            </div>
+            <div>
+              <label>Description</label>
+              <textarea formControlName="description" [readonly]="editModeType === 'assignee'"
+                [class.thisinputDisable]="editModeType === 'assignee'"
+                [style.pointer-events]="editModeType === 'assignee' ? 'none' : 'auto'"></textarea>
+            </div>
+            <div>
+              <label>Priority</label>
+              <select formControlName="priority" [class.thisinputDisable]="editModeType === 'assignee'"
+                [attr.disabled]="editModeType === 'assignee' ? true : null"
+                [style.pointer-events]="editModeType === 'assignee' ? 'none' : 'auto'">
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+            <div>
+              <label>Deadline</label>
+              <input formControlName="deadline" type="date" [min]="todayDate" [readonly]="editModeType === 'assignee'"
+                [class.thisinputDisable]="editModeType === 'assignee'"
+                [style.pointer-events]="editModeType === 'assignee' ? 'none' : 'auto'" />
+            </div>
+
+            <div *ngIf="isEditMode">
+              <div>
+                <label>Progress Note</label>
+                <textarea formControlName="progress_note" placeholder="Enter progress updates..."></textarea>
+              </div>
+            </div>
+
+            <div *ngIf="successMessage" style="color: green">
+              {{ successMessage }}
+            </div>
+            <div *ngIf="errorMessageTask" style="color: red">
+              {{ errorMessageTask }}
+            </div>
+
+            <div class="d-flex justify-content-end">
+              <button type="submit" class="gradientBtn">{{ isEditMode ? 'Update Task' : 'Create Task' }}</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="dashboard">
+  <h2 class="headlevel-three">{{ greeting }}, {{ UserName }}</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="icon-block">
+        <div class="icon" (click)="openPerformancePopup()">
+          <img src="assets/images/icons/tperform.png" alt="Weekly work hour" />
+        </div>
+      </div>
+      <h4 class="perf-cont">Performance Score</h4>
+      <p class="value">{{ performanceData?.performance_score }}</p>
+
+      <div class="popup-overlay" *ngIf="showPerformancePopup">
+        <div class="popup-content">
+          <div class="popup-header">
+            <h3 class="headlevel-three mb-0">Performance Score</h3>
+            <button class="closeicon" (click)="closePerformancePopup()">
+              x
+            </button>
+          </div>
+          <div class="popup-body">
+            <div class="table-container">
+              <div class="table-responsive">
+                <div class="common-table">
+                  <table class="table table-bordered table-striped">
+                    <thead>
+                      <tr>
+                        <th>S.No</th>
+                        <th>Date</th>
+                        <th>Assigned By</th>
+                        <th>Task</th>
+                        <th>Priority</th>
+                        <th>Deadline Date</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody *ngIf="!loading && tasks.length">
+                      <tr
+                        *ngFor="let task of tasks | paginate : { itemsPerPage: itemsPerPage, currentPage: currentPage }; let i = index">
+                        <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}.</td>
+                        <td>{{ task.date | date : "dd MMM YYYY" }}</td>
+                        <td>{{ task.assigned_by }}</td>
+                        <td>{{ task.description }}</td>
+                        <td><span [ngClass]="{
+                  'status-high': task.priority === 'High',
+                  'status-low': task.priority === 'Low',
+                  'status-medium': task.priority === 'Medium',
+                }">{{ task.priority }}</span></td>
+                        <td>{{ task.deadline | date : "dd MMM YYYY" }}</td>
+                        <td><span [ngClass]="{
+                  'status-completed': task.status === 'Completed',
+                  'status-pending': task.status === 'Pending',
+                  'status-inprogress': task.status === 'In Progress',
+                }">{{ task.status }}</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="pagination-wrapper mt-3">
+                  <pagination-controls (pageChange)="currentPage = $event"></pagination-controls>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="icon-block">
+        <div class="icon" (click)="openGoalProgressPopup()">
+          <img src="assets/images/icons/lucide_goal.png" alt="Weekly work hour" />
+        </div>
+      </div>
+      <h4 class="perf-cont">Goal Progress</h4>
+      <p class="value">{{ performanceData?.goal_progress_percentage }} %</p>
+      <div class="popup-overlay" *ngIf="showGoalProgressPopup">
+        <div class="popup-content">
+          <div class="popup-header">
+            <h3 class="headlevel-three mb-0">Goal Progress</h3>
+            <button class="closeicon" (click)="closeGoalProgressPopup()">
+              x
+            </button>
+          </div>
+          <div class="popup-body">
+            <div class="table-container">
+              <div class="table-responsive">
+                <div class="common-table">
+                  <table class="table table-bordered table-striped">
+                    <thead>
+                      <tr>
+                        <th>S.No</th>
+                        <th>Date</th>
+                        <th>Goals</th>
+                        <th>Assigned By</th>
+                        <th>Priority</th>
+                        <th>Deadline Date</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr
+                        *ngFor="let goalProgress of goalProgresses | paginate : { itemsPerPage: itemsPerPage, currentPage: currentPage }; let i = index">
+                        <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}.</td>
+                        <td>{{goalProgress.date | date : "dd MMM YYYY"}}</td>
+                        <td>
+                          {{goalProgress.description}}
+                        </td>
+                        <td>
+                          {{goalProgress.assigned_by}}
+                        </td>
+                        <td>
+                          <span [ngClass]="{
+                  'status-high': goalProgress.priority === 'High',
+                  'status-low': goalProgress.priority === 'Low',
+                  'status-medium': goalProgress.priority === 'Medium',
+                }">
+                            {{goalProgress.priority}}
+                          </span>
+                        </td>
+                        <td>{{goalProgress.deadline | date : "dd MMM YYYY" }}</td>
+                        <td><span [ngClass]="{
+                  'status-completed': goalProgress.status === 'Completed',
+                  'status-pending': goalProgress.status === 'Pending',
+                  'status-inprogress': goalProgress.status === 'In Progress',
+                }">{{goalProgress.status}}</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="pagination-wrapper mt-3">
+                  <pagination-controls (pageChange)="currentPage = $event"></pagination-controls>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="icon-block">
+        <div class="icon">
+          <img src="assets/images/icons/speedrate.png" alt="Weekly work hour" />
+        </div>
+      </div>
+      <h4 class="perf-cont">Performance Ratings</h4>
+      <p class="value">
+        {{ performanceData?.performance_rating_out_of_5 }} / 5
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon-block">
+        <div class="icon" (click)="openMontlyAttendancePopup()">
+          <img src="assets/images/icons/track.png" alt="Weekly work hour" />
+        </div>
+      </div>
+      <h4 class="perf-cont">Average Monthly Attendance</h4>
+      <p class="value">{{performanceData?.average_monthly_attendance}} %</p>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="errorMessage">{{ errorMessage }}</div>
+<div class="body">
+  <div class="goals-block">
+    <section class="goals-overview">
+      <h2 class="headlevel-three">Current Goals</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="icon-block">
+            <div class="icon" (click)="openCompleteTaskPopup()">
+              <svg xmlns="http://www.w3.org/2000/svg" id="Layer_1" class="icon-col-prim icon-24" data-name="Layer 1"
+                width="27" height="30" viewBox="0 0 27 30">
+                <path d="m27,30l-27-.2V0h17.7l9.3,8.4v21.6Zm-25-2.2l23,.2V9.3l-8-7.3H2v25.8Z" />
+                <polygon points="25.3 10.2 15.9 10.2 15.9 1.9 17.9 1.9 17.9 8.2 25.3 8.2 25.3 10.2" />
+              </svg>
+            </div>
+          </div>
+          <h4 class="perf-cont">Completed Task</h4>
+          <p class="value">{{ performanceData?.total_completed }}</p>
+          <div class="popup-overlay" *ngIf="showCompleteTaskPopup">
+            <div class="popup-content">
+              <div class="popup-header">
+                <h3 class="headlevel-three mb-0">Completed Task</h3>
+                <button class="closeicon" (click)="closeCompleteTaskPopup()">
+                  x
+                </button>
+              </div>
+              <div class="popup-body">
+                <div class="table-container">
+                  <div class="table-responsive">
+                    <div class="common-table">
+                      <table class="table table-bordered table-striped">
+                        <thead>
+                          <tr>
+                            <th>S.No</th>
+                            <th>Date</th>
+                            <th>Task</th>
+                            <th>Priority</th>
+                            <th>Progress Note</th>
+                            <th>Deadline</th>
+                            <th>Status</th>
+                          </tr>
+                        </thead>
+                        <tbody *ngIf="!loading && completedTasks.length">
+                          <tr
+                            *ngFor="let completedTask of completedTasks | paginate : { itemsPerPage: itemsPerPage, currentPage: currentPage }; let i = index">
+                            <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}.</td>
+                            <td>{{ completedTask.date | date : "dd MMM YYYY" }}</td>
+                            <td>{{ completedTask.description }}</td>
+                            <td><span [ngClass]="{
+                  'status-high': completedTask.priority === 'High',
+                  'status-low': completedTask.priority === 'Low',
+                  'status-medium': completedTask.priority === 'Medium',
+                }">{{ completedTask.priority }}</span></td>
+                            <td>{{ completedTask.progress_note || "NA" }}</td>
+                            <td>{{ completedTask.deadline | date : "dd MMM YYYY"}}</td>
+                            <td><span [ngClass]="{
+                  'status-completed': completedTask.status === 'Completed',
+                  'status-pending': completedTask.status === 'Pending',
+                  'status-inprogress': completedTask.status === 'In Progress',
+                }">{{ completedTask.status }}</span></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="pagination-wrapper mt-3">
+                      <pagination-controls (pageChange)="currentPage = $event"></pagination-controls>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="icon-block">
+            <div class="icon" (click)="openCompleteProjectPopup()">
+              <svg xmlns="http://www.w3.org/2000/svg" id="Layer_1" class="icon-col-prim icon-24" data-name="Layer 1"
+                width="28" height="31" viewBox="0 0 28 31">
+                <path
+                  d="m14,31c-7.7,0-14-5.9-14-13.2S6.3,4.5,14,4.5s14,5.9,14,13.2-6.3,13.2-14,13.2Zm0-23.5c-6.1,0-11,4.6-11,10.2s4.9,10.2,11,10.2,11-4.6,11-10.2-4.9-10.2-11-10.2Z" />
+                <polygon
+                  points="11.4 24.9 6.6 19.3 2.3 19.3 2.3 16.3 8 16.3 10.8 19.6 17 8 20.7 16.3 25.5 16.3 25.5 19.3 18.8 19.3 16.8 14.8 11.4 24.9" />
+                <rect x="23.1" y="6" width="3.8" height="3" transform="translate(1.2 18.3) rotate(-41)" />
+                <rect x="9.7" width="8.5" height="3" />
+              </svg>
+            </div>
+          </div>
+          <h4 class="perf-cont">Completed Project</h4>
+          <p class="value">{{ performanceData?.total_completed_projects }}</p>
+          <div class="popup-overlay" *ngIf="showCompleteProjectPopup">
+            <div class="popup-content">
+              <div class="popup-header">
+                <h3 class="headlevel-three mb-0">Completed Project</h3>
+                <button class="closeicon" (click)="closeCompleteProjectPopup()">
+                  x
+                </button>
+              </div>
+              <div class="popup-body">
+                <div class="table-container">
+                  <div class="table-responsive">
+                    <div class="common-table">
+                      <table class="table table-bordered table-striped">
+                        <thead>
+                          <tr>
+                            <th>S.No</th>
+                            <th>Domain</th>
+                            <th>Product</th>
+                            <th>Client</th>
+                            <th>Deadline Date</th>
+                            <th>Progress</th>
+                          </tr>
+                        </thead>
+                        <tbody *ngIf="!loading && performanceData?.completed_projects?.length">
+                          <tr
+                            *ngFor="let project of performanceData.completed_projects | paginate : { itemsPerPage: itemsPerPage, currentPage: currentPage }; let i = index">
+                            <td> {{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+                            <td>{{ project.domain }}</td>
+                            <td>{{ project.name }}</td>
+                            <td>{{ project.client }}</td>
+                            <td>{{ project.deadline | date : "dd MMM YYYY" }}</td>
+                            <td><span [ngClass]="{
+                  'status-completed': project.progress === 'Completed',
+                  'status-pending': project.progress === 'Pending',
+                  'status-inprogress': project.progress === 'In Progress',
+                }">{{ project.progress }}</span></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="pagination-wrapper mt-3">
+                      <pagination-controls (pageChange)="currentPage = $event"></pagination-controls>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="icon-block">
+            <div class="icon" (click)="openPendingGoalPopup()">
+              <svg xmlns="http://www.w3.org/2000/svg" id="Layer_1" class="icon-col-prim icon-24" data-name="Layer 1"
+                width="27" height="30" viewBox="0 0 27 30">
+                <path
+                  d="m11.5,24.7c-5.7,0-10.6-.6-11.2-2.4-.8-2.5.7-3.9,1.7-4.9.3-.3.8-.7.8-.9,0-.4-.1-1-.3-1.6-.3-1.2-.7-2.7-.2-4.2,1.1-3.2,7.8-8,8.6-8.5l1.1,1.6c-1.9,1.3-7.1,5.3-7.9,7.5-.3.9,0,2,.2,3.1.2.7.4,1.4.4,2.1,0,1-.7,1.7-1.4,2.4-1,1-1.6,1.6-1.2,2.8,1.1,1.3,12.5,1.2,22.5.3.2-.1.6-.5.3-1.8-.1-.7-.9-1.2-1.5-1.6l-.3-.2c-.8-.6-1.1-1.3-1.4-2,0-.1-.1-.3-.2-.4v-.3c-.9-1.7-2-4-.5-5.5l1.4,1.4c-.5.4.3,2.2.8,3.2v.3c.2.1.3.3.3.4.2.5.4.9.7,1.2l.3.2c.8.5,2,1.4,2.3,2.8.6,2.7-.9,3.9-1.7,4.2h-.2c-3.9.4-9,.7-13.5.7Z" />
+                <path
+                  d="m18.7,10c-2.8,0-5.1-2.2-5.1-5S15.9,0,18.7,0s5.1,2.2,5.1,5-2.3,5-5.1,5Zm0-8c-1.7,0-3.1,1.3-3.1,3s1.4,3,3.1,3,3.1-1.3,3.1-3-1.4-3-3.1-3Z" />
+                <path d="m13,30c-3.1,0-5.6-2.7-5.6-6h2c0,2.2,1.6,4,3.6,4s3.6-1.8,3.6-4h2c0,3.3-2.5,6-5.6,6Z" />
+              </svg>
+            </div>
+          </div>
+          <h4 class="perf-cont">Pending Goals</h4>
+          <p class="value">{{ performanceData?.total_pending}}</p>
+          <div class="popup-overlay" *ngIf="showPendingGoalPopup">
+            <div class="popup-content">
+              <div class="popup-header">
+                <h3 class="headlevel-three mb-0">Pending Goals</h3>
+                <button class="closeicon" (click)="closePendingGoalPopup()">
+                  x
+                </button>
+              </div>
+              <div class="popup-body">
+                <div class="table-container">
+                  <div class="table-responsive">
+                    <div class="common-table">
+                      <table class="table table-bordered table-striped">
+                        <thead>
+                          <tr>
+                            <th>S.No</th>
+                            <th>Date</th>
+                            <th>Projects</th>
+                            <th>Pending Goals</th>
+                            <th>Assigned By</th>
+                            <th>Deadline Date</th>
+                            <th>Status</th>
+                          </tr>
+                        </thead>
+                        <tbody *ngIf="!loading && pendingGoals.length">
+                          <tr
+                            *ngFor="let pendingGoal of pendingGoals | paginate : { itemsPerPage: itemsPerPage, currentPage: currentPage }; let i = index">
+                            <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}.</td>
+                            <td>{{ pendingGoal.date | date : "dd MMM YYYY" }}</td>
+                            <td >{{ pendingGoal.project?.name || '' }}</td>
+                            <td class="wrap-unset" ><div class="task-desc-wrapper">
+                              <div class="task-text" [class.collapsed]="!pendingGoal.expanded">
+                                {{ pendingGoal.description }}
+                              </div>
+                              <button type="button" class="more-btn" *ngIf="pendingGoal.description?.length > 20"
+                  (click)="pendingGoal.expanded = !pendingGoal.expanded">
+                  {{ pendingGoal.expanded ? 'Less ..' : 'View More ..' }}
+                </button>
+                            </div>
+
+                          </td>
+                            <td>{{ pendingGoal.assigned_by }}</td>
+                            <td>{{ pendingGoal.deadline | date : "dd MMM YYYY" }}</td>
+                            <td><span [ngClass]="{
+                  'status-completed': pendingGoal.status === 'Completed',
+                  'status-pending': pendingGoal.status === 'Pending',
+                  'status-inprogress': pendingGoal.status === 'In Progress',
+                }">{{ pendingGoal.status }}</span></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="pagination-wrapper mt-3">
+                      <pagination-controls (pageChange)="currentPage = $event"></pagination-controls>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="icon-block">
+            <div class="icon" (click)="openUpcammingProjectPopup()">
+              <svg xmlns="http://www.w3.org/2000/svg" id="Layer_1" class="icon-col-prim icon-24" data-name="Layer 1"
+                width="28" height="31" viewBox="0 0 28 31">
+                <path
+                  d="m14,31c-7.7,0-14-5.9-14-13.2S6.3,4.5,14,4.5s14,5.9,14,13.2-6.3,13.2-14,13.2Zm0-23.5c-6.1,0-11,4.6-11,10.2s4.9,10.2,11,10.2,11-4.6,11-10.2-4.9-10.2-11-10.2Z" />
+                <polygon
+                  points="11.4 24.9 6.6 19.3 2.3 19.3 2.3 16.3 8 16.3 10.8 19.6 17 8 20.7 16.3 25.5 16.3 25.5 19.3 18.8 19.3 16.8 14.8 11.4 24.9" />
+                <rect x="23.1" y="6" width="3.8" height="3" transform="translate(1.2 18.3) rotate(-41)" />
+                <rect x="9.7" width="8.5" height="3" />
+              </svg>
+            </div>
+          </div>
+          <h4 class="perf-cont">Upcoming Projects</h4>
+          <p class="value">{{ performanceData?.total_upcoming_projects }}</p>
+          <div class="popup-overlay" *ngIf="showUpcammingProjectPopup">
+            <div class="popup-content">
+              <div class="popup-header">
+                <h3 class="headlevel-three mb-0">Upcoming Projects</h3>
+                <button class="closeicon" (click)="closeUpcammingProjectPopup()">
+                  x
+                </button>
+              </div>
+              <div class="popup-body">
+                <div class="table-container">
+                  <div class="table-responsive">
+                    <div class="common-table">
+                      <table class="table table-bordered table-striped">
+                        <thead>
+                          <tr>
+                            <th>S.No</th>
+                            <th>Name</th>
+                            <th>Projects</th>
+                            <th>Deadline Date</th>
+                            <th>Status</th>
+                          </tr>
+                        </thead>
+                        <tbody *ngIf="!loading && performanceData?.upcoming_projects?.length">
+                          <tr *ngFor="let project of performanceData.upcoming_projects; let i = index">
+                            <td>{{ i + 1 }}</td>
+                            <td>{{ project.project_manager_name }}</td>
+                            <td>{{ project.name }}</td>
+                            <td>{{ project.deadline | date : "dd MMM YYYY" }}</td>
+                            <td>{{ project.status }}</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="progress-tracking table-container">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="headlevel-three mb-0">Goal Progress Tracking</h2>
+        <div class="filter-controls d-flex align-items-center gap-3">
+          <div class="date-filter d-flex align-items-center gap-2">
+            <label class="mb-0 text-sm font-medium text-gray-700">Filter Date:</label>
+            <input type="date" [(ngModel)]="filterDate" (change)="applyFilter()"
+              class="form-control form-control-sm border-gray-300 rounded shadow-sm focus:ring-2 focus:ring-blue-500">
+          </div>
+          <button class="btn btn-outline-secondary btn-sm" (click)="clearFilter()">
+            Clear Filter
+          </button>
+          <div class="download-container" style="position: relative;">
+            <button class="gradientBtn" (click)="toggleDownloadOptions()">Download</button>
+            <div class="download-options shadow-lg rounded-lg" *ngIf="showDownloadOptions"
+              style="position: absolute; top: 100%; right: 0; background: white; border: 1px solid #e2e8f0; z-index: 1000; display: flex; flex-direction: column; min-width: 140px; margin-top: 8px;">
+              <button (click)="downloadExcel()"
+                style="padding: 12px 16px; border: none; background: none; text-align: left; cursor: pointer; width: 100%; font-size: 0.875rem; color: #4a5568; transition: background 0.2s;"
+                onmouseover="this.style.backgroundColor='#f7fafc'"
+                onmouseout="this.style.backgroundColor='transparent'">
+                Excel Format
+              </button>
+              <button (click)="downloadPDF()"
+                style="padding: 12px 16px; border: none; background: none; text-align: left; cursor: pointer; width: 100%; font-size: 0.875rem; color: #4a5568; transition: background 0.2s;"
+                onmouseover="this.style.backgroundColor='#f7fafc'"
+                onmouseout="this.style.backgroundColor='transparent'">
+                PDF Format
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <table class="progress-table">
+        <thead>
+          <tr>
+            <th>S.No</th>
+            <th>Date</th>
+            <th>Assigned To</th>
+            <th>Employee ID</th>
+            <th>Task</th>
+            <th>Assigned By</th>
+            <th>Deadline</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Progress Note</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody *ngIf="!loading && filteredTasks.length">
+          <tr
+            *ngFor="let task of filteredTasks | paginate : { itemsPerPage: itemsPerPage, currentPage: currentPage }; let i = index">
+            <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}.</td>
+            <td>{{ task.date | date : "dd MMM YYYY" }}</td>
+            <td>
+              <strong class="assigned-user">{{ task.assigned_user_name || 'N/A' }}</strong>
+            </td>
+            <td>{{ task.emp_id || 'N/A' }}</td>
+            <td>
+              <div class="task-desc-wrapper">
+                <div class="task-text" [class.collapsed]="!task.expanded">
+                  {{ task.description }}
+                </div>
+                <button type="button" class="more-btn" *ngIf="task.description?.length > 20"
+                  (click)="task.expanded = !task.expanded">
+                  {{ task.expanded ? 'Less ..' : 'View More ..' }}
+                </button>
+              </div>
+            </td>
+            <td>{{ task.assigned_by || 'N/A' }}</td>
+            <td>{{ task.deadline | date : "dd MMM YYYY" }}</td>
+            <td><span [ngClass]="{
+                  'status-high': task.priority === 'High',
+                  'status-low': task.priority === 'Low',
+                  'status-medium': task.priority === 'Medium',
+                }">{{ task.priority }}</span></td>
+            <td><span [ngClass]="{
+                  'status-completed': task.status === 'Completed',
+                  'status-pending': task.status === 'Pending',
+                  'status-inprogress': task.status === 'In Progress',
+                }">{{ task.status }}</span></td>
+            <td>
+              <div class="task-desc-wrapper">
+                <div class="task-text" [class.collapsed]="!task.noteExpanded">
+                  {{ getCleanedNote(task.progress_note || task.comment) }}
+                </div>
+                <button type="button" class="more-btn" *ngIf="(task.progress_note || task.comment)?.length > 20"
+                  (click)="task.noteExpanded = !task.noteExpanded">
+                  {{ task.noteExpanded ? 'Less ..' : 'View More ..' }}
+                </button>
+              </div>
+            </td>
+            <td>
+              <button class="gradientBtn small me-2" (click)="openViewPopup(task)"
+                style="margin-right: 5px;">View</button>
+              <button class="gradientBtn small" (click)="editTask(task)">Edit</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="pagination-wrapper mt-3">
+        <pagination-controls (pageChange)="currentPage = $event"></pagination-controls>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- View Task Popup -->
+<div class="popup-overlay" *ngIf="showViewPopup">
+  <div class="popup-content">
+    <div class="popup-header">
+      <h3 class="headlevel-three mb-0">Task Details</h3>
+      <div class="download-container">
+        <button class="gradientBtn" (click)="toggleDownloadMenu($event)">
+          Download
+        </button>
+        <div class="download-menu" *ngIf="showDownloadMenu" (click)="$event.stopPropagation()">
+          <button (click)="downloadTaskPDF()">PDF Format</button>
+          <button (click)="downloadTaskExcel()">Excel Format</button>
+        </div>
+      </div>
+      <button class="closeicon" (click)="closeViewPopup()">x</button>
+    </div>
+    <div class="popup-body" *ngIf="viewTaskData">
+      <div class="table-container">
+        <div class="common-table">
+          <table class="table table-bordered">
+            <tbody>
+              <tr>
+                <td style="width: 30%;"><strong>Date</strong></td>
+                <td>{{ viewTaskData.date | date : "dd MMM YYYY" }}</td>
+              </tr>
+              <tr>
+                <td><strong>Assigned By</strong></td>
+                <td>{{ viewTaskData.assigned_by || 'N/A' }}</td>
+              </tr>
+              <tr>
+                <td><strong>Assigned To</strong></td>
+                <td>{{ viewTaskData.assigned_user_name || 'N/A' }}</td>
+              </tr>
+              <tr>
+                <td><strong>Employee ID</strong></td>
+                <td>{{ viewTaskData.emp_id || 'N/A' }}</td>
+              </tr>
+              <tr>
+                <td><strong>Priority</strong></td>
+                <td>
+                  <span [ngClass]="{
+            'status-high': viewTaskData.priority === 'High',
+            'status-low': viewTaskData.priority === 'Low',
+            'status-medium': viewTaskData.priority === 'Medium'
+          }">{{ viewTaskData.priority }}</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Status</strong></td>
+                <td>
+                  <span [ngClass]="{
+            'status-completed': viewTaskData.status === 'Completed',
+            'status-pending': viewTaskData.status === 'Pending',
+            'status-inprogress': viewTaskData.status === 'In Progress'
+          }">{{ viewTaskData.status }}</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Deadline</strong></td>
+                <td>{{ viewTaskData.deadline | date : "dd MMM YYYY" }}</td>
+              </tr>
+              <tr>
+                <td><strong>Task Description</strong></td>
+                <td>{{ viewTaskData.description }}</td>
+              </tr>
+              <tr>
+                <td><strong>Progress Note / Comment</strong></td>
+                <td>
+                  <div class="d-flex flex-column gap-2">
+                    <div class="text-wrap">{{ viewTaskData.latest_note }}</div>
+
+                    <div *ngIf="viewTaskData.progress_history?.length > 1" class="mt-2">
+                      <label class="text-muted small d-block mb-1">View Previous Updates:</label>
+                      <select class="form-select form-select-sm history-dropdown"
+                        style="border-radius: 4px; padding: 4px 8px; border: 1px solid #ddd; width: 100%;">
+                        <option *ngFor="let history of viewTaskData.progress_history" [value]="history.note">
+                          {{ history.date ? history.date + ' - ' : '' }}{{ (history.note.length > 50) ? (history.note |
+                          slice:0:50) + '...' : history.note }}
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

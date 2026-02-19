@@ -1,0 +1,333 @@
+<div class="body">
+  <div class="tab-content">
+    <div class="tab-pane fade show active" id="dashboard" role="tabpanel" aria-labelledby="dashboard-tab">
+
+      <!-- Single Dashboard Section (not repeated) -->
+      <div class="row">
+        <!-- Cards Section -->
+        <div class="col-md-6 mb-4">
+          <div class="card weather-card h-100 text-center p-3">
+            <div class="payIcon">
+              <div class="icon">
+                <img src="assets/images/icons/cost.png" alt="">
+              </div>
+            </div>
+            <div class="current-date">Pay Roll Cost</div>
+            <div class="date mt-3">
+              <h3><strong>₹ {{ getTotalPayrollCost() }}</strong></h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+          <div class="card weather-card h-100 text-center p-3">
+            <div class="payIcon">
+              <div class="icon">
+                <img src="assets/images/icons/totemp.png" alt="">
+              </div>
+            </div>
+            <div class="current-date">Total Pay per Year</div>
+            <div class="date mt-3">
+              <h3><strong>₹ {{ totalCTC }}</strong></h3>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+      <!-- Chart Section -->
+      <!-- <div class="row mt-3">
+        <div class="col-md-7 mb-4">
+          <div class="chart-container card p-3">
+            <div class="chart-header d-flex justify-content-between">
+              <div class="chart-title fw-bold">Payroll Overview</div>
+              <div class="chart-options d-flex gap-2">
+                <div class="chart-option active"><i class="bi bi-calendar-month"></i> Monthly</div>
+                <div class="chart-option"><i class="bi bi-calendar-week"></i> Weekly</div>
+              </div>
+            </div>
+            <div class="chart mt-3">
+              <div class="chart-line"></div>
+            </div>
+            <div class="chart-labels d-flex justify-content-between mt-2">
+              <div class="chart-label">Jan</div>
+              <div class="chart-label">Feb</div>
+              <div class="chart-label">Mar</div>
+              <div class="chart-label">Apr</div>
+              <div class="chart-label">May</div>
+              <div class="chart-label">June</div>
+              <div class="chart-label">July</div>
+              <div class="chart-label">Aug</div>
+            </div>
+          </div>
+        </div> -->
+
+        <!-- Stats Section -->
+        <!-- <div class="col-md-5 mb-4">
+          <div class="card stats-card text-center p-3 h-100">
+            <h5 class="text-start">Bonuses and Incentives</h5>
+            <div class="incentives-info text-start"> -->
+              <!-- <div class="incentive-amount">
+                <strong>₹ {{ incentives | number:'1.2-2' }}</strong>
+              </div> -->
+              <!-- <p class="text-muted mb-0">Coming Soon...</p>
+            </div>
+          </div>
+        </div>
+      </div> -->
+
+
+      <!-- Payroll Information Table - Shows all payrolls -->
+      <div class="table-container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="mb-0">Payroll Records</h5>
+          <button class="gradientBtn" (click)="openPayrollDetailsModal(payrolls[0])" *ngIf="payrolls && payrolls.length > 0">
+            <i class="bi bi-eye"></i> View Payslip Details
+          </button>
+        </div>
+        <div class="table-responsive">
+          <table class="table text-center attendance-table">
+            <thead class="table-light">
+              <tr>
+                <th>Date & Time</th>
+                <th>Employee ID</th>
+                <th>Name</th>
+                <th>Role</th>
+                <th>Gross Pay</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let payroll of payrolls">
+                <td>{{ payroll.date | date : "dd MMM YYYY" }} {{ payroll.time ? '& ' + payroll.time : '' }}</td>
+                <td>{{ employeeDetails.emp_id }}</td>
+                <td>{{ employeeName }}</td>
+                <td>{{ payroll.designation }}</td>
+                <td>₹ {{ payroll.gross }}</td>
+                <td><span class="badge bg-success">{{ payroll.status }}</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Payroll Details Modal -->
+<div class="modal fade" id="payrollDetailsModal" tabindex="-1" aria-labelledby="payrollDetailsModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title headlevel-three" id="payrollDetailsModalLabel">
+           Payroll Details
+        </h5>
+        <button type="button" class="closeicon" data-bs-dismiss="modal" aria-label="Close">X</button>
+      </div>
+      <div class="modal-body">
+        <div *ngIf="selectedPayroll">
+          <!-- Filter Section -->
+          <div class="row mb-2 align-items-center">
+            <div class="col-md-4">
+              <!-- <label for="monthFilter" class="form-label fw-bold">Filter by Month:</label> -->
+              <select class="form-select m-0" id="monthFilter" [(ngModel)]="selectedMonth" (change)="filterPayrollByMonth()">
+                <option value="">All Months</option>
+                <option value="01">January</option>
+                <option value="02">February</option>
+                <option value="03">March</option>
+                <option value="04">April</option>
+                <option value="05">May</option>
+                <option value="06">June</option>
+                <option value="07">July</option>
+                <option value="08">August</option>
+                <option value="09">September</option>
+                <option value="10">October</option>
+                <option value="11">November</option>
+                <option value="12">December</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <!-- <label for="yearFilter" class="form-label fw-bold">Filter by Year:</label> -->
+              <select class="form-select m-0" id="yearFilter" [(ngModel)]="selectedYear" (change)="filterPayrollByMonth()">
+                <option value="">All Years</option>
+                <option *ngFor="let year of availableYears" [value]="year">{{ year }}</option>
+              </select>
+            </div>
+            <div class="col-md-4 d-flex justify-content-end">
+              <button class="btn btn-secondary" (click)="resetFilters()">
+                <i class="bi bi-arrow-clockwise"></i> Clear Filters
+              </button>
+              <div class="dropdown d-inline-block ms-2">
+                <button class="gradientBtn dropdown-toggle" type="button" id="downloadDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                  Download
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="downloadDropdown" >
+                  <li><a class="dropdown-item" (click)="downloadPayrollPdf()" style="cursor:pointer;">Download PDF</a></li>
+                  <li><a class="dropdown-item" (click)="downloadPayrollExcel()" style="cursor:pointer;">Download Excel</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payroll Basic Info -->
+          <div class="row mb-2">
+            <div class="col-md-12">
+              <div class="card ">
+                <div class="card-header primary-bg text-white py-2">
+                   Payroll Information
+                </div>
+                <div class="card-body p-2">
+                  <div class="row">
+                    <div class="col-md text-start">
+                      <span class="font-weight-600">Employee Name :</span><span> {{ employeeName }}</span>
+                    </div>
+                    <div class="col-md text-start">
+                      <span class="font-weight-600">Employee ID : </span><span>{{ employeeDetails.emp_id }}</span>
+                    </div>
+                    <div class="col-md text-start">
+                      <span class="font-weight-600">Role : </span><span>{{ selectedPayroll.designation }}</span>
+                    </div>
+                    <div class="col-md text-start">
+                      <span class="font-weight-600">Date : </span><span>{{ selectedPayroll.date | date : "dd MMM YYYY" }}</span>
+                    </div>
+                    <div class="col-md text-start d-flex align-items-center">
+                      <span class="font-weight-600">Status : </span><span class="badge bg-success text-capitalize ml-3"> {{ selectedPayroll.status }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Earnings and Deductions -->
+          <div class="row mb-2">
+            <!-- Earnings Section -->
+            <div class="col-md-6">
+              <div class="card h-100 border-success">
+                <div class="card-header bg-success text-white">
+                  <h6 class="mb-0"><i class="bi bi-arrow-up-circle"></i> Earnings</h6>
+                </div>
+                <div class="card-body p-2">
+                  <div class="table-responsive">
+                    <table class="table table-sm table-hover">
+                      <thead class="table-light">
+                        <tr>
+                          <th>Component</th>
+                          <th class="text-end">Amount</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let earning of filteredSalaryComponents?.earnings">
+                          <td>{{ earning.component }}</td>
+                          <td class="text-end fw-bold text-success">₹ {{ earning.amount }}</td>
+                        </tr>
+                      </tbody>
+                      <tfoot class="table-success">
+                        <tr>
+                          <th>Total Earnings</th>
+                          <th class="text-end">₹ {{ getFilteredTotalEarnings() }}</th>
+                        </tr>
+                      </tfoot>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Deductions Section -->
+            <div class="col-md-6">
+              <div class="card h-100 border-danger">
+                <div class="card-header bg-danger text-white">
+                  <h6 class="mb-0"><i class="bi bi-arrow-down-circle"></i> Deductions</h6>
+                </div>
+                <div class="card-body p-2">
+                  <div class="table-responsive">
+                    <table class="table table-sm table-hover">
+                      <thead class="table-light">
+                        <tr>
+                          <th>Component</th>
+                          <th class="text-end">Amount</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let deduction of filteredSalaryComponents?.deductions">
+                          <td>{{ deduction.component }}</td>
+                          <td class="text-end fw-bold text-danger">₹ {{ deduction.amount }}</td>
+                        </tr>
+                      </tbody>
+                      <tfoot class="table-danger">
+                        <tr>
+                          <th>Total Deductions</th>
+                          <th class="text-end">₹ {{ getFilteredTotalDeductions() }}</th>
+                        </tr>
+                      </tfoot>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary Section -->
+          <div class="row mb-2">
+            <div class="col-md-12">
+              <div class="card mb-0">
+                <div class="card-header primary-bg text-white py-2">
+                  <h6 class="mb-0"><i class="bi bi-calculator"></i> Financial Summary</h6>
+                </div>
+                <div class="card-body p-2">
+                  <div class="table-responsive">
+                    <table class="table table-sm mb-0">
+                      <tbody>
+                        <tr>
+                          <td><strong>Gross Earnings:</strong></td>
+                          <td class="text-end fw-bold text-primary">₹ {{ selectedPayroll.gross }}</td>
+                        </tr>
+                        <!-- <tr>
+                          <td><strong>Total Earnings:</strong></td>
+                          <td class="text-end fw-bold text-success">₹ {{ getFilteredTotalEarnings() }}</td>
+                        </tr> -->
+                        <tr>
+                          <td><strong>Total Deductions:</strong></td>
+                          <td class="text-end fw-bold text-danger">₹ {{ getFilteredTotalDeductions() }}</td>
+                        </tr>
+                        <!-- <tr class="table-warning">
+                          <td><strong>Total Incentives:</strong></td>
+                          <td class="text-end fw-bold">₹ {{ incentives }}</td>
+                        </tr> -->
+                        <tr>
+                          <td><strong>Net Salary:</strong></td>
+                          <td class="text-end fw-bold text-primary">₹ {{ selectedPayroll.total_salary }}</td>
+                        </tr>
+                        <tr class="table-primary">
+                          <td class="fw-bold">Annual CTC:</td>
+                          <td class="text-end fw-bold">₹ {{ totalCTC }}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="cancel-btn" data-bs-dismiss="modal">
+          <i class="bi bi-x-circle"></i> Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="loading-overlay" class="loading-overlay" [class.visible]="isLoading">
+        <div class="loading-container">
+            <img src="assets/images/fuoday/logo/loginLogo13232.png" alt="Loading" class="loading-image" />
+            <div class="circular-loader"></div>
+        </div>
+</div>

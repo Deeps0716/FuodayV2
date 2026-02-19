@@ -1,0 +1,108 @@
+<div class="active-sessions-container">
+    <div class="header">
+        <h2>Employee Active Sessions</h2>
+    </div>
+ 
+    <div class="table-container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Employee</th>
+                    <th>Device</th>
+                    <th>IP Address</th>
+                    <th>Last Active</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let emp of employees">
+                    <td>
+                        <div class="emp-info" (click)="openDetails(emp)" style="cursor: pointer;">
+                            <ng-container *ngIf="emp.profile_photo; else noProfile">
+                                <img [src]="emp.profile_photo" alt="Profile">
+                            </ng-container>
+                            <ng-template #noProfile>
+                                <div class="initials-avatar">{{ getInitials(emp.emp_name) }}</div>
+                            </ng-template>
+                            <div class="details">
+                                <span class="name">{{ emp.emp_name }}</span>
+                                <span class="role">{{ emp.designation }}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div *ngIf="emp.last_active_session">
+                            <span class="device-badge">
+                                {{ formatDevice(emp.last_active_session.device) }}
+                                <span class="status-dot" *ngIf="emp.last_active_session.is_window_active"
+                                    title="User is currently viewing this screen"></span>
+                            </span>
+                        </div>
+                        <div *ngIf="!emp.last_active_session" class="text-muted">Offline</div>
+                    </td>
+                    <td>{{ emp.last_active_session?.ip_address || '-' }}</td>
+                    <td>{{ emp.last_active_session?.last_active || '-' }}</td>
+                    <td>
+                        <button *ngIf="emp.last_active_session" class="btn btn-danger btn-sm"
+                            (click)="logoutSession(emp.last_active_session.id, true)">
+                            Log Out
+                        </button>
+                        <button *ngIf="!emp.last_active_session" class="btn btn-secondary btn-sm" disabled>
+                            Offline
+                        </button>
+                    </td>
+                </tr>
+                <tr *ngIf="employees.length === 0 && !loading">
+                    <td colspan="5" class="text-center">No employees found.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+ 
+<!-- Details Modal -->
+<div class="modal-overlay" *ngIf="showDetailsModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Active Sessions</h3>
+            <button class="close-btn" (click)="closeDetails()">&times;</button>
+        </div>
+ 
+        <div class="modal-body">
+            <div class="user-header" *ngIf="selectedEmployee">
+                <ng-container *ngIf="selectedEmployee.profile_photo; else noModalProfile">
+                    <img [src]="selectedEmployee.profile_photo" alt="Profile">
+                </ng-container>
+                <ng-template #noModalProfile>
+                    <div class="initials-avatar modals">{{ getInitials(selectedEmployee.emp_name) }}</div>
+                </ng-template>
+                <span class="name">{{ selectedEmployee.emp_name }}</span>
+            </div>
+ 
+            <div class="sessions-list">
+                <div class="session-card" *ngFor="let session of selectedEmployeeSessions">
+                    <div class="session-info">
+                        <span class="device-name">
+                            {{ formatDevice(session.device) }}
+                            <span class="status-dot" *ngIf="session.is_window_active"
+                                title="User is currently viewing this screen"></span>
+                        </span>
+                        <div class="meta">
+                            <span>IP: {{ session.ip_address }}</span>
+                            <span class="separator">|</span>
+                            <span>Last Active: {{ session.last_active }}</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-danger" (click)="logoutSession(session.id)">Log Out</button>
+                </div>
+                <p *ngIf="selectedEmployeeSessions.length === 0" class="text-center mt-3">No active sessions found.</p>
+            </div>
+        </div> <!-- Close sessions-list -->
+ 
+        <div class="modal-footer" *ngIf="selectedEmployeeSessions.length > 0">
+            <button class="btn btn-danger btn-block" (click)="logoutAllSessions()">
+                Force Log Out All Devices
+            </button>
+        </div>
+    </div>
+</div>

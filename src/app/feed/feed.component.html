@@ -1,0 +1,305 @@
+<div class="body">
+  <!-- <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div> -->
+
+  <div class="task-addBlock">
+    <div class="task-add d-flex justify-content-end mb-2">
+    </div>
+
+    <div class="modal-overlay" *ngIf="showTaskPopup">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="headlevel-three mb-0">Assign New Task</h3>
+          <button class="closeicon" type="button" (click)="closeTaskPopup()">x</button>
+        </div>
+        <div class="modal-body">
+          <form [formGroup]="taskForm" (ngSubmit)="submitTask()">
+            <div>
+              <label>Assigned By</label>
+              <input formControlName="assigned_by" type="text" class="thisinputDisable" />
+            </div>
+            <div>
+              <label>Assign Date</label>
+              <input formControlName="date" type="date" />
+            </div>
+            <div>
+              <label>Assigned To</label>
+              <select formControlName="assigned_to_id" (change)="onAssignedToChange($event)">
+                <option value="">-- Select Employee --</option>
+                <option *ngFor="let emp of assignedToMeForm" [value]="emp.web_user_id">{{ emp.emp_name }}</option>
+              </select>
+            </div>
+            <div>
+              <label>Project Name</label>
+              <input formControlName="project" type="text" placeholder="Project Name" />
+            </div>
+            <div>
+              <label>Description</label>
+              <textarea formControlName="description"></textarea>
+            </div>
+            <div>
+              <label>Priority</label>
+              <select formControlName="priority">
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+            <div>
+              <label>Deadline</label>
+              <input formControlName="deadline" type="date" [min]="todayDate" />
+            </div>
+            <div *ngIf="successMessage" class="text-success">{{ successMessage }}</div>
+            <div *ngIf="errorMessage" class="text-danger">{{ errorMessage }}</div>
+            <div class="d-flex justify-content-end">
+              <button type="submit" class="gradientBtn">Create Task</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row gy-4">
+    <div class="col-lg-12">
+      <div class="box">
+        <div class="vertical-tabs">
+          <div class="tab-item" [class.active]="activeTab === 'assigned'" (click)="setTab('assigned')">
+            Assigned By
+          </div>
+          <div class="tab-item" [class.active]="activeTab === 'pending'" (click)="setTab('pending')">
+            Assigned To
+          </div>
+        </div>
+
+        <!-- Sub-tabs for Work Status -->
+        <div class="sub-tabs">
+          <div class="sub-tab-item" [class.active]="activeSubTab === 'Pending'" (click)="setSubTab('Pending')">Pending
+          </div>
+          <div class="sub-tab-item" [class.active]="activeSubTab === 'In Progress'" (click)="setSubTab('In Progress')">
+            In Progress
+          </div>
+          <div class="sub-tab-item" [class.active]="activeSubTab === 'Completed'" (click)="setSubTab('Completed')">
+            Completed</div>
+        </div>
+
+        <!-- Assigned Work Tab Content (Assigned By Me) -->
+        <div class="tab-content" *ngIf="activeTab === 'assigned'">
+          <div class="d-flex gap-2 space-minmax">
+            <input type="text" placeholder="Search by name or project..." [(ngModel)]="assignedToMeSearch"
+              (input)="filterAssignedToMe()" class="form-control" />
+            <input type="date" [(ngModel)]="assignedToMeDate" (change)="filterAssignedToMe()" class="form-control" />
+            <button *ngIf="assignedToMeSearch || assignedToMeDate" (click)="clearAssignedToMeFilters()"
+              class="btn-clear" type="button">Clear</button>
+          </div>
+
+          <div class="table-container"
+            *ngIf="getFilteredTasks(filteredAssignedToMe, activeSubTab).length > 0; else noAssignedBy">
+            <div class="table-responsive">
+              <div class="common-table scroll-container">
+                <table class="table table-bordered table-striped">
+                  <thead>
+                    <tr>
+                      <th>S.No</th>
+                      <th>Project Name</th>
+                      <th>Task Description</th>
+                      <th>Assigned To</th>
+                      <th>Assigned Date</th>
+                      <th>Deadline</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr
+                      *ngFor="let task of getFilteredTasks(filteredAssignedToMe, activeSubTab) | paginate: { itemsPerPage: 5, currentPage: p1, id: 'p1' }; let i = index">
+                      <td>{{ (p1 - 1) * 5 + i + 1 }}</td>
+                      <td>{{ task.project }}</td>
+                      <td class="wrap-unset">
+                        <div class="task-desc-wrapper">
+                          <div class="task-text" [class.collapsed]="!task.expanded">
+                            {{ task.description }}
+                          </div>
+                          <button type="button" class="more-btn" *ngIf="task.description?.length > 50"
+                            (click)="toggleTaskExpansion(task)">
+                            {{ task.expanded ? 'Less ..' : 'View More ..' }}
+                          </button>
+                        </div>
+                      </td>
+                      <td>{{ task.assigned_to }}</td>
+                      <td>{{ task.date }}</td>
+                      <td>{{ task.deadline }}</td>
+                      <td>
+                        <span class="status-badge capitalize" [ngClass]="{
+                          'status-pending': task.status === 'Pending',
+                          'status-progress': task.status === 'In Progress' || task.status === 'Progress',
+                          'status-completed': task.status === 'Completed'
+                        }">{{ task.status }}</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+            </div>
+
+            <div class="pagination-wrapper mt-3">
+                <pagination-controls (pageChange)="p1 = $event" id="p1"></pagination-controls>
+              </div>
+          </div>
+          <ng-template #noAssignedBy>
+            <p class="text-center mt-4 text-muted">No {{activeSubTab}} assigned tasks found.</p>
+          </ng-template>
+        </div>
+
+        <!-- Pending Work Tab Content (Assigned To Me) -->
+        <div class="tab-content" *ngIf="activeTab === 'pending'">
+          <div class="d-flex gap-2 space-minmax">
+            <input type="text" placeholder="Search by name or project..." [(ngModel)]="assignedByMeSearch"
+              (input)="filterAssignedByMe()" class="form-control" />
+            <input type="date" [(ngModel)]="assignedByMeDate" (change)="filterAssignedByMe()" class="form-control" />
+            <button *ngIf="assignedByMeSearch || assignedByMeDate" (click)="clearAssignedByMeFilters()"
+              class="btn-clear" type="button">Clear</button>
+          </div>
+
+          <div class="table-container"
+            *ngIf="getFilteredTasks(filteredAssignedByMe, activeSubTab).length > 0; else noAssignedTo">
+            <div class="table-responsive">
+              <div class="common-table scroll-container">
+                <table class="table table-bordered table-striped">
+                  <thead>
+                    <tr>
+                      <th>S.No</th>
+                      <th>Project Name</th>
+                      <th>Task Description</th>
+                      <th>Assigned By</th>
+                      <th>Assigned Date</th>
+                      <th>Deadline</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr
+                      *ngFor="let task of getFilteredTasks(filteredAssignedByMe, activeSubTab) | paginate: { itemsPerPage: 5, currentPage: p2, id: 'p2' }; let i = index">
+                      <td>{{ (p2 - 1) * 5 + i + 1 }}</td>
+                      <td>{{ task.project }}</td>
+                      <td class="wrap-unset">
+                        <div class="task-desc-wrapper">
+                          <div class="task-text" [class.collapsed]="!task.expanded">
+                            {{ task.description }}
+                          </div>
+                          <button type="button" class="more-btn" *ngIf="task.description?.length > 50"
+                            (click)="toggleTaskExpansion(task)">
+                            {{ task.expanded ? 'Less ..' : 'View More ..' }}
+                          </button>
+                        </div>
+                      </td>
+                      <td>{{ task.assigned_by }}</td>
+                      <td>{{ task.date }}</td>
+                      <td>{{ task.deadline }}</td>
+                      <td>
+                        <span class="status-badge capitalize" [ngClass]="{
+                          'status-pending': task.status === 'Pending',
+                          'status-progress': task.status === 'In Progress' || task.status === 'Progress',
+                          'status-completed': task.status === 'Completed'
+                        }">{{ task.status }}</span>
+                      </td>
+                      <td>
+                        <button type="button" class="ternary-btn" (click)="openCommandPopup(task)">Command</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="pagination-wrapper mt-3">
+                <pagination-controls (pageChange)="p2 = $event" id="p2"></pagination-controls>
+              </div>
+            </div>
+          </div>
+          <ng-template #noAssignedTo>
+            <p class="text-center mt-4 text-muted">No {{activeSubTab}} pending tasks available.</p>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+
+    <!-- Command Modal -->
+    <div class="modal-overlay lite" *ngIf="showCommandPopup">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="headlevel-three mb-0">Update Your Task</h3>
+          <button class="closeicon" type="button" (click)="closeCommandPopup()">x</button>
+        </div>
+        <div class="modal-body mt-0">
+          <div class="form-group">
+            <label>Status</label>
+            <select [(ngModel)]="status" class="form-control">
+              <option value="">Select Status</option>
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Progress Note</label>
+            <textarea [(ngModel)]="progressNote" class="form-control" placeholder="Enter progress..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Command</label>
+            <textarea [(ngModel)]="comment" class="form-control" placeholder="Enter command..."></textarea>
+          </div>
+          <div *ngIf="taskStatusMessage" class="alert alert-info mt-2">{{ taskStatusMessage }}</div>
+          <div class="d-flex justify-content-end">
+            <button class="gradientBtn" (click)="updateStatus()">Update Task</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- <div class="col-lg-6">
+      <div class="box table-report">
+        <h2 class="headlevel-three">Project Report</h2>
+        <div class="table-container">
+          <div class="table-responsive">
+            <div class="common-table">
+              <table class="table table-bordered table-striped" *ngIf="projects.length; else noProjects">
+                <thead>
+                  <tr>
+                    <th>Project Name</th>
+                    <th>Progress</th>
+                    <th>Deadline</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let project of projects">
+                    <td>{{ project.name }}</td>
+                    <td>
+                      <div class="progress-block">
+                        <div class="progress-bar">
+                          <div class="progress" style="width: 40%; background: #e15a5a"></div>
+                        </div>
+                        <span>{{ project.progress }}</span>
+                      </div>
+                    </td>
+                    <td>{{ project.deadline }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <ng-template #noProjects>
+          <p class="ps-3">No project involvement found.</p>
+        </ng-template>
+      </div>
+    </div> -->
+  </div>
+</div>
+
+<div id="loading-overlay" class="loading-overlay" [class.visible]="isLoading">
+  <div class="loading-container">
+    <img src="assets/images/fuoday/logo/loginLogo13232.png" alt="Loading" class="loading-image" />
+    <div class="circular-loader"></div>
+  </div>
+</div>

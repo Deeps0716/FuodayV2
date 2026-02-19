@@ -1,0 +1,513 @@
+<div class="container mx-auto p-4">
+  <div class="bg-white shadow-md rounded-lg p-6">
+    <div class="modal-header pb-4 border-b border-gray-200 mb-6">
+      <h5 class="text-2xl font-semibold text-gray-800">{{ employeeToEdit ? 'Edit Employee' : 'Recruit New Employee' }}
+      </h5>
+    </div>
+    <div class="modal-body">
+      <form [formGroup]="addEmployeeForm" (ngSubmit)="addEmployee()">
+
+        <div class="form-section mb-8 p-6 bg-gray-50 rounded-lg shadow-sm">
+          <h5 class="text-xl font-semibold text-gray-700 mb-4">Basic Information</h5>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="col-span-1">
+              <label for="firstName" class="block text-sm font-medium text-gray-700 mb-1">First Name <span
+                  class="text-red-500">*</span></label>
+              <input type="text" id="firstName"
+                class="form-input w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                formControlName="first_name">
+              <div
+                *ngIf="addEmployeeForm.get('first_name')?.invalid && (addEmployeeForm.get('first_name')?.dirty || addEmployeeForm.get('first_name')?.touched)"
+                class="text-red-500 text-sm mt-1">
+                <div *ngIf="addEmployeeForm.get('first_name')?.errors?.['required']">First Name is required.</div>
+                <div *ngIf="addEmployeeForm.get('first_name')?.errors?.['minlength']">First Name must be at least 4
+                  characters.</div>
+                <div *ngIf="addEmployeeForm.get('first_name')?.errors?.['pattern']">Only English letters and spaces are
+                  allowed.</div>
+              </div>
+            </div>
+            <div class="col-span-1">
+              <label for="lastName" class="block text-sm font-medium text-gray-700 mb-1">Last Name <span
+                  class="text-red-500">*</span></label>
+              <input type="text" id="lastName"
+                class="form-input w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                formControlName="last_name">
+              <div
+                *ngIf="addEmployeeForm.get('last_name')?.invalid && (addEmployeeForm.get('last_name')?.dirty || addEmployeeForm.get('last_name')?.touched)"
+                class="text-red-500 text-sm mt-1">
+                <div *ngIf="addEmployeeForm.get('last_name')?.errors?.['required']">Last Name is required.</div>
+                <div *ngIf="addEmployeeForm.get('last_name')?.errors?.['minlength']">Last Name must be at least 1
+                  characters.</div>
+                <div *ngIf="addEmployeeForm.get('last_name')?.errors?.['pattern']">Only English letters and spaces are
+                  allowed.</div>
+              </div>
+            </div>
+            <div class="col-span-1">
+              <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Official Email <span
+                  class="text-red-500">*</span></label>
+              <input type="email" id="email"
+                class="form-input w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                formControlName="email">
+              <div
+                *ngIf="addEmployeeForm.get('email')?.invalid && (addEmployeeForm.get('email')?.dirty || addEmployeeForm.get('email')?.touched)"
+                class="text-red-500 text-sm mt-1">
+                <div *ngIf="addEmployeeForm.get('email')?.errors?.['required']">Email is required.</div>
+                <div *ngIf="addEmployeeForm.get('email')?.errors?.['email']">Enter a valid email address.</div>
+              </div>
+            </div>
+            <div class="col-span-1">
+              <label for="role" class="block text-sm font-medium text-gray-700 mb-1">Role <span
+                  class="text-red-500">*</span></label>
+              <select id="role"
+                class="form-select w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                formControlName="role">
+                <option value="">Select Role</option>
+                <option value="employee">Employee</option>
+                <option value="recruiter">Recruiter</option>
+                <option value="hr">HR</option>
+                <option value="hr_recruiter">HR Recruiter</option>
+              </select>
+              <div
+                *ngIf="addEmployeeForm.get('role')?.invalid && (addEmployeeForm.get('role')?.dirty || addEmployeeForm.get('role')?.touched)"
+                class="text-red-500 text-sm mt-1">
+                <div *ngIf="addEmployeeForm.get('role')?.errors?.['required']">Role is required.</div>
+              </div>
+            </div>
+            <div class="col-span-1">
+              <label for="roleLocation" class="block text-sm font-medium text-gray-700 mb-1">Role Location</label>
+              <input type="text" id="roleLocation"
+                class="form-input w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                formControlName="role_location">
+            </div>
+            <div class="col-span-1">
+              <label for="gender" class="block text-sm font-medium text-gray-700 mb-1">Gender</label>
+              <select id="gender"
+                class="form-select w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                formControlName="gender">
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="col-span-1">
+              <label for="designation" class="block text-sm font-medium text-gray-700 mb-1">Designation <span
+                  class="text-red-500">*</span></label>
+              <input type="text" id="designation"
+                class="form-input w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                formControlName="designation">
+              <div
+                *ngIf="addEmployeeForm.get('designation')?.invalid && (addEmployeeForm.get('designation')?.dirty || addEmployeeForm.get('designation')?.touched)"
+                class="text-red-500 text-sm mt-1">
+                <div *ngIf="addEmployeeForm.get('designation')?.errors?.['required']">Designation is required.</div>
+              </div>
+            </div>
+            <div class="col-span-1">
+              <label for="department" class="block text-sm font-medium text-gray-700 mb-1">
+                Department <span class="text-red-500">*</span>
+              </label>
+              <select id="department"
+                class="form-select w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                formControlName="department">
+                <option value="">Select Department</option>
+                <option *ngFor="let dept of departments" [value]="dept">
+                  {{ dept }}
+                </option>
+              </select>
+
+
+              <div *ngIf="addEmployeeForm.get('department')?.invalid &&
+              (addEmployeeForm.get('department')?.dirty || addEmployeeForm.get('department')?.touched)"
+                class="text-red-500 text-sm mt-1">
+                <div *ngIf="addEmployeeForm.get('department')?.errors?.['required']">
+                  Department is required.
+                </div>
+              </div>
+            </div>
+
+            <div class="col-span-1">
+              <label for="place" class="block text-sm font-medium text-gray-700 mb-1">Place</label>
+              <input type="text" id="place"
+                class="form-input w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                formControlName="place">
+            </div>
+            <div class="col-span-1">
+              <label for="empId" class="block text-sm font-medium text-gray-700 mb-1">Employee ID <span
+                  class="text-red-500">*</span></label>
+              <input type="text" id="empId"
+                class="form-input w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                formControlName="emp_id">
+              <div
+                *ngIf="addEmployeeForm.get('emp_id')?.invalid && (addEmployeeForm.get('emp_id')?.dirty || addEmployeeForm.get('emp_id')?.touched)"
+                class="text-red-500 text-sm mt-1">
+                <div *ngIf="addEmployeeForm.get('emp_id')?.errors?.['required']">Employee ID is required.</div>
+                <div *ngIf="addEmployeeForm.get('emp_id')?.errors?.['pattern']">Only alphanumeric characters are
+                  allowed.</div>
+              </div>
+            </div>
+            <div class="col-span-1" *ngIf="!employeeToEdit">
+              <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password <span
+                  class="text-red-500">*</span></label>
+              <div style="position: relative;">
+                <input [type]="showPassword ? 'text' : 'password'" id="password"
+                  class="form-input w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  formControlName="password" style="padding-right: 35px;">
+                <span class="eye-icon" (click)="showPassword = !showPassword"
+                  style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer; display: flex; align-items: center;">
+                  <span *ngIf="showPassword">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                      stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.5"
+                      stroke-linejoin="round" stroke-align="center">
+                      <path
+                        d="M22,12c0,1.29-4.48,6.47-10,6.47S2,13.29,2,12,6.48,5.53,12,5.53s10,5.18,10,6.47Zm-10-2.94c-1.62,0-2.94,1.32-2.94,2.94s1.32,2.94,2.94,2.94,2.94-1.32,2.94-2.94-1.32-2.94-2.94-2.94Z" />
+                    </svg>
+                  </span>
+                  <span *ngIf="!showPassword">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" height="24" viewBox="0 0 24 24" width="24">
+                      <g fill="#b5b4b4">
+                        <path clip-rule="evenodd"
+                          d="m20.5303 4.53033c.2929-.29289.2929-.76777 0-1.06066s-.7677-.29289-1.0606 0l-16.00003 16.00003c-.29289.2929-.29289.7677 0 1.0606s.76777.2929 1.06066 0l2.8469-2.8469c1.3663.6432 2.93997 1.0666 4.62277 1.0666 2.684 0 5.0903-1.0771 6.8206-2.405.8668-.6653 1.5826-1.4074 2.0883-2.1361.4917-.7086.8411-1.4862.8411-2.2089s-.3494-1.5003-.8411-2.20885c-.5057-.72871-1.2215-1.47087-2.0883-2.13612-.2621-.20118-.5398-.39661-.8316-.5834zm-3.6308 3.6308-1.7708 1.77083c.3926.59284.6213 1.30374.6213 2.06804 0 2.0711-1.6789 3.75-3.75 3.75-.7643 0-1.4752-.2287-2.06804-.6213l-1.41672 1.4167c1.06553.4341 2.24686.7046 3.48476.7046 2.2865 0 4.3802-.9229 5.9073-2.095.7619-.5847 1.3641-1.2176 1.7693-1.8014.4191-.6039.5734-1.0763.5734-1.3536s-.1543-.7497-.5734-1.3536c-.4052-.5838-1.0074-1.21668-1.7693-1.80143-.3132-.24036-.6502-.47025-1.0078-.68384zm-5.8696 5.86957c.2938.1406.6227.2193.9701.2193 1.2426 0 2.25-1.0074 2.25-2.25 0-.3474-.0787-.6763-.2193-.9701z"
+                          fill-rule="evenodd" />
+                        <path
+                          d="m12 5.25c1.0323 0 2.0236.15934 2.9511.43101.1785.05227.2316.27561.1002.40709l-.8246.82455c-.0619.06186-.1515.08663-.2367.06702-.6394-.1471-1.3061-.22967-1.99-.22967-2.28655 0-4.38022.92292-5.90733 2.09497-.76189.58475-1.3641 1.21763-1.76924 1.80143-.41912.6039-.57343 1.0763-.57343 1.3536s.15431.7497.57343 1.3536c.35382.5099.85795 1.0571 1.48748 1.5771.11586.0957.1269.2708.02065.3771l-.70891.7089c-.09031.0903-.23442.0982-.33228.0162-.69298-.5812-1.27135-1.2074-1.69927-1.824-.49173-.7086-.8411-1.4862-.8411-2.2089s.34937-1.5003.8411-2.20885c.50571-.72871 1.22152-1.47087 2.08831-2.13612 1.73024-1.32795 4.13657-2.40503 6.82059-2.40503z" />
+                        <path
+                          d="m12 8.25c.1185 0 .2357.00549.3513.01624.1969.01829.2681.25367.1283.39346l-1.2122 1.21226c-.6533.22484-1.1706.74214-1.39544 1.39544l-1.21226 1.2122c-.13979.1398-.37517.0686-.39346-.1283-.01075-.1156-.01624-.2328-.01624-.3513 0-2.07107 1.67893-3.75 3.75-3.75z" />
+                      </g>
+                    </svg>
+                  </span>
+                </span>
+              </div>
+              <div
+                *ngIf="addEmployeeForm.get('password')?.invalid && (addEmployeeForm.get('password')?.dirty || addEmployeeForm.get('password')?.touched)"
+                class="text-red-500 text-sm mt-1">
+                <div *ngIf="addEmployeeForm.get('password')?.errors?.['required']">Password is required.</div>
+                <div *ngIf="addEmployeeForm.get('password')?.errors?.['minlength']">Password must be at least 8
+                  characters.</div>
+              </div>
+            </div>
+            <div class="col-span-1">
+              <label for="group" class="block text-sm font-medium text-gray-700 mb-1">Group</label>
+              <input type="text" id="group"
+                class="form-input w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                formControlName="group">
+            </div>
+            <div class="col-span-1">
+              <label for="bloodGroup" class="block text-sm font-medium text-gray-700 mb-1">Blood Group</label>
+              <select id="bloodGroup"
+                class="form-select w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                formControlName="blood_group">
+                <option value="">Select Blood Group</option>
+                <option *ngFor="let group of bloodGroups" [value]="group">{{ group }}</option>
+              </select>
+            </div>
+
+            <div class="col-span-1">
+              <mat-form-field appearance="outline" class="w-full">
+                <mat-label>Date of Birth</mat-label>
+                <input matInput [matDatepicker]="dobPicker" formControlName="dob" class="form-input">
+                <mat-datepicker-toggle matSuffix [for]="dobPicker"></mat-datepicker-toggle>
+                <mat-datepicker #dobPicker></mat-datepicker>
+              </mat-form-field>
+            </div>
+
+            <div class="col-span-1">
+              <label for="personalContactNo" class="block text-sm font-medium text-gray-700 mb-1">Personal Contact
+                No</label>
+              <input type="text" id="personalContactNo"
+                class="form-input w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                formControlName="personal_contact_no">
+            </div>
+            <div class="col-span-1">
+              <label for="emergencyContactNo" class="block text-sm font-medium text-gray-700 mb-1">Emergency Contact
+                No</label>
+              <input type="text" id="emergencyContactNo"
+                class="form-input w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                formControlName="emergency_contact_no">
+            </div>
+            <div class="col-span-1">
+              <label for="officialContactNo" class="block text-sm font-medium text-gray-700 mb-1">Official Contact
+                No</label>
+              <input type="text" id="officialContactNo"
+                class="form-input w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                formControlName="official_contact_no">
+            </div>
+
+            <div class="col-span-1">
+              <label for="employmentType" class="block text-sm font-medium text-gray-700 mb-1">Employment Type</label>
+              <select id="employmentType"
+                class="form-select w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                formControlName="employment_type">
+                <option value="">Select Employment Type</option>
+                <option value="Full-Time">Full-Time</option>
+                <option value="Intern/Trainee">Intern/Trainee</option>
+                <option value="Freelancer">Freelancer</option>
+              </select>
+            </div>
+            <div class="col-span-1">
+              <label for="workModule" class="block text-sm font-medium text-gray-700 mb-1">Work Module</label>
+              <select id="workModule"
+                class="form-select w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                formControlName="work_module">
+                <option value="">Select Work Module</option>
+                <option value="On-Site">On-Site</option>
+                <option value="Remote">Remote</option>
+              </select>
+            </div>
+
+            <div class="col-span-1">
+              <mat-form-field appearance="outline" class="w-full">
+                <mat-label>Date of Joining</mat-label>
+                <input matInput [matDatepicker]="dojPicker" formControlName="date_of_joining" class="form-input">
+                <mat-datepicker-toggle matSuffix [for]="dojPicker"></mat-datepicker-toggle>
+                <mat-datepicker #dojPicker></mat-datepicker>
+              </mat-form-field>
+            </div>
+
+            <div class="col-span-2">
+              <label for="reportingManager" class="block text-sm font-medium text-gray-700 mb-1">Reporting
+                Manager</label>
+              <select id="reportingManager"
+                class="form-select w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                formControlName="reporting_manager">
+                <option [ngValue]="null">Select Reporting Manager</option>
+                <option *ngFor="let manager of reportingManagers" [ngValue]="manager">
+                  {{ getManagerDisplayName(manager) }}
+                </option>
+              </select>
+
+              <small class="block text-gray-500 text-sm mt-1">
+                Select a reporting manager from the available employees
+              </small>
+            </div>
+
+            <div class="col-span-2 access-permissions-section" style="margin-top: 30px;">
+              <label class="access-label block text-sm font-medium text-gray-700 mb-1">
+                Access Type
+              </label>
+
+              <div class="flex items-center gap-6" style="display: flex;gap:60px;">
+
+                <div class="access-item flex items-center gap-2">
+                  <input type="checkbox" id="system-hrms" class="access-checkbox"
+                    (change)="onSystemTypeChange('hrms', $event)" [checked]="isSystemTypeSelected('hrms')">
+                  <label for="system-hrms" class="access-label-text">HRMS</label>
+                </div>
+
+                <div class="access-item flex items-center gap-2">
+                  <input type="checkbox" id="system-ats" class="access-checkbox"
+                    (change)="onSystemTypeChange('ats', $event)" [checked]="isSystemTypeSelected('ats')">
+                  <label for="system-ats" class="access-label-text">ATS</label>
+                </div>
+
+              </div>
+            </div>
+
+
+            <div class="col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6 access-permissions-section">
+
+              <div class="col-span-1" *ngIf="isSystemTypeSelected('hrms')">
+                <label class="access-label block text-sm font-medium text-gray-700 mb-1">HRMS Access</label>
+                <div class="employee-selection-container">
+                  <div class="custom-select-trigger" (click)="toggleHrmsDropdown()">
+                    <span class="trigger-text">
+                      {{ getSelectedHrmsAccessCount() > 0 ? getSelectedHrmsAccessCount() + ' access level(s) selected' :
+                      'Select HRMS access levels...' }}
+                    </span>
+                    <span class="dropdown-arrow" [class.up]="isHrmsDropdownOpen"></span>
+                  </div>
+
+                  <div class="dropdown-content" *ngIf="isHrmsDropdownOpen">
+                    <input type="text" class="employee-search-input" placeholder="Search HRMS levels..."
+                      [(ngModel)]="hrmsSearchText" (ngModelChange)="filterHrmsLevelsForDropdown()"
+                      [ngModelOptions]="{standalone: true}" (click)="$event.stopPropagation()" />
+                    <div class="employee-checkbox-list">
+                      <div *ngFor="let access of filteredHrmsLevels" class="employee-checkbox-item">
+                        <input type="checkbox" [id]="'hrms_access_' + access" [checked]="isAccessSelected(access)"
+                          (change)="onAccessChange(access, $event)" />
+                        <label [for]="'hrms_access_' + access" class="employee-label">
+                          {{ access | titlecase }}
+                        </label>
+                      </div>
+                      <div *ngIf="filteredHrmsLevels.length === 0" class="no-results">
+                        No HRMS levels found matching criteria.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-span-1" *ngIf="isSystemTypeSelected('ats')">
+                <label class="access-label block text-sm font-medium text-gray-700 mb-1">ATS Access</label>
+                <div class="employee-selection-container">
+                  <div class="custom-select-trigger" (click)="toggleAtsDropdown()">
+                    <span class="trigger-text">
+                      {{ getSelectedAtsAccessCount() > 0 ? getSelectedAtsAccessCount() + ' access level(s) selected' :
+                      'Select ATS access levels...' }}
+                    </span>
+                    <span class="dropdown-arrow" [class.up]="isAtsDropdownOpen"></span>
+                  </div>
+
+                  <div class="dropdown-content" *ngIf="isAtsDropdownOpen">
+                    <input type="text" class="employee-search-input" placeholder="Search ATS levels..."
+                      [(ngModel)]="atsSearchText" (ngModelChange)="filterAtsLevelsForDropdown()"
+                      [ngModelOptions]="{standalone: true}" (click)="$event.stopPropagation()" />
+                    <div class="employee-checkbox-list">
+                      <div *ngFor="let access of filteredAtsLevels" class="employee-checkbox-item">
+                        <input type="checkbox" [id]="'ats_access_' + access" [checked]="isAccessSelected(access)"
+                          (change)="onAccessChange(access, $event)" />
+                        <label [for]="'ats_access_' + access" class="employee-label">
+                          {{ access | titlecase }}
+                        </label>
+                      </div>
+                      <div *ngIf="filteredAtsLevels.length === 0" class="no-results">
+                        No ATS levels found matching criteria.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+            <div class="col-span-2" *ngIf="getSelectedHrmsAccessCount() > 0 || getSelectedAtsAccessCount() > 0">
+              <small class="block text-gray-500 text-sm mt-1">
+                **Current Access:** {{ selectedAccessLevels.join(', ') | titlecase }}
+              </small>
+            </div>
+
+            <div class="col-span-1">
+              <label for="teamlead" class="block text-sm font-medium text-gray-700 mb-1">Team Lead</label>
+              <select id="teamLead"
+                class="form-select w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                formControlName="team_lead">
+                <option [ngValue]="null">Select Team Lead</option>
+                <option *ngFor="let lead of teamLeads" [ngValue]="lead">
+                  {{ getManagerDisplayName(lead) }}
+                </option>
+              </select>
+            </div>
+
+            <div class="col-span-1">
+              <label for="referredBy" class="block text-sm font-medium text-gray-700 mb-1">Referred By</label>
+              <select id="referredBy"
+                class="form-select w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                formControlName="referred_by_emp_id">
+                <option [ngValue]="null">Select Referred By</option>
+                <option *ngFor="let employee of referred_by_emp_id" [ngValue]="employee.emp_id">
+                  {{ getManagerDisplayName(employee) }}
+                </option>
+              </select>
+            </div>
+
+
+          </div>
+        </div>
+
+        <div class="form-section mb-8 p-6 bg-gray-50 rounded-lg shadow-sm">
+          <h5 class="text-xl font-semibold text-gray-700 mb-4">Compensation Details</h5>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div class="col-span-1">
+              <label for="ctc" class="block text-sm font-medium text-gray-700 mb-1">CTC</label>
+              <input type="text" id="ctc"
+                class="form-input w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                formControlName="ctc">
+            </div>
+            <div class="col-span-1">
+              <label for="actualSalary" class="block text-sm font-medium text-gray-700 mb-1">Actual Salary</label>
+              <input type="text" id="actualSalary"
+                class="form-input w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                formControlName="actual_salary">
+            </div>
+          </div>
+          <br>
+          <h5 class="text-lg font-semibold text-gray-700 mb-3">Earnings <span class="text-red-500">*</span></h5>
+          <div formArrayName="earnings" class="mb-6">
+            <div *ngFor="let earning of earnings.controls; let i = index" [formGroupName]="i"
+              class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-3 items-end">
+              <div class="md:col-span-5">
+                <label *ngIf="i === 0" class="block text-sm font-medium text-gray-700 mb-1">Component Name</label>
+                <input type="text"
+                  class="form-input w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  formControlName="salary_component" placeholder="Component Name">
+                <div
+                  *ngIf="earning.get('salary_component')?.invalid && (earning.get('salary_component')?.dirty || earning.get('salary_component')?.touched)"
+                  class="text-red-500 text-sm mt-1">
+                  Component name is required.
+                </div>
+              </div>
+              <div class="md:col-span-5">
+                <label *ngIf="i === 0" class="block text-sm font-medium text-gray-700 mb-1">Amount</label>
+                <input type="number"
+                  class="form-input w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  formControlName="amount" placeholder="Amount">
+                <div
+                  *ngIf="earning.get('amount')?.invalid && (earning.get('amount')?.dirty || earning.get('amount')?.touched)"
+                  class="text-red-500 text-sm mt-1">
+                  Amount is required and must be a number.
+                </div>
+              </div>
+              <div class="md:col-span-2">
+                <button type="button" class="action-btn remove-btn w-full" (click)="removeEarning(i)">Remove</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="action-btn add-btn" (click)="addEarning()">Add Earning</button>
+          <br><br>
+          <h5 class="text-lg font-semibold text-gray-700 mb-3 mt-6">Deductions</h5>
+          <div formArrayName="deductions" class="mb-6">
+            <div *ngFor="let deduction of deductions.controls; let i = index" [formGroupName]="i"
+              class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-3 items-end">
+              <div class="md:col-span-5">
+                <label *ngIf="i === 0" class="block text-sm font-medium text-gray-700 mb-1">Component Name</label>
+                <input type="text"
+                  class="form-input w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  formControlName="salary_component" placeholder="Component Name">
+                <div
+                  *ngIf="deduction.get('salary_component')?.invalid && (deduction.get('salary_component')?.dirty || deduction.get('salary_component')?.touched)"
+                  class="text-red-500 text-sm mt-1">
+                  Component name is required.
+                </div>
+              </div>
+              <div class="md:col-span-5">
+                <label *ngIf="i === 0" class="block text-sm font-medium text-gray-700 mb-1">Amount</label>
+                <input type="number"
+                  class="form-input w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  formControlName="amount" placeholder="Amount">
+                <div
+                  *ngIf="deduction.get('amount')?.invalid && (deduction.get('amount')?.dirty || deduction.get('amount')?.touched)"
+                  class="text-red-500 text-sm mt-1">
+                  Amount is required and must be a number.
+                </div>
+              </div>
+              <div class="md:col-span-2">
+                <button type="button" class="action-btn remove-btn w-full" (click)="removeDeduction(i)">Remove</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="action-btn add-btn" (click)="addDeduction()">Add Deduction</button>
+        </div>
+
+        <div class="modal-footer flex justify-end pt-4 border-t border-gray-200 mt-6 gap-3">
+          <button *ngIf="employeeToEdit" type="button" class="cancel-btn" (click)="cancelEdit()">Cancel</button>
+          <button type="submit" class="submit-btn" style="height: 40px !important;">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Limit Warning Popup -->
+  <div class="modal-overlay" *ngIf="showLimitPopup">
+    <div class="modal-content" style="max-width: 400px; text-align: center;">
+      <div class="modal-header" style="justify-content: center; border-bottom: none;">
+        <h4 style="color: #dc3545; font-weight: bold;">Limit Reached</h4>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 16px; color: #555;">{{ limitPopupMessage }}</p>
+      </div>
+      <div class="modal-footer" style="justify-content: center; border-top: none;">
+        <button class="submit-btn" (click)="showLimitPopup = false" style="width: 100px;">OK</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+```

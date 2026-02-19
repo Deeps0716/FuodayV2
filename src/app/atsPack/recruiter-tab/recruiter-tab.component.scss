@@ -1,0 +1,608 @@
+@use '../../../styles.scss' as *;
+
+// Responsive Variables
+$xs-min: 320px;
+$xs-max: 574px;
+$sm-min: 575px;
+$sm-max: 767px;
+$md-min: 768px;
+$md-max: 991px;
+$lg-min: 992px;
+$lg-max: 1199px;
+$xl-min: 1200px;
+$xl-max: 1399px;
+
+.admin-block {
+  .admin-dashboard {
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+
+      // Responsive for stats grid
+      @media (min-width: $xs-min) and (max-width: $xs-max) {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      @media (min-width: $sm-min) and (max-width: $sm-max) {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-bottom: 25px;
+      }
+
+      @media (min-width: $md-min) and (max-width: $md-max) {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+
+      @media (min-width: $lg-min) and (max-width: $lg-max) {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+
+      .card {
+        flex: 1;
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        color: #333;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 160px;
+        position: relative;
+
+        // Responsive for cards
+        @media (min-width: $xs-min) and (max-width: $xs-max) {
+          padding: 12px;
+          min-height: 130px;
+        }
+
+        @media (min-width: $sm-min) and (max-width: $sm-max) {
+          padding: 18px;
+          min-height: 150px;
+        }
+
+        @media (min-width: $md-min) and (max-width: $md-max) {
+          padding: 19px;
+        }
+
+        &.pink {
+          background-color: #ffe5ec;
+        }
+
+        &.blue {
+          background-color: #e1f5fe;
+        }
+
+        &.purple {
+          background-color: #ede7f6;
+        }
+
+        &.peach {
+          background-color: #ffebee;
+        }
+
+        h2 {
+          font-size: 20px;
+
+          // Responsive for card titles
+          @media (min-width: $xs-min) and (max-width: $xs-max) {
+            font-size: 13px !important;
+            padding-right: 35px;
+            display: block;
+            word-wrap: break-word;
+          }
+
+          @media (min-width: $sm-min) and (max-width: $sm-max) {
+            font-size: 18px;
+          }
+        }
+
+        h2.headlevel-three-normal {
+          margin: 0 0 15px 0;
+          font-size: 1.2rem;
+          font-weight: 600;
+          color: #333;
+
+          // Responsive for normal titles
+          @media (min-width: $xs-min) and (max-width: $xs-max) {
+            font-size: 14px !important;
+            margin: 0 0 10px 0;
+            padding-right: 35px;
+            display: block;
+            word-wrap: break-word;
+          }
+
+          @media (min-width: $sm-min) and (max-width: $sm-max) {
+            font-size: 1.1rem;
+            margin: 0 0 12px 0;
+          }
+        }
+
+        p {
+          margin: 5px 0;
+
+          // Responsive for card text
+          @media (min-width: $xs-min) and (max-width: $xs-max) {
+            font-size: 14px;
+          }
+        }
+
+        .per-span {
+          font-size: 14px;
+          color: green;
+
+          // Responsive for percentage span
+          @media (min-width: $xs-min) and (max-width: $xs-max) {
+            font-size: 12px;
+          }
+        }
+
+        .icon-round {
+          width: 50px;
+          height: 50px;
+          position: absolute;
+          background: #fff;
+          border-radius: 50px;
+          right: 20px;
+          top: 20px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          // Responsive for icons
+          @media (min-width: $xs-min) and (max-width: $xs-max) {
+            width: 32px;
+            height: 32px;
+            right: 10px;
+            top: 10px;
+
+            svg {
+              width: 18px !important;
+              height: 18px !important;
+            }
+          }
+
+          @media (min-width: $sm-min) and (max-width: $sm-max) {
+            width: 45px;
+            height: 45px;
+            right: 18px;
+            top: 18px;
+          }
+
+          .icon-col-prim {
+            fill: $primary-thikse-color;
+          }
+        }
+      }
+    }
+  }
+}
+
+select.form-control {
+  appearance: auto !important;
+  -webkit-appearance: auto !important;
+  -moz-appearance: auto !important;
+  background-image: none !important;
+}
+
+label span.text-danger {
+  color: red !important;
+  font-weight: bold;
+}
+
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+
+  // Responsive for popup overlay
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    padding: 10px;
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    padding: 15px;
+  }
+}
+
+.popup-content {
+  background: #ffffff;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 800px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  animation: slideIn 0.3s ease-out;
+
+  // Responsive for popup content
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    max-width: 95%;
+    border-radius: 6px;
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    max-width: 90%;
+  }
+
+  @media (min-width: $md-min) and (max-width: $md-max) {
+    max-width: 85%;
+  }
+}
+
+.modal-header,
+.popupHeader {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #e9ecef;
+
+  // Responsive for popup header
+  @media (max-width: $xs-max) {
+    padding: 0.7rem 1rem !important;
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    padding: 0.9rem 1.2rem;
+  }
+
+  .modal-title,
+  .headlevel-three,
+  h3,
+  h4 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #212529;
+    margin: 0;
+
+    // Responsive for popup header title
+    @media (max-width: $xs-max) {
+      font-size: 0.95rem !important;
+    }
+
+    @media (min-width: $sm-min) and (max-width: $sm-max) {
+      font-size: 1.1rem !important;
+    }
+  }
+}
+
+.closeicon {
+  background: #f1f1f1;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #888;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: all 0.2s ease;
+
+  // Responsive for close icon
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    width: 28px;
+    height: 28px;
+    font-size: 1rem;
+  }
+
+  &:hover {
+    background: #e0e0e0;
+    color: #333;
+    transform: scale(1.1);
+  }
+}
+
+.popup-body {
+  padding: 1.5rem;
+  overflow-y: auto;
+  max-height: 75vh;
+
+  // Responsive for popup body
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    padding: 1rem;
+    max-height: 70vh;
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    padding: 1.2rem;
+    max-height: 72vh;
+  }
+
+  .d-flex.justify-content-between.align-items-center.mb-3 {
+    @media (max-width: $xs-max) {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 15px !important;
+
+      .d-flex.align-items-center {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start !important;
+
+        label {
+          margin-bottom: 5px !important;
+        }
+
+        select {
+          max-width: 100% !important;
+          width: 100% !important;
+        }
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  }
+
+  .form-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 0.5rem;
+
+    // Responsive for form labels
+    @media (min-width: $xs-min) and (max-width: $xs-max) {
+      font-size: 0.85rem;
+    }
+  }
+
+  .form-control,
+  .form-select {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1rem;
+    color: #212529;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    // Responsive for form controls
+    @media (min-width: $xs-min) and (max-width: $xs-max) {
+      padding: 0.65rem;
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: $sm-min) and (max-width: $sm-max) {
+      padding: 0.7rem;
+      font-size: 0.95rem;
+    }
+
+    &:focus {
+      border-color: #0d6efd;
+      box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.2);
+      outline: none;
+    }
+  }
+
+  textarea.form-control {
+    resize: vertical;
+    min-height: 90px;
+
+    // Responsive for textarea
+    @media (min-width: $xs-min) and (max-width: $xs-max) {
+      min-height: 80px;
+    }
+  }
+
+  .form-select {
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23666%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-13%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2013l128%20128c3.6%203.6%207.8%205.4%2013%205.4s9.4-1.8%2013-5.4l128-128c3.6-3.6%205.4-7.8%205.4-13%200-5-1.8-9.4-5.4-13z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 0.65em auto;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    padding-right: 2.5rem;
+
+    // Responsive for select dropdown
+    @media (min-width: $xs-min) and (max-width: $xs-max) {
+      padding-right: 2.2rem;
+      background-position: right 0.65rem center;
+    }
+  }
+}
+
+.gradientBtn {
+  padding: 0.75rem 1.75rem;
+  border: none;
+  border-radius: 20px;
+  background: linear-gradient(45deg, #ff6b6b, #f06595);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &.small {
+    padding: 5px 12px !important;
+    font-size: 11px !important;
+  }
+
+  // Responsive for gradient button
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    padding: 5px 12px !important;
+    font-size: 11px !important;
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    padding: 0.65rem 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  &:hover {
+    opacity: 0.9;
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+  }
+}
+
+.btn-sm,
+.btn-primary,
+.btn-outline-primary,
+.btn-outline-danger {
+  @media (max-width: $sm-max) {
+    padding: 4px 10px !important;
+    font-size: 11px !important;
+  }
+}
+
+.d-flex.gap-2 {
+  @media (max-width: $xs-max) {
+    gap: 5px !important;
+  }
+}
+
+.manage-modal-width {
+  width: 800px !important;
+  max-width: 90vw !important;
+
+  // Responsive for modal width
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    width: 95vw !important;
+    max-width: 95vw !important;
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    width: 90vw !important;
+    max-width: 90vw !important;
+  }
+
+  @media (min-width: $md-min) and (max-width: $md-max) {
+    width: 85vw !important;
+    max-width: 85vw !important;
+  }
+}
+
+.round-entry {
+  position: relative;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+  padding-top: 30px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  background: #fdfdfd;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+  // Responsive for round entry
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    padding: 15px;
+    padding-top: 25px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+  }
+
+  @media (min-width: $sm-min) and (max-width: $sm-max) {
+    padding: 18px;
+    padding-top: 28px;
+  }
+
+  >div {
+    margin-bottom: 10px;
+
+    // Responsive for round entry divs
+    @media (min-width: $xs-min) and (max-width: $xs-max) {
+      margin-bottom: 8px;
+    }
+  }
+}
+
+.remove-round-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #f1f1f1;
+  border: 1px solid #ddd;
+  color: #888;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  font-weight: bold;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+
+  // Responsive for remove button
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    width: 24px;
+    height: 24px;
+    font-size: 1rem;
+    top: 8px;
+    right: 8px;
+  }
+
+  &:hover {
+    background: #dc3545;
+    color: white;
+    border-color: #c82333;
+  }
+}
+
+.add-round-container {
+  text-align: center;
+  margin-bottom: 20px;
+  padding-top: 10px;
+  border-top: 1px dashed #ccc;
+
+  // Responsive for add round container
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    margin-bottom: 15px;
+    padding-top: 8px;
+  }
+}
+
+select[disabled] {
+  background-color: #e9ecef;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.modal-body,
+.popup-body {
+
+  h2,
+  h3,
+  h4,
+  .headlevel-three {
+    @media (max-width: $xs-max) {
+      font-size: 1rem !important;
+      margin-bottom: 10px !important;
+    }
+  }
+}
+
+.modal-body label {
+  margin-bottom: 8px;
+  display: inline-block;
+
+  // Responsive for modal body labels
+  @media (min-width: $xs-min) and (max-width: $xs-max) {
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+  }
+}
+
+.dashboard-container {
+  padding: 20px;
+  box-sizing: border-box;
+}

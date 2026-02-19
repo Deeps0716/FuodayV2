@@ -1,0 +1,3533 @@
+@import "@ng-select/ng-select/themes/default.theme.css";
+// Basic Common Style
+
+* {
+  scrollbar-width: none;
+  scrollbar-color: transparent transparent;
+}
+
+// Responsive Media Query
+
+$xs-min: 320px;
+$xs-max: 574px;
+$sm-min: 576px;
+$sm-max: 767px;
+$md-min: 768px;
+$md-max: 991px;
+$lg-min: 992px;
+$lg-max: 1199px;
+$xl-min: 1200px;
+$xl-max: 1399px;
+
+body {
+  font-family: "Urbanist", sans-serif !important;
+  overscroll-behavior-x: none;
+}
+
+// New Fuoday Style
+
+$f-primary-color: #3fa2f6;
+$f-secondary-color: #ffffff;
+$f-ternary-color: #fafafa;
+$f-fourth-color: #f8f9fa;
+
+/* Normal Color */
+
+$f-delete-color: #ef4444;
+$f-deleteHover-color: #dc2626;
+
+/* Sub color */
+
+$f-sub_primary-color: #2f78ee;
+$f-sub_secondary-color: #27a376;
+$f-sub_ternary-color: #e03137;
+$f-sub_fourth-color: #f8f9fa;
+
+/* Text color */
+
+$f-text_primary-color: #111827;
+$f-text_secondary-color: #687588;
+$f-text_ternary-color: #e03137;
+$f-text_fourth-color: #f8f9fa;
+
+/* Sub Lite Colour */
+$f-sub_secondary_lite-color: #e7f7ef;
+$f-sub_avatar_lite-color: #e5e7eb;
+
+/* Border Color Variable */
+$f-primaryBorder-color: #f5f5f5;
+$f-secondaryBorder-color: #f2f4f7;
+$f-ternaryBorder-color: #e5e5e5;
+$f-fourthBorder-color: #f0f1f3;
+
+// Font Variable
+
+/*
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+*/
+
+$f-primary-font: "Inter", sans-serif;
+
+// End Fuoday Style
+
+// Gap Style
+
+.rw-gp-20px {
+  row-gap: 1.25rem;
+}
+
+// Space
+
+.rt-sp-5 {
+  margin-right: 5px;
+}
+
+// Icon-sizes
+
+.icon-16 {
+  width: 1rem;
+  height: 1rem;
+}
+
+.icon-18 {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.icon-20 {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.icon-28 {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.cusor-pointer {
+  cursor: pointer;
+}
+
+// Dont Remove
+
+.table> :not(caption)>*>* {
+  background: unset;
+  color: unset;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+
+  table {
+    min-width: 800px;
+    margin-bottom: 0;
+  }
+}
+
+.font-cap {
+  text-transform: capitalize;
+}
+
+.font-up {
+  text-transform: uppercase;
+}
+
+// Common Space
+
+.ml-3 {
+  margin-left: 3px;
+}
+
+// Common Style of Fuoday
+
+.nodata {
+  padding: 20px;
+  margin-bottom: 0;
+}
+
+// text-Colors
+
+$primary-thikse-color: #0046f3;
+$secondary-thikse-color-lite: #ebfaff;
+$danger-thikse-color: #dc3545;
+$white-color: #ffffff;
+$black-color: #111827;
+// Common Font Style
+
+$descFon-thikse-login: "Urbanist", sans-serif;
+$labelFont-thikse-login: "Urbanist", sans-serif;
+$headFont-thikse-login: "Urbanist", sans-serif;
+
+// thikse Light Theme
+$boxShadow-login-thikse-light: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px,
+  rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+
+// thikse BG Variable
+$logonbg-thikse-light: #002040;
+$loginGd-thikse-light: linear-gradient(131deg,
+    rgb(0, 0, 0) 2%,
+    rgb(15, 132, 245) 38%,
+    rgb(0, 0, 0) 100%);
+$theme-bg-light: #ffffff;
+$text-color-light: #111827;
+$gradient-colorMain-sbg-thikse-light: #111827;
+$gradient-colorMain-bg-thikse-light: linear-gradient(90deg,
+    #000 2%,
+    #0f84f5 38%,
+    #000);
+$gradient-colorSide-bg-thikse-light: linear-gradient(168deg,
+    #000 9%,
+    #0f84f5 51%,
+    #000);
+
+$gradient-cardMain-sbg-thikse-light: $primary-thikse-color;
+$gradient-cardMain-bg-thikse-light: linear-gradient(-60deg,
+    #d4f0ff,
+    #a6d7ff 15%,
+    #69b3ff 30%,
+    #77a8ed 45%,
+    #71adf1 60%,
+    #8bb5ef 75%,
+    #a6d7ff 90%,
+    #d4f0ff);
+
+$gradient-navTab-bg-thikse-light: linear-gradient(-60deg,
+    #d4f0ff,
+    #a6d7ff 15%,
+    #69b3ff 30%,
+    #3689ff 45%,
+    #1565c0 60%,
+    #3689ff 75%,
+    #a6d7ff 90%,
+    #d4f0ff);
+
+// thikse Border
+$border-navTab-thikse: 1px solid #bcd9ff;
+
+// thikse Box Shadow
+$boxShadow-navTab-thikse: 2px 2px 0.5em rgba(30, 80, 180, 0.45),
+  inset 1px 1px 0 rgba(255, 255, 255, 0.8),
+  inset -1px -1px 0 rgba(0, 0, 0, 0.2);
+
+// thikse Button Color
+
+$gradient-button-bg-thikse-light: radial-gradient(75% 50% at 50% 0%, #f6f4ff, transparent),
+  radial-gradient(75% 35% at 50% 85%, #4d2ff5, transparent);
+$gradient-button-boxShadow-thikse-light: inset 0 -2px 4px 1px rgb(17 55 231 / 60%),
+  inset 0 -4px 4px 1px #2f64f5,
+  inset 0 0 2px 1px rgba(255, 255, 255, 0.2),
+  0 1px 4px 1px rgb(17 67 231 / 20%),
+  0 1px 4px 1px rgba(0, 0, 0, 0.1);
+
+//thikse Dark Theme
+
+$theme-bg-dark: #000;
+$text-color-dark: #fff;
+$gradient-colorMain-sbg-thikse-dark: #000;
+$gradient-colorMain-bg-thikse-drak: linear-gradient(131deg,
+    #000 2%,
+    #f5840f 38%,
+    #000);
+$gradient-colorSide-bg-thikse-dark: linear-gradient(131deg,
+    #000 2%,
+    #f5840f 38%,
+    #000);
+$gradient-cardMain-sbg-thikse-dark: hsla(333, 100%, 53%, 1);
+$gradient-cardMain-bg-thikse-dark: linear-gradient(90deg,
+    hsla(333, 100%, 53%, 1) 0%,
+    hsla(33, 94%, 57%, 1) 100%);
+
+// All h2 Font style common
+$head-thikse-font2: "Urbanist", sans-serif;
+
+:root {
+  --primary-thikse: #{$primary-thikse-color};
+}
+
+// Background Color
+
+$navGd: linear-gradient(252deg,
+    rgba(18, 134, 245, 1) 0%,
+    rgba(233, 249, 255, 1) 100%);
+
+// Box-Shadow
+
+$boxShadow-2: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+
+$card-block-bg: #000;
+$card-block-bgm: linear-gradient(131deg, #ebebeb 2%, #0f84f582 38%, #0000003d);
+
+// Font-color
+
+$grayLow-color: #434343;
+$input-color: #b5b4b4;
+$input-lite-color: #ddd;
+
+// Cursor Style
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+// Light Theme Work
+
+.thikse {
+  &.light-theme {
+    font-family: $head-thikse-font2;
+    height: fit-content;
+    background-color: $theme-bg-light;
+    --primary: #{$primary-thikse-color};
+
+    .closeicon {
+      border-radius: 50px;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: $white-color;
+      border: 1px solid gray;
+      font-size: 16px;
+      transition: 0.7ms;
+      padding: unset;
+      font-family: $head-thikse-font2;
+      outline: none;
+
+      &:hover {
+        background: $danger-thikse-color;
+        color: $white-color;
+        border: unset;
+      }
+    }
+
+    .top-nav {
+      background: $gradient-colorMain-sbg-thikse-light;
+      background: $gradient-colorMain-bg-thikse-light;
+    }
+
+    .side-nav {
+      background: $gradient-colorMain-sbg-thikse-light;
+      background: $gradient-colorSide-bg-thikse-light;
+    }
+
+    .headlevel-one-w {
+      font-size: 1.9rem;
+      color: $white-color;
+      font-family: $head-thikse-font2;
+      font-weight: 600;
+
+      @media (min-width: $xs-min) and (max-width: $sm-max) {
+        font-size: 20px !important;
+        margin-bottom: 0 !important;
+      }
+    }
+
+    .headlevel-one-b {
+      font-size: 1.9rem;
+      color: $black-color;
+      font-family: $head-thikse-font2;
+      font-weight: 600;
+
+      @media (min-width: $xs-min) and (max-width: $sm-max) {
+        font-size: 20px !important;
+        margin-bottom: 0 !important;
+      }
+    }
+
+    // Common Style
+    .primary-color {
+      color: $primary-thikse-color !important;
+    }
+
+    .primary-bg {
+      background: $primary-thikse-color !important;
+    }
+
+    // HeadLevels
+
+    .headlevel-two {
+      color: $primary-thikse-color;
+    }
+
+    .scroll-height-500 {
+      max-height: 500px;
+      overflow: auto;
+    }
+
+    .headlevel-one-w {
+      font-size: 1.9rem;
+      color: $white-color;
+      font-family: $head-thikse-font2;
+      font-weight: 600;
+
+      @media (min-width: $xs-min) and (max-width: $sm-max) {
+        font-size: 20px !important;
+        margin-bottom: 0 !important;
+      }
+    }
+
+    .headlevel-one-b {
+      font-size: 1.9rem;
+      color: $text-color-light;
+      font-family: $head-thikse-font2;
+      font-weight: 600;
+
+      @media (min-width: $xs-min) and (max-width: $sm-max) {
+        font-size: 20px !important;
+        margin-bottom: 0 !important;
+      }
+    }
+
+    .headlevel-two {
+      font-size: 1.5rem;
+      color: $primary-thikse-color;
+      font-family: $head-thikse-font2;
+      font-weight: 700;
+
+      @media (min-width: $xs-min) and (max-width: $sm-max) {
+        font-size: 20px;
+      }
+    }
+
+    .headlevel-two-head {
+      font-size: 2rem;
+      color: $primary-thikse-color;
+      font-family: $head-thikse-font2;
+      font-weight: 700;
+
+      @media (min-width: $xs-min) and (max-width: $sm-max) {
+        font-size: 20px;
+      }
+    }
+
+    .headlevel-three-normal-white {
+      font-size: 1.25rem;
+      color: $white-color;
+      font-family: $head-thikse-font2;
+      font-weight: 600;
+
+      @media (min-width: $xs-min) and (max-width: $sm-max) {
+        font-size: 18px;
+      }
+    }
+
+    .headlevel-three-normal-black {
+      font-size: 1.25rem;
+      color: $black-color;
+      font-family: $head-thikse-font2;
+      font-weight: 600;
+
+      @media (min-width: $xs-min) and (max-width: $sm-max) {
+        font-size: 18px;
+      }
+    }
+
+    .headlevel-three-normal {
+      font-size: 1.25rem;
+      color: $text-color-light;
+      font-family: $head-thikse-font2;
+      font-weight: 600;
+
+      @media (min-width: $xs-min) and (max-width: $sm-max) {
+        font-size: 18px;
+      }
+    }
+
+    .headlevel-three {
+      font-size: 1.25rem;
+      color: $primary-thikse-color;
+      font-family: $head-thikse-font2;
+      font-weight: 600;
+
+      @media (min-width: $xs-min) and (max-width: $sm-max) {
+        font-size: 16px;
+      }
+    }
+
+    // Home Team , about
+
+    .logbadge {
+      background: $primary-thikse-color;
+      color: white;
+      padding: 0 5px;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    .headlevel-three-h {
+      padding: 0.625rem;
+      font-size: 1rem;
+      font-family: $head-thikse-font2;
+      text-align: left;
+      border-bottom: 1px solid;
+      margin-bottom: 0;
+    }
+
+    .box-title {
+      margin-bottom: 5px;
+      font-size: 1rem;
+      font-family: $head-thikse-font2;
+      text-align: left;
+
+      @media (min-width: $xs-min) and (max-width: $sm-max) {
+        text-align: left;
+      }
+    }
+
+    .box-title-small {
+      font-size: 0.875rem;
+      font-family: $head-thikse-font2;
+      margin-bottom: 0;
+    }
+
+    .box-title-gray {
+      font-size: 0.875rem;
+      font-family: $head-thikse-font2;
+      margin-bottom: 0;
+    }
+
+    // Home Style
+    .custom-tab {
+      .nav-link {
+        &.active {
+          box-shadow: $boxShadow-navTab-thikse;
+          border: $border-navTab-thikse;
+          background: $gradient-navTab-bg-thikse-light;
+        }
+      }
+    }
+
+    .top-links {
+      .top-btn {
+        &.active {
+          color: $primary-thikse-color !important;
+        }
+      }
+    }
+
+    .eventBlock {
+      .card-block {
+        &:hover {
+          box-shadow: 0px 10px 20px rgb(13 114 211 / 67%);
+        }
+      }
+
+      .headblock {
+        .eventicon {
+          span {
+            background: #3712f5;
+            background: linear-gradient(252deg,
+                rgb(18 56 245) 0%,
+                rgb(233, 249, 255) 100%);
+          }
+        }
+      }
+    }
+
+    .project-card {
+      .card-pro-body {
+        .smallhead {
+          color: $primary-thikse-color;
+        }
+
+        .small-main {
+          color: $primary-thikse-color;
+        }
+      }
+
+      .desc-last {
+        p {
+          color: $primary-thikse-color;
+        }
+      }
+    }
+
+    // Card Design Organization
+
+    .card-common-bg {
+      background: $gradient-cardMain-sbg-thikse-light;
+      background: $gradient-cardMain-bg-thikse-light;
+    }
+
+    .regonisation {
+      .reg-card {
+        background: $gradient-cardMain-sbg-thikse-light;
+        background: $gradient-cardMain-bg-thikse-light;
+        transition: 0.2s;
+
+        &:hover {
+          box-shadow: 9px 10px 20px rgba(13, 114, 211, 0.67);
+        }
+      }
+    }
+
+    .generalBlock {
+      .checkbox {
+        background: $gradient-cardMain-sbg-thikse-light;
+        background: $gradient-cardMain-bg-thikse-light;
+      }
+    }
+
+    .table-container {
+      table {
+        thead {
+          background-color: $primary-thikse-color;
+          color: $white-color;
+        }
+      }
+    }
+
+    .badge-cover {
+      .badge-site {
+        background: $primary-thikse-color;
+        border: 1px solid $primary-thikse-color;
+      }
+    }
+
+    .node-container {
+      .node-card {
+        background-color: $white-color;
+        border: 2px solid $primary-thikse-color;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+        &.has-children {
+          ::after {
+            background-color: $primary-thikse-color;
+          }
+
+          .toggler {
+            background: $primary-thikse-color;
+            border: 1px solid $white-color;
+            color: $white-color;
+
+            &::after {
+              background-color: $primary-thikse-color;
+            }
+          }
+        }
+      }
+
+      .profile-pic {
+        border: 3px solid $primary-thikse-color;
+      }
+
+      .children-list {
+        &::before {
+          background-color: $primary-thikse-color;
+        }
+
+        li {
+          &::before {
+            background-color: $primary-thikse-color;
+          }
+        }
+      }
+    }
+
+    // Management Tree
+    .tree-block {
+      .tree a {
+        border: 2px solid $primary-thikse-color;
+      }
+
+      .tree ul li:before,
+      .tree ul li:after {
+        content: "";
+        border-top: 1px solid $primary-thikse-color;
+      }
+
+      .tree ul li:after {
+        border-left: 1px solid $primary-thikse-color;
+      }
+
+      .tree ul li:last-child:before {
+        border-right: 1px solid $primary-thikse-color;
+      }
+
+      /* vertical line */
+      .tree ul ul:before {
+        border-left: 1px solid $primary-thikse-color;
+      }
+
+      /* box style */
+      .tree a {
+        border: 1px solid $primary-thikse-color;
+      }
+
+      .tree a img {
+        border: 2px solid $primary-thikse-color;
+      }
+    }
+
+    // Design new 2 -> Tree 2
+
+    .genealogy-tree li::before,
+    .genealogy-tree li::after {
+      border-top: 1px solid $primary-thikse-color;
+    }
+
+    .genealogy-tree li:last-child:before,
+    .genealogy-tree li:last-child::after {
+      border-top: 1px solid $primary-thikse-color;
+    }
+
+    .genealogy-tree li::after {
+      border-left: 1px solid $primary-thikse-color;
+    }
+
+    .genealogy-tree li:last-child::before {
+      border-right: 1px solid $primary-thikse-color;
+    }
+
+    .genealogy-tree ul ul::before {
+      border-left: 1px solid $primary-thikse-color;
+    }
+
+    .member-view-box {
+      border-color: $primary-thikse-color;
+    }
+
+    .member-image img {
+      border: 2px solid $primary-thikse-color;
+    }
+
+    // Profile
+
+    .profile-detBlock {
+      .card {
+        background: $secondary-thikse-color-lite;
+      }
+    }
+
+    .referral-box {
+      background: $primary-thikse-color;
+    }
+
+    .quote {
+      color: $primary-thikse-color;
+    }
+
+    .hover-change {
+      svg {
+        stroke: gray;
+      }
+
+      &:hover {
+        svg {
+          stroke: $primary-thikse-color;
+        }
+      }
+    }
+
+    // Attendance
+
+    .weather-card {
+      background: $secondary-thikse-color-lite;
+    }
+
+    .stats-card {
+      background: $secondary-thikse-color-lite;
+    }
+
+    .attend-sub {
+      svg {
+        fill: $primary-thikse-color;
+      }
+    }
+
+    .table-container {
+      background-color: white;
+      border-radius: 10px;
+      margin-bottom: 10px;
+
+      .pagination-wrapper {
+        display: flex;
+        justify-content: center;
+      }
+
+      .ngx-pagination {
+        margin-bottom: 0;
+
+        @media (min-width: $xs-min) and (max-width: $xs-max) {
+          padding-left: 0;
+        }
+
+        .current {
+          background: $primary-thikse-color;
+          color: $white-color;
+        }
+      }
+    }
+
+    // Time Tracker
+
+    .blue-slot {
+      background-color: $primary-thikse-color;
+      color: $white-color;
+    }
+
+    .leave-slot {
+      background-color: $danger-thikse-color;
+      color: $white-color;
+    }
+
+    .welhead {
+      color: $primary-thikse-color;
+    }
+
+    .time {
+      .time-box {
+        background: $primary-thikse-color;
+        color: $white-color;
+      }
+    }
+
+    // Shift Schedule Style
+
+    .calendar-container {
+      background: $white-color;
+
+      .calendar-header {
+        .header-content {
+          background: $gradient-cardMain-sbg-thikse-light;
+          background: $gradient-cardMain-bg-thikse-light;
+
+          // box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+          // border: 1px solid rgba(255, 255, 255, 0.2);
+          .nav-controls {
+            .nav-btn {
+              background: $primary-thikse-color;
+              color: white;
+              box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+
+              &:hover {
+                box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+              }
+            }
+          }
+        }
+      }
+
+      .error-message {
+        background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+        color: white;
+        box-shadow: 0 8px 24px rgba(255, 107, 107, 0.3);
+      }
+
+      .loading {
+        background: rgba(255, 255, 255, 0.95);
+
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+
+        .loading-spinner {
+          border: 4px solid rgba(102, 126, 234, 0.2);
+          border-top: 4px solid #667eea;
+        }
+
+        span {
+          color: #64748b;
+        }
+      }
+
+      .calendar-grid {
+        // background: rgba(255, 255, 255, 0.95);
+
+        // box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        // border: 1px solid rgba(255, 255, 255, 0.2);
+
+        .day-header {
+          background: $primary-thikse-color;
+          color: white;
+        }
+
+        .day-cell {
+          background: rgba(255, 255, 255, 0.8);
+
+          border: 1px solid rgba(226, 232, 240, 0.5);
+
+          &:hover {
+            background: rgba(255, 255, 255, 0.95);
+
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+          }
+
+          &.empty {
+            background: rgba(248, 250, 252, 0.3);
+          }
+
+          .day-content {
+            .day-number {
+              color: #1e293b;
+            }
+
+            .slot {
+              box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+              border: 1px solid rgba(255, 255, 255, 0.3);
+              backdrop-filter: blur(10px);
+
+              &:hover {
+                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+              }
+
+              .slot-header {
+                .status-indicator {
+                  &[data-status="scheduled"] {
+                    background: #3b82f6;
+                  }
+
+                  &[data-status="completed"] {
+                    background: #10b981;
+                  }
+
+                  &[data-status="pending"] {
+                    background: #f59e0b;
+                  }
+
+                  &[data-status="missed"] {
+                    background: #ef4444;
+                  }
+
+                  &[data-status="general"] {
+                    background: #8b5cf6;
+                  }
+                }
+              }
+
+              // Status-based gradient backgrounds
+              &.general-slot {
+                background: $primary-thikse-color;
+                color: white;
+              }
+
+              &.blue-slot {
+                background: linear-gradient(135deg,
+                    rgba(59, 130, 246, 0.9),
+                    rgba(37, 99, 235, 0.9));
+                color: white;
+              }
+
+              &.green-slot {
+                background: linear-gradient(135deg,
+                    rgba(16, 185, 129, 0.9),
+                    rgba(5, 150, 105, 0.9));
+                color: white;
+              }
+
+              &.red-slot {
+                background: linear-gradient(135deg,
+                    rgba(239, 68, 68, 0.9),
+                    rgba(220, 38, 38, 0.9));
+                color: white;
+              }
+
+              &.yellow-slot {
+                background: linear-gradient(135deg,
+                    rgba(245, 158, 11, 0.9),
+                    rgba(217, 119, 6, 0.9));
+                color: white;
+              }
+
+              &.holiday-slot {
+                background: green;
+                color: white;
+              }
+
+              &.leave-slot {
+                background: linear-gradient(135deg,
+                    rgba(107, 114, 128, 0.9),
+                    rgba(75, 85, 99, 0.9));
+                color: white;
+              }
+            }
+
+            .no-schedule {
+              color: #94a3b8;
+            }
+          }
+        }
+      }
+    }
+
+    // HR
+    .hr-box {
+      .card {
+        border: 1px solid #80808059;
+
+        .section-header {
+          background: $primary-thikse-color;
+          color: $white-color;
+        }
+      }
+    }
+
+    // Leave Block
+
+    .leave-blockSub {
+      .card {
+        background: $secondary-thikse-color-lite;
+      }
+    }
+
+    .cards {
+      .card {
+        flex: 1 1 300px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        background-color: #fff;
+        padding: 0;
+
+        .card-body {
+          padding: 0 !important;
+          max-height: 300px;
+          overflow: auto;
+        }
+      }
+    }
+
+    .leave-color {
+      stroke: $primary-thikse-color;
+    }
+
+    // Organizational
+
+    .organization-tab {
+      .industry-card {
+        background: $secondary-thikse-color-lite;
+      }
+    }
+
+    // Client
+
+    .businesspartner {
+      .mainBlock {
+        background: $secondary-thikse-color-lite;
+
+        @media (min-width: $sm-min) and (max-width: $sm-max) {
+          background: unset;
+        }
+
+        @media (min-width: $xs-min) and (max-width: $xs-max) {
+          background: unset;
+        }
+      }
+    }
+
+    .carousel-control-next-icon,
+    .carousel-control-prev-icon {
+      background-color: $primary-thikse-color;
+    }
+
+    // Feed
+    .task {
+      border-left: 3px solid $primary-thikse-color;
+      border-top-left-radius: unset;
+      border-bottom-left-radius: unset;
+
+      .task-badge {
+        border-radius: 10px;
+        color: $white-color;
+        background: $primary-thikse-color;
+        padding: 1px 5px;
+        font-size: 14px;
+      }
+    }
+
+    .box {
+      h2 {
+        color: $primary-thikse-color;
+      }
+    }
+
+    // Payslip
+
+    .employee-info-card {
+      .header {
+        background: $primary-thikse-color;
+        color: $white-color;
+      }
+    }
+
+    .net-pay-card {
+      .title {
+        color: $primary-thikse-color;
+      }
+
+      .amount {
+        color: $primary-thikse-color;
+      }
+
+      .days {
+        color: $primary-thikse-color;
+      }
+    }
+
+    .overviewall-block {
+      background: $secondary-thikse-color-lite;
+    }
+
+    // Performance
+
+    .cards {
+      .card {
+        background: $secondary-thikse-color-lite;
+      }
+    }
+
+    .progress-table {
+      th {
+        background: $primary-thikse-color;
+        color: $white-color;
+      }
+    }
+
+    .payable-table {
+      thead {
+        background: $primary-thikse-color;
+        color: $white-color;
+      }
+
+      tbody {
+        background: $secondary-thikse-color-lite;
+      }
+    }
+
+    .feedbackavatar-reply {
+      background-color: $primary-thikse-color;
+      color: $white-color;
+    }
+
+    .text-prim-color {
+      color: $primary-thikse-color;
+    }
+
+    .dateBadge {
+      background: $secondary-thikse-color-lite;
+      padding: 0 10px;
+      border-radius: 10px;
+    }
+
+    .popup-header {
+      .rateSlide-Block {
+        .rate-header {
+          .headerOverall {
+            background-color: $primary-thikse-color;
+          }
+        }
+      }
+    }
+
+    .feedPop-body {
+      padding: 16px;
+
+      .covered-allBlock {
+        .number {
+          background: $secondary-thikse-color-lite;
+        }
+      }
+    }
+
+    // Support
+
+    .section-title-blue {
+      color: $primary-thikse-color;
+    }
+
+    .assign-btn {
+      color: $primary-thikse-color;
+      background: none;
+      border: none;
+    }
+
+    .ticket-raise {
+      p {
+        font-size: 14px;
+
+        .ticket-color {
+          color: $primary-thikse-color;
+        }
+      }
+    }
+
+    // Common class
+
+    // Loading Indicator Styles
+    .loading-overlay {
+      position: fixed;
+      top: 75px;
+      left: 100px;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(255, 255, 255, 0.8);
+      z-index: 99999;
+      /* A very high z-index to ensure it's on top of everything */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      transition:
+        visibility 0s 0.5s,
+        opacity 0.5s linear;
+
+      @media (min-width: $xs-min) and (max-width: $md-max) {
+        left: 0;
+      }
+    }
+
+    .loading-overlay.visible {
+      visibility: visible;
+      opacity: 1;
+      transition-delay: 0s;
+    }
+
+    .loading-container {
+      position: relative;
+      width: 100px;
+      height: 100px;
+    }
+
+    .loading-image {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 70px;
+      height: 60px;
+      z-index: 2;
+      border-radius: 60%;
+    }
+
+    .circular-loader {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      border-top-color: $primary-thikse-color;
+      border-bottom-color: $primary-thikse-color;
+      animation: spin 1.5s linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .firstcap {
+      text-transform: capitalize;
+    }
+
+    // Backround Gradient
+
+    // Basics Class
+    // $nav-font:$head-thikse-font2;
+    .primary-font {
+      font-family: $head-thikse-font2;
+    }
+
+    // Fontcolor
+    .prime-color {
+      color: $primary-thikse-color;
+    }
+
+    // Description
+
+    .desc-one-w {
+      font-family: $head-thikse-font2;
+      font-size: 1.25rem;
+      color: $white-color;
+      margin-bottom: 0;
+      font-weight: 500;
+
+      @media (min-width: $xs-min) and (max-width: $sm-max) {
+        font-size: 15px !important;
+      }
+    }
+
+    .desc-one-b {
+      font-family: $head-thikse-font2;
+      font-size: 1.25rem;
+      color: $text-color-light;
+      margin-bottom: 0;
+      font-weight: 500;
+
+      @media (min-width: $xs-min) and (max-width: $sm-max) {
+        font-size: 15px !important;
+      }
+    }
+
+    .desc-one-ed {
+      font-family: $head-thikse-font2;
+      font-size: 1.1rem;
+      color: $text-color-light;
+      margin-bottom: 0;
+    }
+
+    // Name , emp , mail
+    .profile-name-w {
+      font-family: $head-thikse-font2;
+      font-size: 1.25rem;
+      color: $white-color;
+    }
+
+    .profile-name-b {
+      font-family: $head-thikse-font2;
+      font-size: 1.25rem;
+      color: $text-color-light;
+    }
+
+    .profile-popName-b {
+      font-family: $head-thikse-font2;
+      font-size: 1rem;
+      color: $text-color-light;
+    }
+
+    .profile-smfont-w {
+      font-family: $head-thikse-font2;
+      font-size: 1rem;
+      color: $white-color;
+    }
+
+    .profile-smfont-b {
+      font-family: $head-thikse-font2;
+      font-size: 1rem;
+      color: $text-color-light;
+    }
+
+    // Box Title
+
+    .box-head {
+      margin-bottom: 10px;
+      font-size: 1.125rem;
+      font-family: $head-thikse-font2;
+      color: #9b9b9c;
+    }
+
+    .box-sm-title {
+      font-size: 1.063rem;
+      font-family: $head-thikse-font2;
+      color: $primary-thikse-color;
+    }
+
+    .box-header {
+      background: $primary-thikse-color;
+      color: $white-color;
+      padding: 10px 15px;
+      border-radius: 5px 5px 0 0;
+      font-size: 1rem;
+    }
+
+    // Award
+
+    .award {
+      font-family: $head-thikse-font2;
+      font-size: 1.125rem;
+    }
+
+    // Btn Design
+
+    .gradientBtn {
+      border: 1px solid $primary-thikse-color;
+      border-radius: 50px;
+      padding: 8px 1rem;
+      min-width: 8em;
+      background-color: $primary-thikse-color;
+      background-image: $gradient-button-bg-thikse-light;
+      box-shadow: $gradient-button-boxShadow-thikse-light;
+      color: $white-color;
+      text-align: center;
+      text-shadow: 0 1px 1px $primary-thikse-color;
+      transition-property: border-color, transform, background-color;
+      transition-duration: 0.2s;
+      cursor: pointer;
+
+      &.custom {
+        display: flex;
+        gap: 10px;
+        align-content: center;
+        justify-content: center;
+        align-items: center;
+      }
+
+      span {
+        border-radius: 50px;
+        background: #fff;
+        width: 1.25rem;
+        height: 1.25rem;
+        display: flex;
+        justify-content: center;
+        align-content: center;
+        align-items: center;
+
+        svg {
+          width: 12px;
+          height: 12px;
+          fill: $primary-thikse-color;
+        }
+      }
+
+      &.small {
+        padding: 2px 5px;
+        font-size: 12px;
+      }
+
+      &.sm {
+        padding: 5px 1rem !important;
+        min-width: 6em !important;
+      }
+
+      &.linkunset {
+        text-decoration: unset;
+        padding: 5px 10px;
+      }
+    }
+
+    .cancel-btn {
+      border-radius: 50px;
+      padding: 8px 1rem;
+      min-width: 8em;
+      color: $white-color;
+      text-align: center;
+      transition-duration: 0.2s;
+      // sdfsdf
+      border: unset;
+      background: rgba(128, 128, 128, 0.431372549);
+      cursor: pointer;
+
+      &:hover {
+        background: #dc3545;
+        color: $white-color;
+      }
+
+      &.small {
+        padding: 2px 5px;
+        font-size: 12px;
+      }
+    }
+
+    .cancel-icon {
+      background-color: rgba(128, 128, 128, 0.431372549);
+      border: unset;
+      padding: 4px 10px;
+      border-radius: 5px;
+
+      svg {
+        fill: #000;
+        width: 18px;
+        height: 18px;
+      }
+
+      &:hover {
+        background: #dc3545;
+
+        svg {
+          fill: #fff;
+        }
+      }
+    }
+
+    .row-gap-15 {
+      row-gap: 15px;
+    }
+
+    .common-icon {
+      background-color: $primary-thikse-color;
+      border: unset;
+      padding: 4px 10px;
+      border-radius: 5px;
+
+      svg {
+        fill: #fff;
+        width: 18px;
+        height: 18px;
+      }
+    }
+
+    .remove-icon {
+      background: rgba(128, 128, 128, 0.431372549);
+      border: unset;
+      padding: 4px 10px;
+      border-radius: 5px;
+
+      svg {
+        fill: #fff;
+        width: 18px;
+        height: 18px;
+      }
+
+      &:hover {
+        background: #dc3545;
+
+        svg {
+          fill: #fff;
+        }
+      }
+    }
+
+    .button {
+      cursor: pointer;
+    }
+
+    .ternary-btn {
+      border-radius: 4px;
+      padding: 2px 10px;
+      background: #ccc;
+      border: unset;
+      transition: 0.7ms;
+
+      &:hover {
+        background: #7373f07d;
+      }
+    }
+
+    // Common Width
+
+    .width-100px {
+      width: 100px;
+    }
+
+    // Common class
+
+    .pre-wrap-100 {
+      width: 150px;
+      white-space: pre-wrap;
+    }
+
+    // Common table
+
+    .common-table {
+      width: 100%;
+
+      @media (min-width: $xs-min) and (max-width: $xs-max) {
+        scroll-behavior: auto;
+        overflow: auto;
+      }
+
+      thead {
+        background-color: $primary-thikse-color;
+        color: $white-color;
+      }
+
+      th {
+        color: $white-color;
+        padding: 10px;
+        font-weight: 500;
+        white-space: nowrap;
+
+        @media (min-width: $xs-min) and (max-width: $xs-max) {
+          white-space: nowrap;
+        }
+      }
+
+      th.wrap-unset {
+        white-space: normal !important;
+        word-break: break-word;
+      }
+
+      td {
+        padding: 12px 10px;
+        border-bottom: 1px solid #e5e7eb;
+        white-space: nowrap;
+
+        @media (min-width: $xs-min) and (max-width: $xs-max) {
+          white-space: nowrap;
+        }
+      }
+
+      td.wrap-unset {
+        white-space: normal !important;
+        word-break: break-word;
+      }
+    }
+
+    // Custom Scroll Bar
+
+    .custom-scroll-1 {
+      &::-webkit-scrollbar {
+        width: 3px;
+      }
+
+      /* Track */
+      &::-webkit-scrollbar-track {
+        background: #8192f4;
+      }
+
+      /* Handle */
+      &::-webkit-scrollbar-thumb {
+        background: #072aee;
+        border-radius: 10px;
+      }
+
+      /* Handle on hover */
+      &::-webkit-scrollbar-thumb:hover {
+        background: #555;
+      }
+    }
+
+    // Table Scroll
+
+    .scroll-container {
+      width: 100%;
+      // max-height: 300px;
+      overflow-y: hidden;
+      overflow-x: auto;
+
+      /* Chrome, Edge, Safari */
+      &::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 4px;
+
+        &:hover {
+          background: #555;
+        }
+      }
+    }
+
+    /* Firefox */
+    .scroll-container {
+      scrollbar-width: thin;
+      scrollbar-color: #888 #f1f1f1;
+    }
+
+    .font-weight-600 {
+      font-weight: 600;
+    }
+
+    .font-size-16 {
+      font-size: 16px;
+    }
+
+    .btn-gruop-gap {
+      display: flex;
+      column-gap: 10px;
+      justify-content: center;
+    }
+
+    // Font-weight
+
+    .font-weight-600 {
+      font-weight: 600;
+    }
+
+    // Input Focus style
+
+    input {
+      &:focus {
+        border: 1px solid $primary-thikse-color !important;
+        box-shadow: unset !important;
+      }
+    }
+
+    textarea {
+      &:focus {
+        border: 1px solid $primary-thikse-color !important;
+        box-shadow: unset !important;
+      }
+    }
+
+    // icon-size
+
+    .icon-24 {
+      width: 24px;
+      height: 24px;
+    }
+
+    // icon color
+
+    .icon-col-prim {
+      fill: $primary-thikse-color;
+    }
+
+    // Border-radius common style
+
+    .br-5 {
+      border-radius: 5px;
+    }
+
+    // Multi-select styling
+    select[multiple] {
+      option {
+        &:checked {
+          background-color: unset !important;
+          color: $primary-thikse-color;
+        }
+
+        &:hover {
+          color: $primary-thikse-color;
+        }
+      }
+    }
+
+    select:-internal-list-box option:checked {
+      background-color: unset;
+    }
+
+    // Common Class
+
+    .custom-successMessage {
+      color: green;
+    }
+
+    // Input common  styles
+
+    .font-weight-700 {
+      font-weight: 700 !important;
+    }
+
+    .font-size-16px {
+      font-size: 16px;
+    }
+
+    .input-basic {
+      border: 1px solid #767676;
+      outline: unset;
+      border-radius: 5px;
+
+      &:focus {
+        border: 1px solid $primary-thikse-color;
+      }
+    }
+
+    .input-date {
+      border: 1px solid #767676;
+      outline: unset;
+      border-radius: 5px;
+      width: 180px;
+      padding: 2px;
+
+      &:focus {
+        border: 1px solid $primary-thikse-color;
+      }
+    }
+
+    // Table Common Style
+
+    .table-container {
+      .pagination-wrapper {
+        display: flex;
+        justify-content: center;
+      }
+    }
+
+    // Badge Warning Block
+    .warning-block {
+      padding: 5px 10px;
+      margin: 20px;
+      background-color: #dc3545;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      p {
+        margin-bottom: 0;
+        color: $white-color;
+      }
+    }
+
+    .error-block {
+      padding: 5px 10px;
+      margin: 20px;
+      background-color: #dc3545;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      p {
+        margin-bottom: 0;
+        color: $white-color;
+      }
+    }
+
+    .geo-badge {
+      background: $primary-thikse-color;
+      color: $white-color;
+
+      .geo-line {
+        &.small {
+          color: rgb(229 229 229);
+        }
+      }
+    }
+
+    // Common Style
+
+    .geo-text {
+      text-transform: capitalize;
+      font-size: 15px;
+    }
+
+    .status-remote {
+      padding: 0 10px;
+      background: #dc3545;
+      font-weight: 500;
+      border-radius: 5px;
+      color: #fff;
+    }
+
+    .status-onsite {
+      padding: 0 10px;
+      background: #198754;
+      font-weight: 500;
+      border-radius: 5px;
+      color: #fff;
+    }
+  }
+}
+
+// AREG Only Use this style
+
+// Common Font Style
+
+$descFon-areg-login: "Rajdhani", sans-serif;
+$labelFont-areg-login: "Rajdhani", sans-serif;
+$headFont-areg-login: "Rajdhani", sans-serif;
+
+// AREG Light Theme
+$boxShadow-login-areg-light: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px,
+  rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+
+// AREG BG Variable
+$logonbg-areg-light: #002040;
+$loginGd-areg-light: linear-gradient(131deg,
+    rgb(0, 0, 0) 2%,
+    rgb(15, 132, 245) 38%,
+    rgb(0, 0, 0) 100%);
+$theme-bg-light: #ffffff;
+$text-color-light: #000;
+$gradient-colorMain-sbg-areg-light: hsla(333, 100%, 53%, 1);
+$gradient-colorMain-bg-areg-light: linear-gradient(131deg,
+    #272626 16%,
+    #ebce98 39%,
+    #c95401);
+$gradient-colorSide-bg-areg-light: linear-gradient(163deg,
+    #272626 14%,
+    #ebce98 39%,
+    #c95401);
+
+$gradient-cardMain-sbg-areg-light: #f47c20;
+$gradient-cardMain-bg-areg-light: linear-gradient(131deg,
+    #f1b869 2%,
+    rgba(245, 100, 15, 0.5098039216) 38%,
+    rgb(227 136 56 / 24%));
+
+$gradient-navTab-bg-areg-light: linear-gradient(-60deg,
+    #fff1d4,
+    #ffe4a6 15%,
+    #ffbc69 30%,
+    #ffba36 45%,
+    #c08315 60%,
+    #ffa436 75%,
+    #ffe4a6 90%,
+    #ffe6d4);
+
+// AREG Border
+$border-navTab-areg: 1px solid #ffe0bc;
+
+// AREG Box Shadow
+$boxShadow-navTab-areg: 2px 2px 0.5em rgb(180 138 30 / 45%),
+  inset 1px 1px 0 rgba(255, 255, 255, 0.8),
+  inset -1px -1px 0 rgba(0, 0, 0, 0.2);
+
+// AREG Button Color
+
+$gradient-button-bg-areg-light: radial-gradient(75% 50% at 50% 0%, #fffaf4, transparent),
+  radial-gradient(75% 35% at 50% 85%, #f5922f, transparent);
+$gradient-button-boxShadow-areg-light: inset 0 -2px 4px 1px rgb(231 124 17 / 60%),
+  inset 0 -4px 4px 1px #f59b2f,
+  inset 0 0 2px 1px rgba(255, 255, 255, 0.2),
+  0 1px 4px 1px rgb(231 102 17 / 20%),
+  0 1px 4px 1px rgba(0, 0, 0, 0.1);
+
+//AREG Dark Theme
+
+$theme-bg-dark: #000;
+$text-color-dark: #fff;
+$gradient-colorMain-sbg-areg-dark: #000;
+$gradient-colorMain-bg-areg-drak: linear-gradient(131deg,
+    #000 2%,
+    #f5840f 38%,
+    #000);
+$gradient-colorSide-bg-areg-dark: linear-gradient(131deg,
+    #000 2%,
+    #f5840f 38%,
+    #000);
+$gradient-cardMain-sbg-areg-dark: hsla(333, 100%, 53%, 1);
+$gradient-cardMain-bg-areg-dark: linear-gradient(90deg,
+    hsla(333, 100%, 53%, 1) 0%,
+    hsla(33, 94%, 57%, 1) 100%);
+
+// All h2 Font style common
+$head-areg-font2: "Rajdhani", sans-serif;
+
+// text-Colors
+
+$primary-areg-color: #f47c20;
+$secondary-areg-color-lite: #fef2ea;
+$danger-areg-color: #dc3545;
+$white-color: #ffffff;
+
+:root {
+  --primary-areg: #{$primary-areg-color};
+}
+
+// Background Color
+
+$navGd: linear-gradient(252deg,
+    rgba(18, 134, 245, 1) 0%,
+    rgba(233, 249, 255, 1) 100%);
+
+// Box-Shadow
+
+$boxShadow-2: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+
+$card-block-bg: #000;
+$card-block-bgm: linear-gradient(131deg, #ebebeb 2%, #0f84f582 38%, #0000003d);
+
+// Font-color
+
+$grayLow-color: #434343;
+$input-color: #b5b4b4;
+
+// Cursor Style
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+// Light Theme Work
+
+.ar {
+  &.light-theme {
+    font-family: $head-areg-font2 !important;
+    height: fit-content;
+    background-color: $theme-bg-light;
+    --primary-areg: #{$primary-areg-color};
+
+    .closeicon {
+      border-radius: 50px;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: $white-color;
+      border: 1px solid gray;
+      font-size: 16px;
+      transition: 0.7ms;
+      padding: unset;
+      font-family: $head-areg-font2;
+      outline: none;
+
+      &:hover {
+        background: $danger-areg-color;
+        color: $white-color;
+        border: unset;
+      }
+    }
+
+    .top-nav {
+      background: $gradient-colorMain-sbg-areg-light;
+      background: $gradient-colorMain-bg-areg-light;
+    }
+
+    .side-nav {
+      background: $gradient-colorMain-sbg-areg-light;
+      background: $gradient-colorSide-bg-areg-light;
+    }
+
+    .headlevel-one-w {
+      font-size: 1.9rem;
+      color: $white-color;
+      font-family: $head-areg-font2;
+      font-weight: 600;
+    }
+
+    // Common Style
+    .primary-color {
+      color: $primary-areg-color !important;
+    }
+
+    .primary-bg {
+      background: $primary-areg-color !important;
+    }
+
+    .scroll-height-500 {
+      max-height: 500px;
+      overflow: auto;
+    }
+
+    // HeadLevels
+
+    .headlevel-two {
+      color: $primary-areg-color;
+    }
+
+    .headlevel-one-w {
+      font-size: 1.9rem;
+      color: $white-color;
+      font-family: $head-areg-font2;
+      font-weight: 600;
+
+      @media (min-width: $xs-min) and (max-width: $sm-max) {
+        font-size: 20px !important;
+        margin-bottom: 0 !important;
+      }
+    }
+
+    .headlevel-one-b {
+      font-size: 1.9rem;
+      color: $text-color-light;
+      font-family: $head-areg-font2;
+      font-weight: 600;
+
+      @media (min-width: $xs-min) and (max-width: $sm-max) {
+        font-size: 20px !important;
+        margin-bottom: 0 !important;
+      }
+    }
+
+    .headlevel-two {
+      font-size: 1.5rem;
+      color: $primary-areg-color;
+      font-family: $head-areg-font2;
+      font-weight: 700;
+
+      @media (min-width: $xs-min) and (max-width: $sm-max) {
+        font-size: 20px;
+      }
+    }
+
+    .headlevel-two-head {
+      font-size: 2rem;
+      color: $primary-areg-color;
+      font-family: $head-areg-font2;
+      font-weight: 700;
+
+      @media (min-width: $xs-min) and (max-width: $sm-max) {
+        font-size: 20px;
+      }
+    }
+
+    .headlevel-three-normal-white {
+      font-size: 1.25rem;
+      color: $white-color;
+      font-family: $head-areg-font2;
+      font-weight: 600;
+
+      @media (min-width: $xs-min) and (max-width: $sm-max) {
+        font-size: 18px;
+      }
+    }
+
+    .headlevel-three-normal-black {
+      font-size: 1.25rem;
+      color: $black-color;
+      font-family: $head-areg-font2;
+      font-weight: 600;
+
+      @media (min-width: $xs-min) and (max-width: $sm-max) {
+        font-size: 18px;
+      }
+    }
+
+    .headlevel-three-normal {
+      font-size: 1.25rem;
+      color: $text-color-light;
+      font-family: $head-areg-font2;
+      font-weight: 600;
+
+      @media (min-width: $xs-min) and (max-width: $sm-max) {
+        font-size: 18px;
+      }
+    }
+
+    .headlevel-three {
+      font-size: 1.25rem;
+      color: $primary-areg-color;
+      font-family: $head-areg-font2;
+      font-weight: 600;
+
+      @media (min-width: $xs-min) and (max-width: $sm-max) {
+        font-size: 16px;
+      }
+    }
+
+    // Home Team , about
+    .logbadge {
+      background: $primary-areg-color;
+      color: white;
+      padding: 0 5px;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    .headlevel-three-h {
+      padding: 0.625rem;
+      font-size: 1rem;
+      font-family: $head-areg-font2;
+      text-align: left;
+      border-bottom: 1px solid;
+      margin-bottom: 0;
+    }
+
+    .box-title {
+      margin-bottom: 5px;
+      font-size: 1rem;
+      font-family: $head-areg-font2;
+
+      @media (min-width: $xs-min) and (max-width: $sm-max) {
+        text-align: left;
+      }
+    }
+
+    .box-title-small {
+      font-size: 0.875rem;
+      font-family: $head-areg-font2;
+      margin-bottom: 0;
+    }
+
+    .box-title-gray {
+      font-size: 0.875rem;
+      font-family: $head-areg-font2;
+      margin-bottom: 0;
+    }
+
+    // Home Style
+    .custom-tab {
+      .nav-link {
+        &.active {
+          box-shadow: $boxShadow-navTab-areg;
+          border: $border-navTab-areg;
+          background: $gradient-navTab-bg-areg-light;
+        }
+      }
+    }
+
+    .top-links {
+      .top-btn {
+        &.active {
+          color: $primary-areg-color !important;
+        }
+      }
+    }
+
+    .eventBlock {
+      .card-block {
+        &:hover {
+          box-shadow: 0px 10px 20px rgb(211 134 13 / 67%);
+        }
+      }
+
+      .headblock {
+        .eventicon {
+          span {
+            background: #f57012;
+            background: linear-gradient(252deg,
+                rgb(245 144 18) 0%,
+                rgb(233, 249, 255) 100%);
+          }
+        }
+      }
+    }
+
+    .project-card {
+      .card-pro-body {
+        .smallhead {
+          color: $primary-areg-color;
+        }
+
+        .small-main {
+          color: $primary-areg-color;
+        }
+      }
+
+      .desc-last {
+        p {
+          color: $primary-areg-color;
+        }
+      }
+    }
+
+    // Card Design Organization
+
+    .card-common-bg {
+      background: $gradient-cardMain-sbg-areg-light;
+      background: $gradient-cardMain-bg-areg-light;
+    }
+
+    .regonisation {
+      .reg-card {
+        background: $gradient-cardMain-sbg-areg-light;
+        background: $gradient-cardMain-bg-areg-light;
+      }
+    }
+
+    .generalBlock {
+      .checkbox {
+        background: $gradient-cardMain-sbg-areg-light;
+        background: $gradient-cardMain-bg-areg-light;
+      }
+    }
+
+    .table-container {
+      table {
+        thead {
+          background-color: $primary-areg-color;
+          color: $white-color;
+        }
+      }
+    }
+
+    .badge-cover {
+      .badge-site {
+        background: $primary-areg-color;
+        border: 1px solid $primary-areg-color;
+      }
+    }
+
+    .node-container {
+      .node-card {
+        background-color: $white-color;
+        border: 2px solid $primary-areg-color;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+        &.has-children {
+          ::after {
+            background-color: $primary-areg-color;
+          }
+
+          .toggler {
+            background: $primary-areg-color;
+            border: 1px solid $white-color;
+            color: $white-color;
+
+            &::after {
+              background-color: $primary-areg-color;
+            }
+          }
+        }
+      }
+
+      .profile-pic {
+        border: 3px solid $primary-areg-color;
+      }
+
+      .children-list {
+        &::before {
+          background-color: $primary-areg-color;
+        }
+
+        li {
+          &::before {
+            background-color: $primary-areg-color;
+          }
+        }
+      }
+    }
+
+    // Management Tree
+    .tree-block {
+      .tree a {
+        border: 2px solid $primary-areg-color;
+      }
+
+      .tree ul li:before,
+      .tree ul li:after {
+        content: "";
+        border-top: 1px solid $primary-areg-color;
+      }
+
+      .tree ul li:after {
+        border-left: 1px solid $primary-areg-color;
+      }
+
+      .tree ul li:last-child:before {
+        border-right: 1px solid $primary-areg-color;
+      }
+
+      /* vertical line */
+      .tree ul ul:before {
+        border-left: 1px solid $primary-areg-color;
+      }
+
+      /* box style */
+      .tree a {
+        border: 1px solid $primary-areg-color;
+      }
+
+      .tree a img {
+        border: 2px solid $primary-areg-color;
+      }
+    }
+
+    // Design new 2 -> Tree 2
+
+    .genealogy-tree li::before,
+    .genealogy-tree li::after {
+      border-top: 1px solid $primary-areg-color;
+    }
+
+    .genealogy-tree li:last-child:before,
+    .genealogy-tree li:last-child::after {
+      border-top: 1px solid $primary-areg-color;
+    }
+
+    .genealogy-tree li::after {
+      border-left: 1px solid $primary-areg-color;
+    }
+
+    .genealogy-tree li:last-child::before {
+      border-right: 1px solid $primary-areg-color;
+    }
+
+    .genealogy-tree ul ul::before {
+      border-left: 1px solid $primary-areg-color;
+    }
+
+    .member-view-box {
+      border-color: $primary-areg-color;
+    }
+
+    .member-image img {
+      border: 2px solid $primary-areg-color;
+    }
+
+    // Profile
+
+    .profile-detBlock {
+      .card {
+        background: #fef2ea;
+      }
+    }
+
+    .referral-box {
+      background: $primary-areg-color;
+    }
+
+    .quote {
+      color: $primary-areg-color;
+    }
+
+    .hover-change {
+      svg {
+        stroke: gray;
+      }
+
+      &:hover {
+        svg {
+          stroke: $primary-areg-color;
+        }
+      }
+    }
+
+    // Attendance
+
+    .weather-card {
+      background: $secondary-areg-color-lite;
+    }
+
+    .stats-card {
+      background: $secondary-areg-color-lite;
+    }
+
+    .attend-sub {
+      svg {
+        fill: $primary-areg-color;
+      }
+    }
+
+    .table-container {
+      background-color: white;
+      border-radius: 10px;
+      margin-bottom: 10px;
+
+      .pagination-wrapper {
+        display: flex;
+        justify-content: center;
+      }
+
+      .ngx-pagination {
+        .current {
+          background: $primary-areg-color;
+          color: $white-color;
+        }
+      }
+    }
+
+    // Time Tracker
+
+    .blue-slot {
+      background-color: $primary-areg-color;
+      color: $white-color;
+    }
+
+    .leave-slot {
+      background-color: $danger-areg-color;
+      color: $white-color;
+    }
+
+    .welhead {
+      color: $primary-areg-color;
+    }
+
+    .time {
+      .time-box {
+        background: $primary-areg-color;
+        color: $white-color;
+      }
+    }
+
+    // Shift Schedule Style
+
+    .calendar-container {
+      background: $white-color;
+
+      .calendar-header {
+        .header-content {
+          background: $gradient-cardMain-sbg-areg-light;
+          background: $gradient-cardMain-bg-areg-light;
+
+          // box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+          // border: 1px solid rgba(255, 255, 255, 0.2);
+          .nav-controls {
+            .nav-btn {
+              background: $primary-areg-color;
+              color: white;
+              box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+
+              &:hover {
+                box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+              }
+            }
+          }
+        }
+      }
+
+      .error-message {
+        background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+        color: white;
+        box-shadow: 0 8px 24px rgba(255, 107, 107, 0.3);
+      }
+
+      .loading {
+        background: rgba(255, 255, 255, 0.95);
+
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+
+        .loading-spinner {
+          border: 4px solid rgba(102, 126, 234, 0.2);
+          border-top: 4px solid #667eea;
+        }
+
+        span {
+          color: #64748b;
+        }
+      }
+
+      .calendar-grid {
+        // background: rgba(255, 255, 255, 0.95);
+
+        // box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        // border: 1px solid rgba(255, 255, 255, 0.2);
+
+        .day-header {
+          background: $primary-areg-color;
+          color: white;
+        }
+
+        .day-cell {
+          background: rgba(255, 255, 255, 0.8);
+
+          border: 1px solid rgba(226, 232, 240, 0.5);
+
+          &:hover {
+            background: rgba(255, 255, 255, 0.95);
+
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+          }
+
+          &.empty {
+            background: rgba(248, 250, 252, 0.3);
+          }
+
+          .day-content {
+            .day-number {
+              color: #1e293b;
+            }
+
+            .slot {
+              box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+              border: 1px solid rgba(255, 255, 255, 0.3);
+              backdrop-filter: blur(10px);
+
+              &:hover {
+                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+              }
+
+              .slot-header {
+                .status-indicator {
+                  &[data-status="scheduled"] {
+                    background: #3b82f6;
+                  }
+
+                  &[data-status="completed"] {
+                    background: #10b981;
+                  }
+
+                  &[data-status="pending"] {
+                    background: #f59e0b;
+                  }
+
+                  &[data-status="missed"] {
+                    background: #ef4444;
+                  }
+
+                  &[data-status="general"] {
+                    background: #8b5cf6;
+                  }
+                }
+              }
+
+              // Status-based gradient backgrounds
+              &.general-slot {
+                background: $primary-areg-color;
+                color: white;
+              }
+
+              &.blue-slot {
+                background: linear-gradient(135deg,
+                    rgba(59, 130, 246, 0.9),
+                    rgba(37, 99, 235, 0.9));
+                color: white;
+              }
+
+              &.green-slot {
+                background: linear-gradient(135deg,
+                    rgba(16, 185, 129, 0.9),
+                    rgba(5, 150, 105, 0.9));
+                color: white;
+              }
+
+              &.red-slot {
+                background: linear-gradient(135deg,
+                    rgba(239, 68, 68, 0.9),
+                    rgba(220, 38, 38, 0.9));
+                color: white;
+              }
+
+              &.yellow-slot {
+                background: linear-gradient(135deg,
+                    rgba(245, 158, 11, 0.9),
+                    rgba(217, 119, 6, 0.9));
+                color: white;
+              }
+
+              &.holiday-slot {
+                background: green;
+                color: white;
+              }
+
+              &.leave-slot {
+                background: linear-gradient(135deg,
+                    rgba(107, 114, 128, 0.9),
+                    rgba(75, 85, 99, 0.9));
+                color: white;
+              }
+            }
+
+            .no-schedule {
+              color: #94a3b8;
+            }
+          }
+        }
+      }
+    }
+
+    // HR
+    .hr-box {
+      .card {
+        border: 1px solid #80808059;
+
+        .section-header {
+          background: $primary-areg-color;
+          color: $white-color;
+        }
+      }
+    }
+
+    // Leave Block
+
+    .leave-blockSub {
+      .card {
+        background: $secondary-areg-color-lite;
+      }
+    }
+
+    .cards {
+      .card {
+        flex: 1 1 300px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        background-color: #fff;
+        padding: 0;
+
+        .card-body {
+          padding: 0 !important;
+          max-height: 300px;
+          overflow: auto;
+        }
+      }
+    }
+
+    .leave-color {
+      stroke: $primary-areg-color;
+    }
+
+    // Organizational
+
+    .organization-tab {
+      .industry-card {
+        background: $secondary-areg-color-lite;
+      }
+    }
+
+    // Client
+
+    .businesspartner {
+      .mainBlock {
+        background: $secondary-areg-color-lite;
+
+        @media (min-width: $sm-min) and (max-width: $sm-max) {
+          background: unset;
+        }
+
+        @media (min-width: $xs-min) and (max-width: $xs-max) {
+          background: unset;
+        }
+      }
+    }
+
+    .carousel-control-next-icon,
+    .carousel-control-prev-icon {
+      background-color: $primary-areg-color;
+    }
+
+    // Feed
+    .task {
+      border-left: 3px solid $primary-areg-color;
+      border-top-left-radius: unset;
+      border-bottom-left-radius: unset;
+
+      .task-badge {
+        border-radius: 10px;
+        color: $white-color;
+        background: $primary-areg-color;
+        padding: 1px 5px;
+        font-size: 14px;
+      }
+    }
+
+    .box {
+      h2 {
+        color: $primary-areg-color;
+      }
+    }
+
+    // Payslip
+
+    .employee-info-card {
+      .header {
+        background: $primary-areg-color;
+        color: $white-color;
+      }
+    }
+
+    .net-pay-card {
+      .title {
+        color: #e38000;
+      }
+
+      .amount {
+        color: $primary-areg-color;
+      }
+
+      .days {
+        color: #e38000;
+      }
+    }
+
+    .overviewall-block {
+      background: $secondary-areg-color-lite;
+    }
+
+    // Performance
+
+    .cards {
+      .card {
+        background: $secondary-areg-color-lite;
+      }
+    }
+
+    .progress-table {
+      th {
+        background: $primary-areg-color;
+        color: $white-color;
+      }
+    }
+
+    .payable-table {
+      thead {
+        background: $primary-areg-color;
+        color: $white-color;
+      }
+
+      tbody {
+        background: $secondary-areg-color-lite;
+      }
+    }
+
+    .feedbackavatar-reply {
+      background-color: $primary-areg-color;
+      color: $white-color;
+    }
+
+    .text-prim-color {
+      color: $primary-areg-color;
+    }
+
+    .dateBadge {
+      background: $secondary-areg-color-lite;
+      padding: 0 10px;
+      border-radius: 10px;
+    }
+
+    .popup-header {
+      .rateSlide-Block {
+        .rate-header {
+          .headerOverall {
+            background-color: $primary-areg-color;
+          }
+        }
+      }
+    }
+
+    .feedPop-body {
+      padding: 16px;
+
+      .covered-allBlock {
+        .number {
+          background: $secondary-areg-color-lite;
+        }
+      }
+    }
+
+    // Support
+
+    .section-title-blue {
+      color: $primary-areg-color;
+    }
+
+    .assign-btn {
+      color: $primary-areg-color;
+      background: none;
+      border: none;
+    }
+
+    .ticket-raise {
+      p {
+        font-size: 14px;
+
+        .ticket-color {
+          color: $primary-areg-color;
+        }
+      }
+    }
+
+    .firstcap {
+      text-transform: capitalize;
+    }
+
+    // Backround Gradient
+
+    // Basics Class
+    // $nav-font:$head-areg-font2;
+    .primary-font {
+      font-family: $head-areg-font2;
+    }
+
+    // Fontcolor
+    .prime-color {
+      color: $primary-areg-color;
+    }
+
+    // Description
+
+    .desc-one-w {
+      font-family: $head-areg-font2;
+      font-size: 1.25rem;
+      color: $white-color;
+      margin-bottom: 0;
+
+      @media (min-width: $xs-min) and (max-width: $sm-max) {
+        font-size: 15px !important;
+      }
+    }
+
+    .desc-one-b {
+      font-family: $head-areg-font2;
+      font-size: 1.25rem;
+      color: $text-color-light;
+      margin-bottom: 0;
+
+      @media (min-width: $xs-min) and (max-width: $sm-max) {
+        font-size: 15px !important;
+      }
+    }
+
+    .desc-one-ed {
+      font-family: $head-thikse-font2;
+      font-size: 1.1rem;
+      color: $text-color-light;
+      margin-bottom: 0;
+    }
+
+    // Name , emp , mail
+    .profile-name-w {
+      font-family: $head-areg-font2;
+      font-size: 1.25rem;
+      color: $white-color;
+    }
+
+    .profile-name-b {
+      font-family: $head-areg-font2;
+      font-size: 1.25rem;
+      color: $text-color-light;
+    }
+
+    .profile-popName-b {
+      font-family: $head-areg-font2;
+      font-size: 1rem;
+      color: $text-color-light;
+    }
+
+    .profile-smfont-w {
+      font-family: $head-areg-font2;
+      font-size: 1rem;
+      color: $white-color;
+    }
+
+    .profile-smfont-b {
+      font-family: $head-areg-font2;
+      font-size: 1rem;
+      color: $text-color-light;
+    }
+
+    // Box Title
+
+    .box-head {
+      margin-bottom: 10px;
+      font-size: 1.125rem;
+      font-family: $head-areg-font2;
+      color: #9b9b9c;
+    }
+
+    .box-sm-title {
+      font-size: 1.063rem;
+      font-family: $head-areg-font2;
+      color: $primary-areg-color;
+    }
+
+    .box-header {
+      background: $primary-areg-color;
+      color: $white-color;
+      padding: 10px 15px;
+      border-radius: 5px 5px 0 0;
+      font-size: 1rem;
+    }
+
+    // Award
+
+    .award {
+      font-family: $head-areg-font2;
+      font-size: 1.125rem;
+    }
+
+    // Btn Design
+
+    .gradientBtn {
+      border: 1px solid $primary-areg-color;
+      border-radius: 50px;
+      padding: 8px 1rem;
+      min-width: 8em;
+      background-color: $primary-areg-color;
+      background-image: $gradient-button-bg-areg-light;
+      box-shadow: $gradient-button-boxShadow-areg-light;
+      color: $white-color;
+      text-align: center;
+      text-shadow: 0 1px 1px $primary-areg-color;
+      transition-property: border-color, transform, background-color;
+      transition-duration: 0.2s;
+      cursor: pointer;
+
+      &.custom {
+        display: flex;
+        gap: 10px;
+        align-content: center;
+        justify-content: center;
+        align-items: center;
+      }
+
+      span {
+        border-radius: 50px;
+        background: #fff;
+        width: 1.25rem;
+        height: 1.25rem;
+        display: flex;
+        justify-content: center;
+        align-content: center;
+        align-items: center;
+
+        svg {
+          width: 12px;
+          height: 12px;
+          fill: $primary-areg-color;
+        }
+      }
+
+      &.small {
+        padding: 2px 5px;
+        font-size: 12px;
+      }
+
+      &.linkunset {
+        text-decoration: unset;
+        padding: 5px 10px;
+      }
+    }
+
+    .cancel-btn {
+      border: unset;
+      padding: 5px 20px;
+      border-radius: 50px;
+      background: rgba(128, 128, 128, 0.431372549);
+      transition: 0.7ms;
+      cursor: pointer;
+
+      &:hover {
+        background: #dc3545;
+        color: $white-color;
+      }
+
+      &.small {
+        padding: 2px 5px;
+        font-size: 12px;
+      }
+    }
+
+    .common-icon {
+      background-color: $primary-areg-color;
+      border: unset;
+      padding: 4px 10px;
+      border-radius: 5px;
+
+      svg {
+        fill: #fff;
+        width: 18px;
+        height: 18px;
+      }
+    }
+
+    .cancel-icon {
+      background-color: rgba(128, 128, 128, 0.431372549);
+      border: unset;
+      padding: 4px 10px;
+      border-radius: 5px;
+
+      svg {
+        fill: #000;
+        width: 18px;
+        height: 18px;
+      }
+
+      &:hover {
+        background: #dc3545;
+
+        svg {
+          fill: #fff;
+        }
+      }
+    }
+
+    .row-gap-15 {
+      row-gap: 15px;
+    }
+
+    .remove-icon {
+      background: rgba(128, 128, 128, 0.431372549);
+      border: unset;
+      padding: 4px 10px;
+      border-radius: 5px;
+
+      svg {
+        fill: #fff;
+        width: 18px;
+        height: 18px;
+      }
+
+      &:hover {
+        background: #dc3545;
+
+        svg {
+          fill: #fff;
+        }
+      }
+    }
+
+    .button {
+      cursor: pointer;
+    }
+
+    .ternary-btn {
+      border-radius: 4px;
+      padding: 2px 10px;
+      background: #ccc;
+      border: unset;
+      transition: 0.7ms;
+
+      &:hover {
+        background: #7373f07d;
+      }
+    }
+
+    // Commom Width
+    .width-100px {
+      width: 100px;
+    }
+
+    .geo-badge {
+      background: $primary-areg-color;
+      color: $white-color;
+    }
+
+    //common loader
+
+    // Loading Indicator Styles
+    .loading-overlay {
+      position: fixed;
+      top: 100px;
+      left: 100px;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(255, 255, 255, 0.8);
+      z-index: 99999;
+      /* A very high z-index to ensure it's on top of everything */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      transition:
+        visibility 0s 0.5s,
+        opacity 0.5s linear;
+    }
+
+    .loading-overlay.visible {
+      visibility: visible;
+      opacity: 1;
+      transition-delay: 0s;
+    }
+
+    .loading-container {
+      position: relative;
+      width: 100px;
+      height: 100px;
+    }
+
+    .loading-image {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 70px;
+      height: 60px;
+      z-index: 2;
+      border-radius: 60%;
+    }
+
+    .circular-loader {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      border-top-color: $primary-areg-color;
+      border-bottom-color: $primary-areg-color;
+      animation: spin 1.5s linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    // Common table
+
+    .common-table {
+      width: 100%;
+
+      @media (min-width: $xs-min) and (max-width: $xs-max) {
+        scroll-behavior: auto;
+        overflow: auto;
+      }
+
+      thead {
+        background-color: $primary-areg-color;
+        color: $white-color;
+      }
+
+      th {
+        color: $white-color;
+        padding: 10px;
+        text-align: center;
+        font-weight: 500;
+        white-space: nowrap;
+
+        &.wrap-unset {
+          white-space: unset !important;
+        }
+
+        @media (min-width: $xs-min) and (max-width: $xs-max) {
+          white-space: nowrap;
+        }
+      }
+
+      th.wrap-unset {
+        white-space: normal !important;
+        word-break: break-word;
+      }
+
+      td {
+        padding: 12px 10px;
+        text-align: center;
+        border-bottom: 1px solid #e5e7eb;
+        white-space: nowrap;
+
+        &.wrap-unset {
+          white-space: unset !important;
+        }
+
+        @media (min-width: $xs-min) and (max-width: $xs-max) {
+          white-space: nowrap;
+        }
+      }
+
+      td.wrap-unset {
+        white-space: normal !important;
+        word-break: break-word;
+      }
+    }
+
+    // Custom Scroll Bar
+
+    .custom-scroll-1 {
+      &::-webkit-scrollbar {
+        width: 3px;
+      }
+
+      /* Track */
+      &::-webkit-scrollbar-track {
+        background: #8192f4;
+      }
+
+      /* Handle */
+      &::-webkit-scrollbar-thumb {
+        background: #072aee;
+        border-radius: 10px;
+      }
+
+      /* Handle on hover */
+      &::-webkit-scrollbar-thumb:hover {
+        background: #555;
+      }
+    }
+
+    // Table Scroll
+
+    .scroll-container {
+      width: 100%;
+      // max-height: 300px;
+      overflow-y: hidden;
+      overflow-x: auto;
+
+      /* Chrome, Edge, Safari */
+      &::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 4px;
+
+        &:hover {
+          background: #555;
+        }
+      }
+    }
+
+    /* Firefox */
+    .scroll-container {
+      scrollbar-width: thin;
+      scrollbar-color: #888 #f1f1f1;
+    }
+
+    .font-weight-600 {
+      font-weight: 600;
+    }
+
+    .font-size-16 {
+      font-size: 16px;
+    }
+
+    .btn-gruop-gap {
+      display: flex;
+      column-gap: 10px;
+      justify-content: center;
+    }
+
+    // icon color
+
+    .icon-col-prim {
+      fill: $primary-areg-color;
+    }
+
+    // icon-size
+
+    .icon-24 {
+      width: 24px;
+      height: 24px;
+    }
+
+    // Border-radius common style
+
+    .br-5 {
+      border-radius: 5px;
+    }
+
+    // Multi-select styling
+    select[multiple] {
+      option {
+        &:checked {
+          color: $primary-areg-color;
+          background-color: unset !important;
+        }
+
+        &:hover {
+          color: $primary-areg-color;
+        }
+      }
+    }
+
+    select:-internal-list-box option:checked {
+      background-color: unset;
+    }
+
+    // Common Class
+
+    .custom-successMessage {
+      color: green;
+    }
+
+    // Model Popup Design
+
+    // Model popup
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+
+      .modal-content {
+        background: #fff;
+        border-radius: 10px;
+        width: 500px;
+        position: relative;
+        margin: 0.5rem;
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 15px;
+        border-bottom: 1px solid rgba(128, 128, 128, 0.3490196078);
+      }
+    }
+
+    .modal-body {
+      display: flex;
+      flex-direction: column;
+      margin-top: 1rem;
+      padding: 16px;
+
+      .same-line {
+        display: flex;
+        gap: 20px;
+      }
+
+      .leaveReq-grp-btn {
+        display: flex;
+        justify-content: end;
+        column-gap: 10px;
+        margin-top: 10px;
+
+        .cancel-btn {
+          border: unset;
+          padding: 5px 20px;
+          border-radius: 50px;
+          background: #8080806e;
+          transition: 0.7ms;
+
+          &:hover {
+            background-color: #dc3545;
+            color: #fff;
+          }
+        }
+      }
+    }
+
+    .modal-body label {
+      font-weight: bold;
+      margin-top: 10px;
+      max-width: 200px;
+      width: 100%;
+    }
+
+    .modal-body input,
+    .modal-body select,
+    .modal-body textarea {
+      margin-top: 5px;
+      margin-bottom: 10px;
+      padding: 8px;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    // Model Popup
+
+    // Model popup
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+
+      .modal-content {
+        background: #fff;
+        border-radius: 10px;
+        width: 500px;
+        position: relative;
+        margin: 0.5rem;
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 15px;
+        border-bottom: 1px solid rgba(128, 128, 128, 0.3490196078);
+      }
+    }
+
+    .modal-body {
+      display: flex;
+      flex-direction: column;
+      margin-top: 1rem;
+      padding: 16px;
+
+      .same-line {
+        display: flex;
+        gap: 20px;
+      }
+
+      .leaveReq-grp-btn {
+        display: flex;
+        justify-content: end;
+        column-gap: 10px;
+        margin-top: 10px;
+
+        .cancel-btn {
+          border: unset;
+          padding: 5px 20px;
+          border-radius: 50px;
+          background: #8080806e;
+          transition: 0.7ms;
+
+          &:hover {
+            background-color: #dc3545;
+            color: #fff;
+          }
+        }
+      }
+    }
+
+    .modal-body label {
+      font-weight: bold;
+      margin-top: 10px;
+      max-width: 200px;
+      width: 100%;
+    }
+
+    .modal-body input,
+    .modal-body select,
+    .modal-body textarea {
+      margin-top: 5px;
+      margin-bottom: 10px;
+      padding: 8px;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    // Input common  styles
+
+    .font-weight-700 {
+      font-weight: 700 !important;
+    }
+
+    .font-size-17px {
+      font-size: 17px;
+    }
+
+    .input-basic {
+      border: 1px solid #767676;
+      outline: unset;
+      border-radius: 5px;
+
+      &:focus {
+        border: 1px solid $primary-areg-color;
+      }
+    }
+
+    .input-date {
+      border: 1px solid #767676;
+      outline: unset;
+      border-radius: 5px;
+      width: 180px;
+      padding: 2px;
+
+      &:focus {
+        border: 1px solid $primary-areg-color;
+      }
+    }
+
+    // Table Common Style
+
+    .table-container {
+      .pagination-wrapper {
+        display: flex;
+        justify-content: center;
+      }
+    }
+
+    // Badge Warning Block
+    .warning-block {
+      padding: 5px 10px;
+      margin: 20px;
+      background-color: #dc3545;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      p {
+        margin-bottom: 0;
+        color: $white-color;
+      }
+    }
+
+    .error-block {
+      padding: 5px 10px;
+      margin: 20px;
+      background-color: #e37449;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      p {
+        margin-bottom: 0;
+        color: $white-color;
+      }
+    }
+  }
+}
+
+.btn-group-gap {
+  display: flex;
+  align-items: center;
+  column-gap: 10px;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
